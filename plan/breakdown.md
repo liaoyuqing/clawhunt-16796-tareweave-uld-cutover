@@ -19,7 +19,7 @@ M0 → M1 → {M2A, M2B} → {M3A, M3B} → M4 → M5, and M3B also gates M5. M2
 
 ## Checkpoint fields
 
-Each line of `plan/checkpoints.jsonl` records: `node`, `title`, `deps`, `artifact`, `sha256` (SHA-256 of the artifact bytes at checkpoint time), `started_at` and `ended_at` (UTC), `wait_ms`, `tokens_in`, `tokens_out`, `token_note`, `exit_code`. `started_at`/`ended_at` are the creation and last-write timestamps of the recorded artifact; `wait_ms` is their difference in milliseconds and therefore includes build/grader/tool waits (it is wall-clock wait, not CPU time). The agent runtime does not expose per-turn token usage; `tokens_in`/`tokens_out` are recorded as `null` with a note instead of inventing numbers. M4 separately records the trial sub-agent's own token note.
+Each line of `plan/checkpoints.jsonl` records: `node`, `title`, `deps`, `artifact`, `sha256` (SHA-256 of the repository-form artifact at checkpoint time: UTF-8 text normalised CRLF→LF, binary files raw), `started_at` and `ended_at` (UTC), `wait_ms`, `tokens_in`, `tokens_out`, `token_note`, `exit_code`. `started_at`/`ended_at` are the creation and last-write timestamps of the recorded artifact; `wait_ms` is their difference in milliseconds and therefore includes build/grader/tool waits (it is wall-clock wait, not CPU time). The agent runtime does not expose per-turn token usage; `tokens_in`/`tokens_out` are recorded as `null` with a note instead of inventing numbers. M4 separately records the trial sub-agent's own token note.
 
 ## Test strategy
 

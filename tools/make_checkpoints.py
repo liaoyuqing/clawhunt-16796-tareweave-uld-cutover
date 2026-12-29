@@ -27,6 +27,23 @@ def utc(ts):
     return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def canonical_bytes(data):
+    """Hash text artefacts in their repository (LF) form; keep binary files as-is.
+
+    A Windows checkout has CRLF on disk while a fresh clone (core.autocrlf=false)
+    has LF. Both must produce the same checkpoint digest, so UTF-8 text is
+    normalised CRLF -> LF before hashing. Files containing NUL or invalid UTF-8
+    are treated as binary and hashed unchanged.
+    """
+    if b"\x00" in data:
+        return data
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data
+    return data.replace(b"\r\n", b"\n")
+
+
 def main():
     results = {}
     rp = ROOT / "plan" / "node_results.json"
@@ -49,7 +66,7 @@ def main():
             return 1
         out.append({
             "node": node, "title": title, "deps": deps, "artifact": rel,
-            "sha256": hashlib.sha256(raw).hexdigest(),
+            "sha256": hashlib.sha256(canonical_bytes(raw)).hexdigest(),
             "started_at": utc(started), "ended_at": utc(ended),
             "wait_ms": max(0, int((ended - started) * 1000)),
             "tokens_in": None, "tokens_out": None,

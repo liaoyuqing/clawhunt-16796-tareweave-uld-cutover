@@ -18,6 +18,22 @@ def parse_ts(value):
     return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
 
 
+def canonical_bytes(data):
+    """Repository-form digest: normalise UTF-8 text CRLF -> LF, keep binary raw.
+
+    Checkpoints were generated from a Windows work tree in some cases and are
+    verified from a fresh LF clone in others; a filesystem-newline difference
+    must not look like an edited artefact.
+    """
+    if b"\x00" in data:
+        return data
+    try:
+        data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data
+    return data.replace(b"\r\n", b"\n")
+
+
 def main():
     problems = []
     cp_path = ROOT / "plan" / "checkpoints.jsonl"
@@ -47,7 +63,7 @@ def main():
         if not art.is_file():
             problems.append("%s artifact missing: %s" % (node, e["artifact"]))
         else:
-            actual = hashlib.sha256(art.read_bytes()).hexdigest()
+            actual = hashlib.sha256(canonical_bytes(art.read_bytes())).hexdigest()
             if actual != e["sha256"]:
                 problems.append("%s artifact digest changed: %s" % (node, e["artifact"]))
         try:
