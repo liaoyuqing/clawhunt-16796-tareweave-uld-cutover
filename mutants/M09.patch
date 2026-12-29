@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -434,7 +434,7 @@
+ 	if err := tx.QueryRowContext(ctx, "SELECT COALESCE(SUM(weight_kg),0), COALESCE(SUM(volume_dm3),0), COUNT(*) FROM load_plan_items WHERE uld_id = $1", req.UldID).Scan(&curWeight, &curVolume, &curCount); err != nil {
+ 		return err
+ 	}
+-	if tare+curWeight+line.WeightKg > maxGross {
++	if curWeight+line.WeightKg > maxGross {
+ 		return newErr(422, "ULD_OVERWEIGHT", map[string]any{"uld_id": req.UldID, "gross_kg": tare + curWeight + line.WeightKg, "max_gross_kg": maxGross}, "uld gross weight exceeds its limit")
+ 	}
+ 	if curVolume+line.VolumeDm3 > maxVol {

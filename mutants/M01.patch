@@ -1,0 +1,12 @@
+diff --git a/internal/api/accept.go b/internal/api/accept.go
+--- a/internal/api/accept.go
++++ b/internal/api/accept.go
+@@ -220,7 +220,7 @@
+ 	if err != nil {
+ 		return err
+ 	}
+-	if !now.Before(cutoff) {
++	if now.After(cutoff) {
+ 		return newErr(409, "CUTOFF_CLOSED", map[string]any{"now": utcStamp(now), "cutoff_at": utcStamp(cutoff)}, "receipt cutoff has passed")
+ 	}
+ 	var curPieces, curWeight, curVolume int

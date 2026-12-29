@@ -1,0 +1,15 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -498,10 +498,7 @@
+ 	for i := 0; i+1 < len(pts); i++ {
+ 		a, b := pts[i], pts[i+1]
+ 		if weight >= a.WeightKg && weight <= b.WeightKg {
+-			dw := int64(b.WeightKg - a.WeightKg)
+-			lo := int64(a.LoCm)*100 + floorDiv(int64(b.LoCm-a.LoCm)*100*int64(weight-a.WeightKg), dw)
+-			hi := int64(a.HiCm)*100 + floorDiv(int64(b.HiCm-a.HiCm)*100*int64(weight-a.WeightKg), dw)
+-			return lo, hi
++			return int64(b.LoCm) * 100, int64(b.HiCm) * 100
+ 		}
+ 	}
+ 	return int64(last.LoCm) * 100, int64(last.HiCm) * 100

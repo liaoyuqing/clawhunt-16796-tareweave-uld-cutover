@@ -1,0 +1,15 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "environment/mysql-init/001_schema.sql": "efdaee07a2a3e17570581cee1ea6f9469cb8d4948be7dd2955c7847e365f0973",
+    "environment/mysql-init/002_seed.sql": "a894469e4a799de8e5f64bb38c821249ce787c77e4b1c2cf5db0ee81b9770eaf",
+    "environment/pg/init/000_reset.sql": "9d49583dbba397a00826bf393b5f8ad04dd1681209ddc9d7eabe87218516004a",
+    "environment/pg/init/001_schema.sql": "f79a0857247a98018ea16230c0667b28a48917e4b3bc79ed6b26b7a74080c2d2",
+    "environment/pg/init/002_seed.sql": "982913b1a8e5b9c49ebec912cecda641ce1fcd2e79ea8074badda471d9f6ec1b",
+    "isolation_matrix.json": "e705896621bd4ef52ecfbec716a8b9c469dc0e47a1506ae35a0816061af8904e",
+    "legacy_ledger.json": "1a62a805a3219278e6f61c967ad0d9280ae13fb06ee0e68ef44af2b258dfcaf0",
+    "seed_plan.json": "4aeecaf18db0083924e0a3093b4c9234d76b921e31523d8646d4f52c595d13c1"
+  },
+  "locked_digest": "37f8618af0f19477f8dbc6fb7bca5644717513aefd62247679123ecc35577945",
+  "synthetic": true
+}

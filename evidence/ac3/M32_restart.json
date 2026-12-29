@@ -1,0 +1,14 @@
+{
+  "phase": "restart",
+  "passed": 0,
+  "total": 1,
+  "groups": [
+    {
+      "id": "G12",
+      "title": "sealed immutability after restart",
+      "ok": false,
+      "detail": "recomputed manifest differs from sealed hash for G8-bd4437",
+      "elapsed_ms": 21
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "synthetic": true,
+  "spdx_complete": true,
+  "secret_hits": [],
+  "fixtures": {
+    "files_verified": 8,
+    "locked_digest": "37f8618af0f19477f8dbc6fb7bca5644717513aefd62247679123ecc35577945"
+  },
+  "sbom": {
+    "path": "sbom/sbom.json",
+    "sha256": "1fa92b945f297b0113cedcc92b8ff4e4920a758b80c857123ae0e86059873914",
+    "components": 180,
+    "counts": {
+      "container": 5,
+      "runtime": 5,
+      "library": 168,
+      "application": 1,
+      "dataset": 1
+    },
+    "license_texts_verified": 103,
+    "libraries_without_standalone_text": 76,
+    "note": "Ruby gems without a standalone licence file keep their gemspec SPDX declaration and source URL; the canonical text is available at that URL."
+  },
+  "first_party": {
+    "license": "Apache-2.0",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "locked_digest": "37f8618af0f19477f8dbc6fb7bca5644717513aefd62247679123ecc35577945"
+  },
+  "legacy_baseline": {
+    "ok": true,
+    "exit_code": 0
+  },
+  "generated_at": "2026-12-29T14:42:14Z",
+  "problems": [],
+  "exit_code": 0
+}

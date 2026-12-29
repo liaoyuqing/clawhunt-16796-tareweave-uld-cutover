@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -861,7 +861,7 @@
+ 	if err != nil {
+ 		return err
+ 	}
+-	manifestSHA := sha256Hex(manBytes)
++	manifestSHA := sha256Hex([]byte(flightID))
+ 	var releaseID int64
+ 	// pgx does not implement Result.LastInsertId; RETURNING id is the portable path.
+ 	err = tx.QueryRowContext(ctx, "INSERT INTO releases(flight_id, version, manifest_sha256, snapshot_sha256, sealed_at, idem_key, created_at) VALUES ($1,$2,$3,$4,$5,$6,$5) RETURNING id", flightID, 1, manifestSHA, report.SnapshotSHA256, now, key).Scan(&releaseID)

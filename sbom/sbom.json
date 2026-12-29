@@ -1,0 +1,3203 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "tareweave-harbor-sbom",
+  "documentNamespace": "https://spdx.example.invalid/tareweave-harbor",
+  "creationInfo": {
+    "created": "2026-12-29T13:53:09Z",
+    "creators": [
+      "Tool: tools/build_sbom.py",
+      "Organization: AlpineForge"
+    ]
+  },
+  "comment": "Synthetic task. SPDX identifiers for Ruby gems are normalized from gemspec license labels (BSDL->BSD-3-Clause, PSFL->PSF-2.0). Base images are marked NOASSERTION because they aggregate many OS packages; primary toolchain licenses are separate components.",
+  "synthetic": true,
+  "packages": [
+    {
+      "type": "container",
+      "name": "golang:1.23-bookworm",
+      "versionInfo": "go1.23.12",
+      "downloadLocation": "https://hub.docker.com/_/golang",
+      "source": "docker.io/library/golang:1.23-bookworm@sha256:167053a2bb901972bf2c1611f8f52c44d5fe7e762e5cab213708d82c421614db",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseNote": "official base image; aggregate distribution/userland licenses apply (see image package metadata); primary runtime license recorded in the toolchain component",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "SPDXID": "SPDXRef-Pkg-golang-1.23-bookworm-go1.23.12"
+    },
+    {
+      "type": "container",
+      "name": "ruby:3.2-bookworm",
+      "versionInfo": "ruby3.2.11",
+      "downloadLocation": "https://hub.docker.com/_/ruby",
+      "source": "docker.io/library/ruby:3.2-bookworm@sha256:bf13a46a498fb4055d0e52495c351a2648c8bc8d41b473ee3f734041a74c7f56",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseNote": "official base image; aggregate distribution/userland licenses apply (see image package metadata); primary runtime license recorded in the toolchain component",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "SPDXID": "SPDXRef-Pkg-ruby-3.2-bookworm-ruby3.2.11"
+    },
+    {
+      "type": "container",
+      "name": "python:3.11-slim",
+      "versionInfo": "python3.11.18",
+      "downloadLocation": "https://hub.docker.com/_/python",
+      "source": "docker.io/library/python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseNote": "official base image; aggregate distribution/userland licenses apply (see image package metadata); primary runtime license recorded in the toolchain component",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "SPDXID": "SPDXRef-Pkg-python-3.11-slim-python3.11.18"
+    },
+    {
+      "type": "container",
+      "name": "postgres:16",
+      "versionInfo": "16.16",
+      "downloadLocation": "https://hub.docker.com/_/postgres",
+      "source": "docker.io/library/postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseNote": "official base image; aggregate distribution/userland licenses apply (see image package metadata); primary runtime license recorded in the toolchain component",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "SPDXID": "SPDXRef-Pkg-postgres-16-16.16"
+    },
+    {
+      "type": "container",
+      "name": "mysql:8.0",
+      "versionInfo": "8.0.46",
+      "downloadLocation": "https://hub.docker.com/_/mysql",
+      "source": "docker.io/library/mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "licenseNote": "official base image; aggregate distribution/userland licenses apply (see image package metadata); primary runtime license recorded in the toolchain component",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "SPDXID": "SPDXRef-Pkg-mysql-8.0-8.0.46"
+    },
+    {
+      "type": "runtime",
+      "name": "go-toolchain",
+      "versionInfo": "1.23.12",
+      "downloadLocation": "https://go.dev/dl/",
+      "source": "https://go.dev/dl/",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/upstream/go-toolchain-LICENSE.txt",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+          "bytes": 1479
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-go-toolchain-1.23.12"
+    },
+    {
+      "type": "runtime",
+      "name": "ruby",
+      "versionInfo": "3.2.11",
+      "downloadLocation": "https://www.ruby-lang.org/",
+      "source": "https://www.ruby-lang.org/",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/upstream/ruby-license.txt",
+          "sha256": "f5eb1b2956d5f7a67b2e5722a3749bc2fe86f9c580f2e3f5a08519cf073b5864",
+          "bytes": 2502
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-ruby-3.2.11"
+    },
+    {
+      "type": "runtime",
+      "name": "python",
+      "versionInfo": "3.11.18",
+      "downloadLocation": "https://www.python.org/",
+      "source": "https://www.python.org/",
+      "licenseConcluded": "PSF-2.0",
+      "licenseDeclared": "PSF-2.0",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/upstream/python-LICENSE.txt",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "bytes": 13936
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-python-3.11.18"
+    },
+    {
+      "type": "runtime",
+      "name": "postgresql",
+      "versionInfo": "16.16",
+      "downloadLocation": "https://www.postgresql.org/",
+      "source": "https://www.postgresql.org/",
+      "licenseConcluded": "PostgreSQL",
+      "licenseDeclared": "PostgreSQL",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/upstream/postgresql-copyright.txt",
+          "sha256": "afcc052a946b4117667527211b4ca303f07044f5585222f4c8f577e0764b2123",
+          "bytes": 12934
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-postgresql-16.16"
+    },
+    {
+      "type": "runtime",
+      "name": "mysql-server",
+      "versionInfo": "8.0.46",
+      "downloadLocation": "https://dev.mysql.com/",
+      "source": "https://dev.mysql.com/",
+      "licenseConcluded": "GPL-2.0-only",
+      "licenseDeclared": "GPL-2.0-only",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/upstream/mysql-GPL-2.0.txt",
+          "sha256": "5f2c74db593738abc15dc9c4a5a56737f93aca31a6a89ca82b638dd544510e18",
+          "bytes": 259907
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-mysql-server-8.0.46"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "github.com/jackc/pgx/v5",
+      "versionInfo": "v5.7.2",
+      "downloadLocation": "https://github.com/jackc/pgx",
+      "source": "https://github.com/jackc/pgx",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/github.com_jackc_pgx_v5.txt",
+          "sha256": "467f95e074fe23079a5623ed652619682692041b8551da27e3c2ddb9659a1507",
+          "bytes": 1078
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-github.com-jackc-pgx-v5-v5.7.2"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "github.com/go-sql-driver/mysql",
+      "versionInfo": "v1.8.1",
+      "downloadLocation": "https://github.com/go-sql-driver/mysql",
+      "source": "https://github.com/go-sql-driver/mysql",
+      "licenseConcluded": "MPL-2.0",
+      "licenseDeclared": "MPL-2.0",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/github.com_go-sql-driver_mysql.txt",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+          "bytes": 16726
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-github.com-go-sql-driver-mysql-v1.8.1"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "filippo.io/edwards25519",
+      "versionInfo": "v1.1.0",
+      "downloadLocation": "https://github.com/FiloSottile/edwards25519",
+      "source": "https://github.com/FiloSottile/edwards25519",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/filippo.io_edwards25519.txt",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067",
+          "bytes": 1479
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-filippo.io-edwards25519-v1.1.0"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "github.com/jackc/pgpassfile",
+      "versionInfo": "v1.0.0",
+      "downloadLocation": "https://github.com/jackc/pgpassfile",
+      "source": "https://github.com/jackc/pgpassfile",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/github.com_jackc_pgpassfile.txt",
+          "sha256": "adb1663fda031df8f4344aa68f299fd87d80353e31339406742ded21dae65702",
+          "bytes": 1073
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-github.com-jackc-pgpassfile-v1.0.0"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "github.com/jackc/pgservicefile",
+      "versionInfo": "v0.0.0-20240606120523-5a60cdf6a761",
+      "downloadLocation": "https://github.com/jackc/pgservicefile",
+      "source": "https://github.com/jackc/pgservicefile",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/github.com_jackc_pgservicefile.txt",
+          "sha256": "fc505773403fe869ed64cc2235cdd13988a427bb7e3a7e7004a3f4b27420f8fc",
+          "bytes": 1073
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-github.com-jackc-pgservicefile-v0.0.0-20240606120523-5a60cdf6a761"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "github.com/jackc/puddle/v2",
+      "versionInfo": "v2.2.2",
+      "downloadLocation": "https://github.com/jackc/puddle",
+      "source": "https://github.com/jackc/puddle",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/github.com_jackc_puddle_v2.txt",
+          "sha256": "2d50e98a4900b4d6457a38d39c1432fdc156fc2f7b365f2e33ec9344acbb0057",
+          "bytes": 1073
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-github.com-jackc-puddle-v2-v2.2.2"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "golang.org/x/crypto",
+      "versionInfo": "v0.31.0",
+      "downloadLocation": "https://cs.opensource.google/go/x/crypto",
+      "source": "https://cs.opensource.google/go/x/crypto",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/golang.org_x_crypto.txt",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "bytes": 1453
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-golang.org-x-crypto-v0.31.0"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "golang.org/x/sync",
+      "versionInfo": "v0.10.0",
+      "downloadLocation": "https://cs.opensource.google/go/x/sync",
+      "source": "https://cs.opensource.google/go/x/sync",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/golang.org_x_sync.txt",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "bytes": 1453
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-golang.org-x-sync-v0.10.0"
+    },
+    {
+      "type": "library",
+      "language": "go",
+      "name": "golang.org/x/text",
+      "versionInfo": "v0.21.0",
+      "downloadLocation": "https://cs.opensource.google/go/x/text",
+      "source": "https://cs.opensource.google/go/x/text",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/go/golang.org_x_text.txt",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "bytes": 1453
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-golang.org-x-text-v0.21.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "abbrev",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/abbrev",
+      "source": "https://github.com/ruby/abbrev",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-abbrev-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "actioncable",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/actioncable-7.1.6/MIT-LICENSE",
+          "sha256": "44c1d1bb166a4bc26983b892dc72a1c96cf81b30d14f95dbf2a9f37f72a1094a",
+          "bytes": 1052
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-actioncable-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "actionmailbox",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/actionmailbox-7.1.6/MIT-LICENSE",
+          "sha256": "a5146eeb7e5f84a79d0f0595605b3d5c09f2f2b154ce3236f379ef9ed934f4c4",
+          "bytes": 1065
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-actionmailbox-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "actionmailer",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/actionmailer-7.1.6/MIT-LICENSE",
+          "sha256": "1abcf1f3e09902d5357287d17d7d83e72376916771ec48a812e34ae4ff2ba041",
+          "bytes": 1064
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-actionmailer-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "actionpack",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/actionpack-7.1.6/MIT-LICENSE",
+          "sha256": "1abcf1f3e09902d5357287d17d7d83e72376916771ec48a812e34ae4ff2ba041",
+          "bytes": 1064
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-actionpack-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "actiontext",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/actiontext-7.1.6/MIT-LICENSE",
+          "sha256": "a5146eeb7e5f84a79d0f0595605b3d5c09f2f2b154ce3236f379ef9ed934f4c4",
+          "bytes": 1065
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-actiontext-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "actionview",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/actionview-7.1.6/MIT-LICENSE",
+          "sha256": "1abcf1f3e09902d5357287d17d7d83e72376916771ec48a812e34ae4ff2ba041",
+          "bytes": 1064
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-actionview-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "activejob",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/activejob-7.1.6/MIT-LICENSE",
+          "sha256": "1abcf1f3e09902d5357287d17d7d83e72376916771ec48a812e34ae4ff2ba041",
+          "bytes": 1064
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-activejob-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "activemodel",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/activemodel-7.1.6/MIT-LICENSE",
+          "sha256": "1abcf1f3e09902d5357287d17d7d83e72376916771ec48a812e34ae4ff2ba041",
+          "bytes": 1064
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-activemodel-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "activerecord",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/activerecord-7.1.6/MIT-LICENSE",
+          "sha256": "49d631ffc4d5030497f77944a6af865d03a1253d26b5c513e2a024b0ba6583d7",
+          "bytes": 1163
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-activerecord-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "activestorage",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/activestorage-7.1.6/MIT-LICENSE",
+          "sha256": "70590234a6e1a83f038fc86f24b5a5144ab77eb142bda7b8c17a6d2ae325fc9d",
+          "bytes": 1078
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-activestorage-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "activesupport",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/activesupport-7.1.6/MIT-LICENSE",
+          "sha256": "717ba1949502290f8e47688ae2e323acd06c8ca47aec9f7596b15f678c1af4a2",
+          "bytes": 1063
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-activesupport-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "base64",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/base64",
+      "source": "https://github.com/ruby/base64",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-base64-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "base64",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/ruby/base64",
+      "source": "https://github.com/ruby/base64",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/base64-0.3.0/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-base64-0.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "benchmark",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/ruby/benchmark",
+      "source": "https://github.com/ruby/benchmark",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-benchmark-0.2.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "benchmark",
+      "versionInfo": "0.5.0",
+      "downloadLocation": "https://github.com/ruby/benchmark",
+      "source": "https://github.com/ruby/benchmark",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/benchmark-0.5.0/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-benchmark-0.5.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "bigdecimal",
+      "versionInfo": "3.1.3",
+      "downloadLocation": "https://github.com/ruby/bigdecimal",
+      "source": "https://github.com/ruby/bigdecimal",
+      "licenseConcluded": "Ruby OR bsd-2-clause",
+      "licenseDeclared": "Ruby OR bsd-2-clause",
+      "licenseRaw": "Ruby;bsd-2-clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-bigdecimal-3.1.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "bigdecimal",
+      "versionInfo": "4.1.4",
+      "downloadLocation": "https://github.com/ruby/bigdecimal",
+      "source": "https://github.com/ruby/bigdecimal",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/bigdecimal-4.1.4/LICENSE",
+          "sha256": "5572bf03c3c8c4770e8153038f5f54faad9c3db9900864a7c82a19de4434d74b",
+          "bytes": 2504
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-bigdecimal-4.1.4"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "builder",
+      "versionInfo": "3.3.0",
+      "downloadLocation": "https://github.com/rails/builder",
+      "source": "https://github.com/rails/builder",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/builder-3.3.0/MIT-LICENSE",
+          "sha256": "da38390d64155ebc4ae7fcabb9371e766f8cf5a1ce4576a04bb2cfd1d89d9eb6",
+          "bytes": 1084
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-builder-3.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "bundler",
+      "versionInfo": "2.4.19",
+      "downloadLocation": "https://bundler.io",
+      "source": "https://bundler.io",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-bundler-2.4.19"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "cgi",
+      "versionInfo": "0.3.7",
+      "downloadLocation": "https://github.com/ruby/cgi",
+      "source": "https://github.com/ruby/cgi",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-cgi-0.3.7"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "cgi",
+      "versionInfo": "0.5.2",
+      "downloadLocation": "https://github.com/ruby/cgi",
+      "source": "https://github.com/ruby/cgi",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/cgi-0.5.2/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-cgi-0.5.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "concurrent-ruby",
+      "versionInfo": "1.3.8",
+      "downloadLocation": "http://www.concurrent-ruby.com",
+      "source": "http://www.concurrent-ruby.com",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/concurrent-ruby-1.3.8/LICENSE.txt",
+          "sha256": "c700bdb2093a4993b871cc5604820d0cfb2f6e69aa8f0e758f10148fe8809b3f",
+          "bytes": 1141
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-concurrent-ruby-1.3.8"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "connection_pool",
+      "versionInfo": "3.0.3",
+      "downloadLocation": "https://github.com/mperham/connection_pool",
+      "source": "https://github.com/mperham/connection_pool",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/connection_pool-3.0.3/LICENSE",
+          "sha256": "e5243681533fbca296f58b9d62748639b50a6f4892e7a303b9342126033829a4",
+          "bytes": 1055
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-connection-pool-3.0.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "crass",
+      "versionInfo": "1.0.10",
+      "downloadLocation": "https://github.com/rgrove/crass/",
+      "source": "https://github.com/rgrove/crass/",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/crass-1.0.10/LICENSE",
+          "sha256": "891c4262b93dda3e2500670dfaf00c7fe11897eda34dd96371dda80616549c4d",
+          "bytes": 1070
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-crass-1.0.10"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "csv",
+      "versionInfo": "3.2.6",
+      "downloadLocation": "https://github.com/ruby/csv",
+      "source": "https://github.com/ruby/csv",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-csv-3.2.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "date",
+      "versionInfo": "3.3.3",
+      "downloadLocation": "https://github.com/ruby/date",
+      "source": "https://github.com/ruby/date",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-date-3.3.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "date",
+      "versionInfo": "3.7.1",
+      "downloadLocation": "https://github.com/ruby/date",
+      "source": "https://github.com/ruby/date",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/date-3.7.1/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-date-3.7.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "debug",
+      "versionInfo": "1.7.1",
+      "downloadLocation": "https://github.com/ruby/debug",
+      "source": "https://github.com/ruby/debug",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/debug-1.7.1/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-debug-1.7.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "delegate",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/ruby/delegate",
+      "source": "https://github.com/ruby/delegate",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-delegate-0.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "did_you_mean",
+      "versionInfo": "1.6.3",
+      "downloadLocation": "https://github.com/ruby/did_you_mean",
+      "source": "https://github.com/ruby/did_you_mean",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-did-you-mean-1.6.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "digest",
+      "versionInfo": "3.1.1",
+      "downloadLocation": "https://github.com/ruby/digest",
+      "source": "https://github.com/ruby/digest",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-digest-3.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "drb",
+      "versionInfo": "2.1.1",
+      "downloadLocation": "https://github.com/ruby/drb",
+      "source": "https://github.com/ruby/drb",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-drb-2.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "drb",
+      "versionInfo": "2.3.2",
+      "downloadLocation": "https://github.com/ruby/drb",
+      "source": "https://github.com/ruby/drb",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/drb-2.3.2/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-drb-2.3.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "english",
+      "versionInfo": "0.7.2",
+      "downloadLocation": "https://github.com/ruby/English",
+      "source": "https://github.com/ruby/English",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-english-0.7.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "erb",
+      "versionInfo": "4.0.2",
+      "downloadLocation": "https://github.com/ruby/erb",
+      "source": "https://github.com/ruby/erb",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-erb-4.0.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "erb",
+      "versionInfo": "6.1.0",
+      "downloadLocation": "https://github.com/ruby/erb",
+      "source": "https://github.com/ruby/erb",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/erb-6.1.0/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        },
+        {
+          "path": "sbom/licenses/ruby/erb-6.1.0/LICENSE.txt",
+          "sha256": "49329c4b82a4e3512bb2327fcb85350d26997ac7551e93f564ec94bf6cdc1a47",
+          "bytes": 147
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-erb-6.1.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "error_highlight",
+      "versionInfo": "0.5.1",
+      "downloadLocation": "https://github.com/ruby/error_highlight",
+      "source": "https://github.com/ruby/error_highlight",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-error-highlight-0.5.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "erubi",
+      "versionInfo": "1.13.1",
+      "downloadLocation": "https://github.com/jeremyevans/erubi",
+      "source": "https://github.com/jeremyevans/erubi",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/erubi-1.13.1/MIT-LICENSE",
+          "sha256": "8b9fd3d439ac571518f0c78775316fa9f18a05ac3de43b6fed07f223a4ba0881",
+          "bytes": 1119
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-erubi-1.13.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "etc",
+      "versionInfo": "1.4.2",
+      "downloadLocation": "https://github.com/ruby/etc",
+      "source": "https://github.com/ruby/etc",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-etc-1.4.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "fcntl",
+      "versionInfo": "1.0.2",
+      "downloadLocation": "https://github.com/ruby/fcntl",
+      "source": "https://github.com/ruby/fcntl",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-fcntl-1.0.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "fiddle",
+      "versionInfo": "1.1.1",
+      "downloadLocation": "https://github.com/ruby/fiddle",
+      "source": "https://github.com/ruby/fiddle",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-fiddle-1.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "fileutils",
+      "versionInfo": "1.7.0",
+      "downloadLocation": "https://github.com/ruby/fileutils",
+      "source": "https://github.com/ruby/fileutils",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-fileutils-1.7.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "find",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/find",
+      "source": "https://github.com/ruby/find",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-find-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "forwardable",
+      "versionInfo": "1.3.3",
+      "downloadLocation": "https://github.com/ruby/forwardable",
+      "source": "https://github.com/ruby/forwardable",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-forwardable-1.3.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "getoptlong",
+      "versionInfo": "0.2.0",
+      "downloadLocation": "https://github.com/ruby/getoptlong",
+      "source": "https://github.com/ruby/getoptlong",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-getoptlong-0.2.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "globalid",
+      "versionInfo": "1.5.0",
+      "downloadLocation": "http://www.rubyonrails.org",
+      "source": "http://www.rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/globalid-1.5.0/MIT-LICENSE",
+          "sha256": "c58dff1498e034952975bda287555ead1bc948989a32f6ce31a94b81fd568488",
+          "bytes": 1073
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-globalid-1.5.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "i18n",
+      "versionInfo": "1.15.2",
+      "downloadLocation": "https://github.com/ruby-i18n/i18n",
+      "source": "https://github.com/ruby-i18n/i18n",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/i18n-1.15.2/MIT-LICENSE",
+          "sha256": "bf8f134092d93ef2c64852f407defef26e905ddb5eda9a546fab163a3c9a5409",
+          "bytes": 1061
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-i18n-1.15.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "io-console",
+      "versionInfo": "0.6.0",
+      "downloadLocation": "https://github.com/ruby/io-console",
+      "source": "https://github.com/ruby/io-console",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-io-console-0.6.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "io-console",
+      "versionInfo": "0.9.6",
+      "downloadLocation": "https://github.com/ruby/io-console",
+      "source": "https://github.com/ruby/io-console",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/io-console-0.9.6/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-io-console-0.9.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "io-nonblock",
+      "versionInfo": "0.2.0",
+      "downloadLocation": "https://github.com/ruby/io-nonblock",
+      "source": "https://github.com/ruby/io-nonblock",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-io-nonblock-0.2.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "io-wait",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/ruby/io-wait",
+      "source": "https://github.com/ruby/io-wait",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-io-wait-0.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "ipaddr",
+      "versionInfo": "1.2.5",
+      "downloadLocation": "https://github.com/ruby/ipaddr",
+      "source": "https://github.com/ruby/ipaddr",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-ipaddr-1.2.5"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "irb",
+      "versionInfo": "1.19.0",
+      "downloadLocation": "https://github.com/ruby/irb",
+      "source": "https://github.com/ruby/irb",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/irb-1.19.0/LICENSE.txt",
+          "sha256": "36a9a6e7347214bbba599a412617204e65bff065dcbe5c46f5cb454c80de9eb0",
+          "bytes": 1291
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-irb-1.19.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "irb",
+      "versionInfo": "1.6.2",
+      "downloadLocation": "https://github.com/ruby/irb",
+      "source": "https://github.com/ruby/irb",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-irb-1.6.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "json",
+      "versionInfo": "2.6.3",
+      "downloadLocation": "http://flori.github.com/json",
+      "source": "http://flori.github.com/json",
+      "licenseConcluded": "Ruby",
+      "licenseDeclared": "Ruby",
+      "licenseRaw": "Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-json-2.6.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "logger",
+      "versionInfo": "1.5.3",
+      "downloadLocation": "https://github.com/ruby/logger",
+      "source": "https://github.com/ruby/logger",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-logger-1.5.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "logger",
+      "versionInfo": "1.7.0",
+      "downloadLocation": "https://github.com/ruby/logger",
+      "source": "https://github.com/ruby/logger",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/logger-1.7.0/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-logger-1.7.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "loofah",
+      "versionInfo": "2.25.3",
+      "downloadLocation": "https://github.com/flavorjones/loofah",
+      "source": "https://github.com/flavorjones/loofah",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/loofah-2.25.3/MIT-LICENSE.txt",
+          "sha256": "4db80bb0b9f2752de276627e2756b61e7dd8e507871fac4712e74ff59a80de90",
+          "bytes": 1118
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-loofah-2.25.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "mail",
+      "versionInfo": "2.9.1",
+      "downloadLocation": "https://github.com/mikel/mail",
+      "source": "https://github.com/mikel/mail",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/mail-2.9.1/MIT-LICENSE",
+          "sha256": "a7cb27d2993e571251464e288c14abf79ebcb0bbb54ee3720a4157216f9c0524",
+          "bytes": 1063
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-mail-2.9.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "marcel",
+      "versionInfo": "1.2.1",
+      "downloadLocation": "https://github.com/rails/marcel",
+      "source": "https://github.com/rails/marcel",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "licenseRaw": "MIT;Apache-2.0",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/marcel-1.2.1/MIT-LICENSE",
+          "sha256": "2283fd018e632e57d75de1c5e152b4189a7872b5abeefdcbc5509ca19e478842",
+          "bytes": 1052
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-marcel-1.2.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "matrix",
+      "versionInfo": "0.4.2",
+      "downloadLocation": "https://github.com/ruby/matrix",
+      "source": "https://github.com/ruby/matrix",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/matrix-0.4.2/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-matrix-0.4.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "mini_mime",
+      "versionInfo": "1.1.5",
+      "downloadLocation": "https://github.com/discourse/mini_mime",
+      "source": "https://github.com/discourse/mini_mime",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/mini_mime-1.1.5/LICENSE.txt",
+          "sha256": "bf9efadb121c03ebe588903891e70e25d470779755d2c6a1c4bae754e852e97d",
+          "bytes": 1099
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-mini-mime-1.1.5"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "minitest",
+      "versionInfo": "5.25.1",
+      "downloadLocation": "https://github.com/minitest/minitest",
+      "source": "https://github.com/minitest/minitest",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-minitest-5.25.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "minitest",
+      "versionInfo": "6.1.0",
+      "downloadLocation": "https://minite.st/",
+      "source": "https://minite.st/",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-minitest-6.1.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "mutex_m",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/ruby/mutex_m",
+      "source": "https://github.com/ruby/mutex_m",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-mutex-m-0.1.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "mutex_m",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/ruby/mutex_m",
+      "source": "https://github.com/ruby/mutex_m",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/mutex_m-0.3.0/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-mutex-m-0.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "mysql2",
+      "versionInfo": "0.5.7",
+      "downloadLocation": "https://github.com/brianmario/mysql2",
+      "source": "https://github.com/brianmario/mysql2",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/mysql2-0.5.7/LICENSE",
+          "sha256": "e0b29a01e4fffcbb8ec2d69cc8f9487548377f134452087a9010b46bc7fa7409",
+          "bytes": 1078
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-mysql2-0.5.7"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-ftp",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/ruby/net-ftp",
+      "source": "https://github.com/ruby/net-ftp",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/net-ftp-0.2.1/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-net-ftp-0.2.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-http",
+      "versionInfo": "0.4.1",
+      "downloadLocation": "https://github.com/ruby/net-http",
+      "source": "https://github.com/ruby/net-http",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-net-http-0.4.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-imap",
+      "versionInfo": "0.3.9",
+      "downloadLocation": "https://github.com/ruby/net-imap",
+      "source": "https://github.com/ruby/net-imap",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/net-imap-0.3.9/LICENSE.txt",
+          "sha256": "6d3dc7915abc7d19296993809cdcc682645defe9b25e220addd24073f1ce0acb",
+          "bytes": 4466
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-net-imap-0.3.9"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-imap",
+      "versionInfo": "0.6.10",
+      "downloadLocation": "https://github.com/ruby/net-imap",
+      "source": "https://github.com/ruby/net-imap",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/net-imap-0.6.10/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        },
+        {
+          "path": "sbom/licenses/ruby/net-imap-0.6.10/LICENSE.txt",
+          "sha256": "a56be639ccf8be9128c86eca2f42514710898ec6d2e661f4d937613b7ccd91c7",
+          "bytes": 3355
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-net-imap-0.6.10"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-pop",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/ruby/net-pop",
+      "source": "https://github.com/ruby/net-pop",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/net-pop-0.1.2/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-net-pop-0.1.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-protocol",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/ruby/net-protocol",
+      "source": "https://github.com/ruby/net-protocol",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-net-protocol-0.2.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-protocol",
+      "versionInfo": "0.4.0",
+      "downloadLocation": "https://github.com/ruby/net-protocol",
+      "source": "https://github.com/ruby/net-protocol",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/net-protocol-0.4.0/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-net-protocol-0.4.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-smtp",
+      "versionInfo": "0.3.4",
+      "downloadLocation": "https://github.com/ruby/net-smtp",
+      "source": "https://github.com/ruby/net-smtp",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/net-smtp-0.3.4/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-net-smtp-0.3.4"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "net-smtp",
+      "versionInfo": "0.5.2",
+      "downloadLocation": "https://github.com/ruby/net-smtp",
+      "source": "https://github.com/ruby/net-smtp",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/net-smtp-0.5.2/LICENSE.txt",
+          "sha256": "da2679e89aca8a49f2250105d67cf92d9ca5a3fc4e3a2503e6577ffcac9332ab",
+          "bytes": 129
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-net-smtp-0.5.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "nio4r",
+      "versionInfo": "2.8.1",
+      "downloadLocation": "https://github.com/socketry/nio4r",
+      "source": "https://github.com/socketry/nio4r",
+      "licenseConcluded": "MIT OR BSD-2-Clause",
+      "licenseDeclared": "MIT OR BSD-2-Clause",
+      "licenseRaw": "MIT;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-nio4r-2.8.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "nkf",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/ruby/nkf",
+      "source": "https://github.com/ruby/nkf",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-nkf-0.1.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "nokogiri",
+      "versionInfo": "1.19.8",
+      "downloadLocation": "https://nokogiri.org",
+      "source": "https://nokogiri.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/nokogiri-1.19.8-x86_64-linux-gnu/LICENSE-DEPENDENCIES.md",
+          "sha256": "d1e493c109029ebf0ffc5f8df218d6c0ae56fcb7b77508205ec7f16cfbdab13b",
+          "bytes": 133871
+        },
+        {
+          "path": "sbom/licenses/ruby/nokogiri-1.19.8-x86_64-linux-gnu/LICENSE.md",
+          "sha256": "fdc2068b104e269be2946e21d271d340dfd003f0c8f964308cba4404f75db1aa",
+          "bytes": 1290
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-nokogiri-1.19.8"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "observer",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/observer",
+      "source": "https://github.com/ruby/observer",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-observer-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "open-uri",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/ruby/open-uri",
+      "source": "https://github.com/ruby/open-uri",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-open-uri-0.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "open3",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/ruby/open3",
+      "source": "https://github.com/ruby/open3",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-open3-0.1.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "openssl",
+      "versionInfo": "3.1.0",
+      "downloadLocation": "https://github.com/ruby/openssl",
+      "source": "https://github.com/ruby/openssl",
+      "licenseConcluded": "Ruby",
+      "licenseDeclared": "Ruby",
+      "licenseRaw": "Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-openssl-3.1.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "optparse",
+      "versionInfo": "0.3.1",
+      "downloadLocation": "https://github.com/ruby/optparse",
+      "source": "https://github.com/ruby/optparse",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-optparse-0.3.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "ostruct",
+      "versionInfo": "0.5.5",
+      "downloadLocation": "https://github.com/ruby/ostruct",
+      "source": "https://github.com/ruby/ostruct",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-ostruct-0.5.5"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "pathname",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/ruby/pathname",
+      "source": "https://github.com/ruby/pathname",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-pathname-0.2.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "power_assert",
+      "versionInfo": "2.0.3",
+      "downloadLocation": "https://github.com/ruby/power_assert",
+      "source": "https://github.com/ruby/power_assert",
+      "licenseConcluded": "BSD-2-Clause OR Ruby",
+      "licenseDeclared": "BSD-2-Clause OR Ruby",
+      "licenseRaw": "BSD-2-Clause;Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/power_assert-2.0.3/COPYING",
+          "sha256": "245c18c292dfcc2cb0aa68d27756ae660a71e8120801b092fa4663e1b8b696cc",
+          "bytes": 2465
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-power-assert-2.0.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "pp",
+      "versionInfo": "0.4.0",
+      "downloadLocation": "https://github.com/ruby/pp",
+      "source": "https://github.com/ruby/pp",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-pp-0.4.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "pp",
+      "versionInfo": "0.6.4",
+      "downloadLocation": "https://github.com/ruby/pp",
+      "source": "https://github.com/ruby/pp",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/pp-0.6.4/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-pp-0.6.4"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "prettyprint",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/prettyprint",
+      "source": "https://github.com/ruby/prettyprint",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-prettyprint-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "prettyprint",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/ruby/prettyprint",
+      "source": "https://github.com/ruby/prettyprint",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/prettyprint-0.2.1/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-prettyprint-0.2.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "prime",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/ruby/prime",
+      "source": "https://github.com/ruby/prime",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/prime-0.1.2/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-prime-0.1.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "prism",
+      "versionInfo": "2.3.0",
+      "downloadLocation": "https://github.com/ruby/prism",
+      "source": "https://github.com/ruby/prism",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/prism-2.3.0/LICENSE.md",
+          "sha256": "ad6d2bf10a661cba4cfa9cacbe0fc9b54bef3aedc8bb4df0452490753f7021cb",
+          "bytes": 1064
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-prism-2.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "pstore",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/ruby/pstore",
+      "source": "https://github.com/ruby/pstore",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-pstore-0.1.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "psych",
+      "versionInfo": "5.0.1",
+      "downloadLocation": "https://github.com/ruby/psych",
+      "source": "https://github.com/ruby/psych",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-psych-5.0.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "puma",
+      "versionInfo": "6.6.1",
+      "downloadLocation": "https://puma.io",
+      "source": "https://puma.io",
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "licenseRaw": "BSD-3-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/puma-6.6.1/LICENSE",
+          "sha256": "4aa997b8c797a11bc0c6b8439124825970d298dc36b008dfc8d8e65652deee85",
+          "bytes": 1554
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-puma-6.6.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "racc",
+      "versionInfo": "1.6.2",
+      "downloadLocation": "https://github.com/ruby/racc",
+      "source": "https://github.com/ruby/racc",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-racc-1.6.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "racc",
+      "versionInfo": "1.8.1",
+      "downloadLocation": "https://github.com/ruby/racc",
+      "source": "https://github.com/ruby/racc",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/racc-1.8.1/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-racc-1.8.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rack",
+      "versionInfo": "3.2.9",
+      "downloadLocation": "https://github.com/rack/rack",
+      "source": "https://github.com/rack/rack",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rack-3.2.9/MIT-LICENSE",
+          "sha256": "1b7ebcb5691b416620794892b6ff40473485770dbcc6c63bd33409d4cfd0cefc",
+          "bytes": 1108
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rack-3.2.9"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rack-session",
+      "versionInfo": "2.1.2",
+      "downloadLocation": "https://github.com/rack/rack-session",
+      "source": "https://github.com/rack/rack-session",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-rack-session-2.1.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rack-test",
+      "versionInfo": "2.3.0",
+      "downloadLocation": "https://github.com/rack/rack-test",
+      "source": "https://github.com/rack/rack-test",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rack-test-2.3.0/MIT-LICENSE.txt",
+          "sha256": "907800bd370964df539fcb5e194da33b7f825880456e67e25f07bb18492203d2",
+          "bytes": 1135
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rack-test-2.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rackup",
+      "versionInfo": "2.3.1",
+      "downloadLocation": "https://github.com/rack/rackup",
+      "source": "https://github.com/rack/rackup",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-rackup-2.3.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rails",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rails-7.1.6/MIT-LICENSE",
+          "sha256": "717ba1949502290f8e47688ae2e323acd06c8ca47aec9f7596b15f678c1af4a2",
+          "bytes": 1063
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rails-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rails-dom-testing",
+      "versionInfo": "2.3.0",
+      "downloadLocation": "https://github.com/rails/rails-dom-testing",
+      "source": "https://github.com/rails/rails-dom-testing",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rails-dom-testing-2.3.0/MIT-LICENSE",
+          "sha256": "8ce26f35603ffddd982cd1bfdb002c06723c2166ee2bb55f2ee7b1a424d472c1",
+          "bytes": 1081
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rails-dom-testing-2.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rails-html-sanitizer",
+      "versionInfo": "1.7.2",
+      "downloadLocation": "https://github.com/rails/rails-html-sanitizer",
+      "source": "https://github.com/rails/rails-html-sanitizer",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rails-html-sanitizer-1.7.2/MIT-LICENSE",
+          "sha256": "56d1193337b984cd16d1bc835497287d95bac8342c396e88b8cabc00375e9349",
+          "bytes": 1122
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rails-html-sanitizer-1.7.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "railties",
+      "versionInfo": "7.1.6",
+      "downloadLocation": "https://rubyonrails.org",
+      "source": "https://rubyonrails.org",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/railties-7.1.6/MIT-LICENSE",
+          "sha256": "717ba1949502290f8e47688ae2e323acd06c8ca47aec9f7596b15f678c1af4a2",
+          "bytes": 1063
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-railties-7.1.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rake",
+      "versionInfo": "13.0.6",
+      "downloadLocation": "https://github.com/ruby/rake",
+      "source": "https://github.com/ruby/rake",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rake-13.0.6/MIT-LICENSE",
+          "sha256": "3e8179ae8e3354a22ad6c9f08a81ac2e7e39cf7b65c7dd97895cb23bf22cd48c",
+          "bytes": 1051
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rake-13.0.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rake",
+      "versionInfo": "13.4.2",
+      "downloadLocation": "https://github.com/ruby/rake",
+      "source": "https://github.com/ruby/rake",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rake-13.4.2/MIT-LICENSE",
+          "sha256": "3e8179ae8e3354a22ad6c9f08a81ac2e7e39cf7b65c7dd97895cb23bf22cd48c",
+          "bytes": 1051
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rake-13.4.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rbs",
+      "versionInfo": "2.8.2",
+      "downloadLocation": "https://github.com/ruby/rbs",
+      "source": "https://github.com/ruby/rbs",
+      "licenseConcluded": "BSD-2-Clause OR Ruby",
+      "licenseDeclared": "BSD-2-Clause OR Ruby",
+      "licenseRaw": "BSD-2-Clause;Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rbs-2.8.2/COPYING",
+          "sha256": "ce18e8cf25116b1337ec71be21379ca2deb6a0468a09426135fa22744aeff162",
+          "bytes": 2432
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rbs-2.8.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rbs",
+      "versionInfo": "4.1.3",
+      "downloadLocation": "https://github.com/ruby/rbs",
+      "source": "https://github.com/ruby/rbs",
+      "licenseConcluded": "BSD-2-Clause OR Ruby",
+      "licenseDeclared": "BSD-2-Clause OR Ruby",
+      "licenseRaw": "BSD-2-Clause;Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rbs-4.1.3/COPYING",
+          "sha256": "ce18e8cf25116b1337ec71be21379ca2deb6a0468a09426135fa22744aeff162",
+          "bytes": 2432
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rbs-4.1.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rdoc",
+      "versionInfo": "6.5.1.1",
+      "downloadLocation": "https://ruby.github.io/rdoc",
+      "source": "https://ruby.github.io/rdoc",
+      "licenseConcluded": "Ruby",
+      "licenseDeclared": "Ruby",
+      "licenseRaw": "Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-rdoc-6.5.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rdoc",
+      "versionInfo": "8.2.0",
+      "downloadLocation": "https://ruby.github.io/rdoc",
+      "source": "https://ruby.github.io/rdoc",
+      "licenseConcluded": "Ruby OR GPL-2.0-only",
+      "licenseDeclared": "Ruby OR GPL-2.0-only",
+      "licenseRaw": "Ruby;GPL-2.0-only",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rdoc-8.2.0/LICENSE.rdoc",
+          "sha256": "8bdfa1f3290315eca64e8510fd324f489dc08eba3c569667fe9cee1cefdcb4d6",
+          "bytes": 2467
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rdoc-8.2.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "readline",
+      "versionInfo": "0.0.3",
+      "downloadLocation": "https://github.com/ruby/readline",
+      "source": "https://github.com/ruby/readline",
+      "licenseConcluded": "Ruby",
+      "licenseDeclared": "Ruby",
+      "licenseRaw": "Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-readline-0.0.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "readline-ext",
+      "versionInfo": "0.1.5",
+      "downloadLocation": "https://github.com/ruby/readline-ext",
+      "source": "https://github.com/ruby/readline-ext",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-readline-ext-0.1.5"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "reline",
+      "versionInfo": "0.3.2",
+      "downloadLocation": "https://github.com/ruby/reline",
+      "source": "https://github.com/ruby/reline",
+      "licenseConcluded": "Ruby",
+      "licenseDeclared": "Ruby",
+      "licenseRaw": "Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-reline-0.3.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "reline",
+      "versionInfo": "0.8.0",
+      "downloadLocation": "https://github.com/ruby/reline",
+      "source": "https://github.com/ruby/reline",
+      "licenseConcluded": "Ruby",
+      "licenseDeclared": "Ruby",
+      "licenseRaw": "Ruby",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/reline-0.8.0/COPYING",
+          "sha256": "f5eb1b2956d5f7a67b2e5722a3749bc2fe86f9c580f2e3f5a08519cf073b5864",
+          "bytes": 2502
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-reline-0.8.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "resolv",
+      "versionInfo": "0.2.3",
+      "downloadLocation": "https://github.com/ruby/resolv",
+      "source": "https://github.com/ruby/resolv",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-resolv-0.2.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "resolv-replace",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/resolv-replace",
+      "source": "https://github.com/ruby/resolv-replace",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-resolv-replace-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rexml",
+      "versionInfo": "3.4.4",
+      "downloadLocation": "https://github.com/ruby/rexml",
+      "source": "https://github.com/ruby/rexml",
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "licenseRaw": "BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rexml-3.4.4/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rexml-3.4.4"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rinda",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/rinda",
+      "source": "https://github.com/ruby/rinda",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-rinda-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "rss",
+      "versionInfo": "0.3.1",
+      "downloadLocation": "https://github.com/ruby/rss",
+      "source": "https://github.com/ruby/rss",
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "licenseRaw": "BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/rss-0.3.1/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-rss-0.3.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "ruby2_keywords",
+      "versionInfo": "0.0.5",
+      "downloadLocation": "https://github.com/ruby/ruby2_keywords",
+      "source": "https://github.com/ruby/ruby2_keywords",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-ruby2-keywords-0.0.5"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "securerandom",
+      "versionInfo": "0.2.2",
+      "downloadLocation": "https://github.com/ruby/securerandom",
+      "source": "https://github.com/ruby/securerandom",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-securerandom-0.2.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "securerandom",
+      "versionInfo": "0.4.1",
+      "downloadLocation": "https://github.com/ruby/securerandom",
+      "source": "https://github.com/ruby/securerandom",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/securerandom-0.4.1/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-securerandom-0.4.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "set",
+      "versionInfo": "1.0.3",
+      "downloadLocation": "https://github.com/ruby/set",
+      "source": "https://github.com/ruby/set",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-set-1.0.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "shellwords",
+      "versionInfo": "0.1.0",
+      "downloadLocation": "https://github.com/ruby/shellwords",
+      "source": "https://github.com/ruby/shellwords",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-shellwords-0.1.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "singleton",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/singleton",
+      "source": "https://github.com/ruby/singleton",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-singleton-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "stringio",
+      "versionInfo": "3.0.4",
+      "downloadLocation": "https://github.com/ruby/stringio",
+      "source": "https://github.com/ruby/stringio",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-stringio-3.0.4"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "strscan",
+      "versionInfo": "3.0.7",
+      "downloadLocation": "https://github.com/ruby/strscan",
+      "source": "https://github.com/ruby/strscan",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-strscan-3.0.7"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "syntax_suggest",
+      "versionInfo": "1.1.0",
+      "downloadLocation": "https://github.com/ruby/syntax_suggest.git",
+      "source": "https://github.com/ruby/syntax_suggest.git",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-syntax-suggest-1.1.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "syslog",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/syslog",
+      "source": "https://github.com/ruby/syslog",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-syslog-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "tempfile",
+      "versionInfo": "0.1.3",
+      "downloadLocation": "https://github.com/ruby/tempfile",
+      "source": "https://github.com/ruby/tempfile",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-tempfile-0.1.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "test-unit",
+      "versionInfo": "3.5.7",
+      "downloadLocation": "http://test-unit.github.io/",
+      "source": "http://test-unit.github.io/",
+      "licenseConcluded": "Ruby OR BSD-3-Clause OR PSF-2.0",
+      "licenseDeclared": "Ruby OR BSD-3-Clause OR PSF-2.0",
+      "licenseRaw": "Ruby;BSDL;PSFL",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/test-unit-3.5.7/COPYING",
+          "sha256": "c44a8750bdf1bbeb20d3a34a72a613f74cfa103d76def85f2893ad3658fdc298",
+          "bytes": 2593
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-test-unit-3.5.7"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "thor",
+      "versionInfo": "1.5.0",
+      "downloadLocation": "https://github.com/rails/thor",
+      "source": "https://github.com/rails/thor",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/thor-1.5.0/LICENSE.md",
+          "sha256": "4df3e92a124b84d6767b1a0f1302600ea41d7616cda0b0fc40c1eefe4c9e414b",
+          "bytes": 1075
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-thor-1.5.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "time",
+      "versionInfo": "0.2.2",
+      "downloadLocation": "https://github.com/ruby/time",
+      "source": "https://github.com/ruby/time",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-time-0.2.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "timeout",
+      "versionInfo": "0.3.1",
+      "downloadLocation": "https://github.com/ruby/timeout",
+      "source": "https://github.com/ruby/timeout",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-timeout-0.3.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "timeout",
+      "versionInfo": "0.6.1",
+      "downloadLocation": "https://github.com/ruby/timeout",
+      "source": "https://github.com/ruby/timeout",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/timeout-0.6.1/COPYING",
+          "sha256": "967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb",
+          "bytes": 2427
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-timeout-0.6.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "tmpdir",
+      "versionInfo": "0.1.3",
+      "downloadLocation": "https://github.com/ruby/tmpdir",
+      "source": "https://github.com/ruby/tmpdir",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-tmpdir-0.1.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "tsort",
+      "versionInfo": "0.1.1",
+      "downloadLocation": "https://github.com/ruby/tsort",
+      "source": "https://github.com/ruby/tsort",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-tsort-0.1.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "tsort",
+      "versionInfo": "0.2.0",
+      "downloadLocation": "https://github.com/ruby/tsort",
+      "source": "https://github.com/ruby/tsort",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/tsort-0.2.0/LICENSE.txt",
+          "sha256": "a5e3042dacb53eebda91f3b1caefbfec8307711df8c4ed1ed20e4e97c43307a4",
+          "bytes": 1282
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-tsort-0.2.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "typeprof",
+      "versionInfo": "0.21.3",
+      "downloadLocation": "https://github.com/ruby/typeprof",
+      "source": "https://github.com/ruby/typeprof",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/typeprof-0.21.3/LICENSE",
+          "sha256": "95cd21d4a07b334e02652b823c3f2f95bde5b0e361190da46769ba4e95d4d328",
+          "bytes": 1079
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-typeprof-0.21.3"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "tzinfo",
+      "versionInfo": "2.0.6",
+      "downloadLocation": "https://tzinfo.github.io",
+      "source": "https://tzinfo.github.io",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/tzinfo-2.0.6/LICENSE",
+          "sha256": "fc3d625cad2c31a7ae7511bb966f5df841ee9edbb3b30cb367b80d634cff25f3",
+          "bytes": 1060
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-tzinfo-2.0.6"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "un",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/ruby/un",
+      "source": "https://github.com/ruby/un",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-un-0.2.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "uri",
+      "versionInfo": "0.12.5",
+      "downloadLocation": "https://github.com/ruby/uri",
+      "source": "https://github.com/ruby/uri",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-uri-0.12.5"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "weakref",
+      "versionInfo": "0.1.2",
+      "downloadLocation": "https://github.com/ruby/weakref",
+      "source": "https://github.com/ruby/weakref",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-weakref-0.1.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "websocket-driver",
+      "versionInfo": "0.9.2",
+      "downloadLocation": "https://github.com/faye/websocket-driver-ruby",
+      "source": "https://github.com/faye/websocket-driver-ruby",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "licenseRaw": "Apache-2.0",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/websocket-driver-0.9.2/LICENSE.md",
+          "sha256": "2fbd9092e779d0195cfcada9471d1208c152a6ae183786975b6b59966e9f5e8d",
+          "bytes": 558
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-websocket-driver-0.9.2"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "websocket-extensions",
+      "versionInfo": "0.3.0",
+      "downloadLocation": "https://github.com/faye/websocket-extensions-ruby",
+      "source": "https://github.com/faye/websocket-extensions-ruby",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "licenseRaw": "Apache-2.0",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/websocket-extensions-0.3.0/LICENSE.md",
+          "sha256": "79fee01f66f7aa9b4a79d1d0e7082f777aa2b0eed131a340b32c0224e7cdfe16",
+          "bytes": 558
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-websocket-extensions-0.3.0"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "yaml",
+      "versionInfo": "0.2.1",
+      "downloadLocation": "https://github.com/ruby/yaml",
+      "source": "https://github.com/ruby/yaml",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-yaml-0.2.1"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "zeitwerk",
+      "versionInfo": "2.8.4",
+      "downloadLocation": "https://github.com/fxn/zeitwerk",
+      "source": "https://github.com/fxn/zeitwerk",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "licenseRaw": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/ruby/zeitwerk-2.8.4/MIT-LICENSE",
+          "sha256": "d62aa540df61de1eb23f943a6a28e129664e45aae4299db77fe89a2bded76ec8",
+          "bytes": 1061
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-zeitwerk-2.8.4"
+    },
+    {
+      "type": "library",
+      "language": "ruby",
+      "name": "zlib",
+      "versionInfo": "3.0.1",
+      "downloadLocation": "https://github.com/ruby/zlib",
+      "source": "https://github.com/ruby/zlib",
+      "licenseConcluded": "Ruby OR BSD-2-Clause",
+      "licenseDeclared": "Ruby OR BSD-2-Clause",
+      "licenseRaw": "Ruby;BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [],
+      "licenseNote": "no standalone license file present in the installed gem; SPDX label taken from gemspec metadata",
+      "SPDXID": "SPDXRef-Pkg-zlib-3.0.1"
+    },
+    {
+      "type": "library",
+      "language": "python",
+      "name": "psycopg",
+      "versionInfo": "3.2.3",
+      "downloadLocation": "https://psycopg.org/psycopg3/",
+      "source": "https://psycopg.org/psycopg3/",
+      "licenseConcluded": "LGPL-3.0-only",
+      "licenseDeclared": "LGPL-3.0-only",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/python/psycopg-3.2.3/LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+          "bytes": 7652
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-psycopg-3.2.3"
+    },
+    {
+      "type": "library",
+      "language": "python",
+      "name": "psycopg-binary",
+      "versionInfo": "3.2.3",
+      "downloadLocation": "https://psycopg.org/psycopg3/",
+      "source": "https://psycopg.org/psycopg3/",
+      "licenseConcluded": "LGPL-3.0-only",
+      "licenseDeclared": "LGPL-3.0-only",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/python/psycopg_binary-3.2.3/LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+          "bytes": 7652
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-psycopg-binary-3.2.3"
+    },
+    {
+      "type": "library",
+      "language": "python",
+      "name": "PyMySQL",
+      "versionInfo": "1.1.1",
+      "downloadLocation": "https://github.com/PyMySQL/PyMySQL",
+      "source": "https://github.com/PyMySQL/PyMySQL",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/python/PyMySQL-1.1.1/LICENSE",
+          "sha256": "314120dc65f0800f738a4b31400c76ee14decd1fbe77ce9c3540a421b86ea7b6",
+          "bytes": 1070
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-PyMySQL-1.1.1"
+    },
+    {
+      "type": "library",
+      "language": "python",
+      "name": "typing_extensions",
+      "versionInfo": "4.16.0",
+      "downloadLocation": "https://github.com/python/typing_extensions",
+      "source": "https://github.com/python/typing_extensions",
+      "licenseConcluded": "PSF-2.0",
+      "licenseDeclared": "PSF-2.0",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/python/typing_extensions-4.16.0/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "bytes": 13936
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-typing-extensions-4.16.0"
+    },
+    {
+      "type": "library",
+      "language": "python",
+      "name": "packaging",
+      "versionInfo": "26.4",
+      "downloadLocation": "https://github.com/pypa/packaging",
+      "source": "https://github.com/pypa/packaging",
+      "licenseConcluded": "Apache-2.0 OR BSD-2-Clause",
+      "licenseDeclared": "Apache-2.0 OR BSD-2-Clause",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/python/packaging-26.4/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "bytes": 197
+        },
+        {
+          "path": "sbom/licenses/python/packaging-26.4/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "bytes": 10174
+        },
+        {
+          "path": "sbom/licenses/python/packaging-26.4/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "bytes": 1344
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-packaging-26.4"
+    },
+    {
+      "type": "library",
+      "language": "python",
+      "name": "pip",
+      "versionInfo": "24.0",
+      "downloadLocation": "https://pip.pypa.io/",
+      "source": "https://pip.pypa.io/",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/python/pip-24.0/LICENSE.txt",
+          "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+          "bytes": 1093
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-pip-24.0"
+    },
+    {
+      "type": "library",
+      "language": "python",
+      "name": "setuptools",
+      "versionInfo": "79.0.1",
+      "downloadLocation": "https://github.com/pypa/setuptools",
+      "source": "https://github.com/pypa/setuptools",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/python/setuptools-79.0.1/LICENSE",
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "bytes": 1023
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-setuptools-79.0.1"
+    },
+    {
+      "type": "library",
+      "language": "python",
+      "name": "wheel",
+      "versionInfo": "0.46.3",
+      "downloadLocation": "https://github.com/pypa/wheel",
+      "source": "https://github.com/pypa/wheel",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "sbom/licenses/python/wheel-0.46.3/LICENSE.txt",
+          "sha256": "30c23618679108f3e8ea1d2a658c7ca417bdfc891c98ef1a89fa4ff0c9828654",
+          "bytes": 1107
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-wheel-0.46.3"
+    },
+    {
+      "type": "application",
+      "name": "tareweave-harbor",
+      "versionInfo": "1.0.0",
+      "downloadLocation": "self-authored submission (repository URL recorded in delivery assets)",
+      "source": "self-authored: instruction, environment, solution, tests, mutants, checks, tools, plan",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "filesAnalyzed": false,
+      "licenseTexts": [
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        }
+      ],
+      "SPDXID": "SPDXRef-Pkg-tareweave-harbor-1.0.0"
+    },
+    {
+      "type": "dataset",
+      "name": "tareweave-synthetic-seed",
+      "versionInfo": "37f8618af0f1",
+      "downloadLocation": "self-authored: tools/gen_seed.py",
+      "source": "self-authored locked fixtures",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "filesAnalyzed": false,
+      "synthetic": true,
+      "locked_digest": "37f8618af0f19477f8dbc6fb7bca5644717513aefd62247679123ecc35577945",
+      "files": {
+        "environment/mysql-init/001_schema.sql": "efdaee07a2a3e17570581cee1ea6f9469cb8d4948be7dd2955c7847e365f0973",
+        "environment/mysql-init/002_seed.sql": "a894469e4a799de8e5f64bb38c821249ce787c77e4b1c2cf5db0ee81b9770eaf",
+        "environment/pg/init/000_reset.sql": "9d49583dbba397a00826bf393b5f8ad04dd1681209ddc9d7eabe87218516004a",
+        "environment/pg/init/001_schema.sql": "f79a0857247a98018ea16230c0667b28a48917e4b3bc79ed6b26b7a74080c2d2",
+        "environment/pg/init/002_seed.sql": "982913b1a8e5b9c49ebec912cecda641ce1fcd2e79ea8074badda471d9f6ec1b",
+        "isolation_matrix.json": "e705896621bd4ef52ecfbec716a8b9c469dc0e47a1506ae35a0816061af8904e",
+        "legacy_ledger.json": "1a62a805a3219278e6f61c967ad0d9280ae13fb06ee0e68ef44af2b258dfcaf0",
+        "seed_plan.json": "4aeecaf18db0083924e0a3093b4c9234d76b921e31523d8646d4f52c595d13c1"
+      },
+      "licenseTexts": [],
+      "SPDXID": "SPDXRef-Pkg-tareweave-synthetic-seed-37f8618af0f1"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+ Container tareweave-grader-run-87b7d28b2d97 Creating 
+ Container tareweave-grader-run-87b7d28b2d97 Created 
+FAIL G1: cutoff equality
+  set clock 2026-03-01T09:59:59Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G2: partial receipt and frozen snapshot
+  set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G3: piece conservation and duplicate assignment
+  set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G4: tare, gross weight and volume
+  set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G5: positions and DG isolation
+  set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G6: integer moment and envelope
+  set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G7: MTOW and payload
+  set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G8: concurrent release and idempotency
+  set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G9: fault injection and outbox atomicity
+  set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}
+FAIL G10: replay dedupe and reconciliation
+  first sync -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'bridged workflow is not implemented'}}
+FAIL G11: hash refusal and legacy back reference
+  cutover with wrong hash -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'bridged workflow is not implemented'}}

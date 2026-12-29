@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -796,7 +796,7 @@
+ 	if err := q.QueryRowContext(ctx, "SELECT COUNT(*) FROM fault_injection WHERE point = $1", point).Scan(&n); err != nil {
+ 		return false, err
+ 	}
+-	return n > 0, nil
++	return false, nil
+ }
+ 
+ func (s *planServer) handleRelease(w http.ResponseWriter, r *http.Request) error {

@@ -1,0 +1,13 @@
+diff --git a/internal/api/bridge.go b/internal/api/bridge.go
+--- a/internal/api/bridge.go
++++ b/internal/api/bridge.go
+@@ -320,9 +320,6 @@
+ 		}
+ 	}
+ 	computed := legacyHash(rows)
+-	if req.ExpectedHash != computed {
+-		return newErr(409, "HASH_MISMATCH", map[string]any{"expected_hash": req.ExpectedHash, "computed_hash": computed}, "expected hash does not match the legacy ledger")
+-	}
+ 	tx, err := s.pg.BeginTx(ctx, nil)
+ 	if err != nil {
+ 		return err

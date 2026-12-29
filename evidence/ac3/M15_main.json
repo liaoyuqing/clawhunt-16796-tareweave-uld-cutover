@@ -1,0 +1,84 @@
+{
+  "phase": "main",
+  "passed": 10,
+  "total": 11,
+  "groups": [
+    {
+      "id": "G1",
+      "title": "cutoff equality",
+      "ok": true,
+      "detail": "cutoff closed at equality and after",
+      "elapsed_ms": 94
+    },
+    {
+      "id": "G2",
+      "title": "partial receipt and frozen snapshot",
+      "ok": true,
+      "detail": "partial receipt, idempotency, over-receipt and frozen snapshot checks",
+      "elapsed_ms": 106
+    },
+    {
+      "id": "G3",
+      "title": "piece conservation and duplicate assignment",
+      "ok": true,
+      "detail": "piece conservation and duplicate assignment checks",
+      "elapsed_ms": 164
+    },
+    {
+      "id": "G4",
+      "title": "tare, gross weight and volume",
+      "ok": true,
+      "detail": "tare-aware gross weight, position weight and volume boundaries",
+      "elapsed_ms": 155
+    },
+    {
+      "id": "G5",
+      "title": "positions and DG isolation",
+      "ok": true,
+      "detail": "position uniqueness and DG/temperature isolation checks",
+      "elapsed_ms": 141
+    },
+    {
+      "id": "G6",
+      "title": "integer moment and envelope",
+      "ok": false,
+      "detail": "CG equal to closed envelope limit must pass -> 422 {'ok': False, 'errors': ['CG_OUT_OF_ENVELOPE'], 'flight_id': 'G6A-a74986', 'snapshot_sha256': '4b658a494145ea25f11b5669de1f3cdd3ed0e50bf63803b8e383f3582ff06bc4', 'total_weight_kg': 15000, 'payload_kg': 3000, 'moment_kg_cm': 1500000, 'cg_centi_cm': 10000, 'lo_centi_cm': 10000, 'hi_centi_cm': 10000, 'ulds': [{'uld_id': 'U-b92255', 'uld_type': 'HUL', 'position': 'H1', 'tare_kg': 60, 'items_weight_kg': 2940, 'gross_kg': 3000, 'volume_dm3': 100, 'awb_count': 1}]}",
+      "elapsed_ms": 103
+    },
+    {
+      "id": "G7",
+      "title": "MTOW and payload",
+      "ok": true,
+      "detail": "MTOW and maximum payload checks including exact boundaries",
+      "elapsed_ms": 221
+    },
+    {
+      "id": "G8",
+      "title": "concurrent release and idempotency",
+      "ok": true,
+      "detail": "manifest integrity, idempotency, concurrency and plan validation on release",
+      "elapsed_ms": 326
+    },
+    {
+      "id": "G9",
+      "title": "fault injection and outbox atomicity",
+      "ok": true,
+      "detail": "release, release lines and outbox roll back together on injected faults",
+      "elapsed_ms": 449
+    },
+    {
+      "id": "G10",
+      "title": "replay dedupe and reconciliation",
+      "ok": true,
+      "detail": "legacy sync, snapshot/event replay dedupe and reconciliation checks",
+      "elapsed_ms": 117
+    },
+    {
+      "id": "G11",
+      "title": "hash refusal and legacy back reference",
+      "ok": true,
+      "detail": "hash mismatch refusal, sync completeness and legacy back references",
+      "elapsed_ms": 56
+    }
+  ]
+}

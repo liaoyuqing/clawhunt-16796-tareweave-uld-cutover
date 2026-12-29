@@ -1,0 +1,84 @@
+{
+  "phase": "main",
+  "passed": 10,
+  "total": 11,
+  "groups": [
+    {
+      "id": "G1",
+      "title": "cutoff equality",
+      "ok": true,
+      "detail": "cutoff closed at equality and after",
+      "elapsed_ms": 99
+    },
+    {
+      "id": "G2",
+      "title": "partial receipt and frozen snapshot",
+      "ok": true,
+      "detail": "partial receipt, idempotency, over-receipt and frozen snapshot checks",
+      "elapsed_ms": 108
+    },
+    {
+      "id": "G3",
+      "title": "piece conservation and duplicate assignment",
+      "ok": true,
+      "detail": "piece conservation and duplicate assignment checks",
+      "elapsed_ms": 203
+    },
+    {
+      "id": "G4",
+      "title": "tare, gross weight and volume",
+      "ok": true,
+      "detail": "tare-aware gross weight, position weight and volume boundaries",
+      "elapsed_ms": 204
+    },
+    {
+      "id": "G5",
+      "title": "positions and DG isolation",
+      "ok": true,
+      "detail": "position uniqueness and DG/temperature isolation checks",
+      "elapsed_ms": 310
+    },
+    {
+      "id": "G6",
+      "title": "integer moment and envelope",
+      "ok": true,
+      "detail": "integer moment, closed bounds and piecewise-linear envelope interpolation",
+      "elapsed_ms": 372
+    },
+    {
+      "id": "G7",
+      "title": "MTOW and payload",
+      "ok": true,
+      "detail": "MTOW and maximum payload checks including exact boundaries",
+      "elapsed_ms": 240
+    },
+    {
+      "id": "G8",
+      "title": "concurrent release and idempotency",
+      "ok": true,
+      "detail": "manifest integrity, idempotency, concurrency and plan validation on release",
+      "elapsed_ms": 343
+    },
+    {
+      "id": "G9",
+      "title": "fault injection and outbox atomicity",
+      "ok": false,
+      "detail": "fault after_release_insert -> 200 {'flight_id': 'G9-da53ba', 'version': 1, 'manifest_sha256': 'cfc2ae6e734f4d1e3c6f98b3464da7f1b06572149f5d2f2d8f6c884a9bb9e6c3', 'snapshot_sha256': '2cd0b21a9bec3bc1bfd0bbd07aff136e0c0119957e7bceb26451063f989ffaaa', 'sealed_at': '2026-03-01T09:00:00Z', 'lines': [{'awb': 'G9-da53ba-A', 'uld_id': 'U-c816b3', 'position': 'P2', 'pieces': 1, 'weight_kg': 100, 'volume_dm3': 100, 'dg_class': 'NONE'}, {'awb': 'G9-da53ba-B', 'uld_id': 'U-602e9b', 'position': 'P3', 'pieces': 1, 'weight_kg': 100, 'volume_dm3': 100, 'dg_class': 'NONE'}], 'integrity_ok': True}",
+      "elapsed_ms": 141
+    },
+    {
+      "id": "G10",
+      "title": "replay dedupe and reconciliation",
+      "ok": true,
+      "detail": "legacy sync, snapshot/event replay dedupe and reconciliation checks",
+      "elapsed_ms": 140
+    },
+    {
+      "id": "G11",
+      "title": "hash refusal and legacy back reference",
+      "ok": true,
+      "detail": "hash mismatch refusal, sync completeness and legacy back references",
+      "elapsed_ms": 77
+    }
+  ]
+}

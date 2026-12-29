@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-553f495c9a9e Creating 
+ Container tareweave-grader-run-553f495c9a9e Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+FAIL G7: MTOW and payload
+  total weight above MTOW -> 201 {'awb': 'G7-a836b2-C', 'uld_id': 'U-0d0a0f', 'position': 'Q2', 'pieces': 1, 'weight_kg': 1, 'volume_dm3': 100, 'dg_class': 'NONE', 'temp_class': 'AMB'}
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference

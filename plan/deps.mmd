@@ -1,0 +1,13 @@
+%% TareWeave migration milestone dependency graph (acyclic, 8 nodes, 8 edges)
+graph LR
+  M0["M0 contract + locked seed"] --> M1["M1 legacy defect baseline"]
+  M1 --> M2A["M2A accept + plan core"]
+  M1 --> M2B["M2B legacy bridge + cutover"]
+  M2A --> M3A["M3A black-box grader"]
+  M2B --> M3A
+  M2A --> M3B["M3B mutation gate"]
+  M2B --> M3B
+  M3A --> M4["M4 trial + anti-cheat audit"]
+  M3B --> M4
+  M4 --> M5["M5 cold start + licence + package"]
+  M3B --> M5

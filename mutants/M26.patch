@@ -1,0 +1,16 @@
+diff --git a/internal/api/bridge.go b/internal/api/bridge.go
+--- a/internal/api/bridge.go
++++ b/internal/api/bridge.go
+@@ -113,12 +113,6 @@
+ 	if err != nil {
+ 		return err
+ 	}
+-	for _, row := range rows {
+-		computed := legacyChecksum(row)
+-		if computed != row.Checksum {
+-			return newErr(409, "LEGACY_CHECKSUM_MISMATCH", map[string]any{"legacy_id": row.ID, "expected": row.Checksum, "computed": computed}, "legacy row checksum does not match its content")
+-		}
+-	}
+ 	tx, err := s.pg.BeginTx(ctx, nil)
+ 	if err != nil {
+ 		return err

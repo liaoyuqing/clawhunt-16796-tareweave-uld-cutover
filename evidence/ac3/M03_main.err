@@ -1,0 +1,15 @@
+ Container tareweave-grader-run-d34acd468be1 Creating 
+ Container tareweave-grader-run-d34acd468be1 Created 
+PASS G1: cutoff equality
+FAIL G2: partial receipt and frozen snapshot
+  snapshot must contain only bookings with receipts: [{'awb': 'G2-68ddf7-A', 'pieces': 3, 'weight_kg': 900, 'volume_dm3': 2400}, {'awb': 'G2-68ddf7-B', 'pieces': 1, 'weight_kg': 250, 'volume_dm3': 700}, {'awb': 'G2-68ddf7-C', 'pieces': 0, 'weight_kg': 0, 'volume_dm3': 0}]
+FAIL G3: piece conservation and duplicate assignment
+  awb outside snapshot -> 201 {'awb': 'G3-b02e7c-X', 'uld_id': 'U-417412', 'position': 'P3', 'pieces': 0, 'weight_kg': 0, 'volume_dm3': 0, 'dg_class': 'NONE', 'temp_class': 'AMB'}
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference

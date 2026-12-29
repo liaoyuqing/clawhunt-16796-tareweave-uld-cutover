@@ -1,0 +1,1997 @@
+diff --git a/internal/api/accept.go b/internal/api/accept.go
+--- a/internal/api/accept.go
++++ b/internal/api/accept.go
+@@ -2,23 +2,375 @@
+ 
+ import (
+ 	"database/sql"
++	"encoding/json"
++	"errors"
+ 	"net/http"
++	"strings"
++	"time"
+ )
+ 
+-// RegisterAccept wires the acceptd HTTP routes. This starter build exposes only
+-// a health probe and rejects every workflow route with 501 Not Implemented.
+-// Implement the full contract described in instruction.md.
+-func RegisterAccept(mux *http.ServeMux, _ *sql.DB, _ *sql.DB) {
++type acceptServer struct {
++	pg *sql.DB
++}
++
++func RegisterAccept(mux *http.ServeMux, pg *sql.DB, _ *sql.DB) {
++	s := &acceptServer{pg: pg}
+ 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+-		w.Header().Set("Content-Type", "application/json")
+-		w.WriteHeader(200)
+-		_, _ = w.Write([]byte("{\"ok\":true,\"service\":\"acceptd\",\"implemented\":false}"))
++		writeJSON(w, 200, map[string]any{"ok": true, "service": "acceptd"})
+ 	})
+-	mux.HandleFunc("/", acceptNotImplemented)
+-}
+-
+-func acceptNotImplemented(w http.ResponseWriter, r *http.Request) {
+-	w.Header().Set("Content-Type", "application/json")
+-	w.WriteHeader(501)
+-	_, _ = w.Write([]byte("{\"error\":{\"code\":\"NOT_IMPLEMENTED\",\"message\":\"acceptd workflow is not implemented\"}}"))
+-}
++	wrap := func(h func(http.ResponseWriter, *http.Request) error) http.HandlerFunc {
++		return func(w http.ResponseWriter, r *http.Request) {
++			if err := h(w, r); err != nil {
++				writeErr(w, err)
++			}
++		}
++	}
++	mux.HandleFunc("PUT /admin/clock", wrap(s.handleClock))
++	mux.HandleFunc("POST /bookings", wrap(s.handleCreateBooking))
++	mux.HandleFunc("GET /bookings/{awb}", wrap(s.handleGetBooking))
++	mux.HandleFunc("POST /receipts", wrap(s.handleReceipt))
++	mux.HandleFunc("POST /flights/{flight_id}/freeze", wrap(s.handleFreeze))
++	mux.HandleFunc("GET /flights/{flight_id}/snapshot", wrap(s.handleGetSnapshot))
++	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
++		writeErr(w, newErr(404, "NOT_FOUND", nil, "unknown route"))
++	})
++}
++
++func utcStamp(t time.Time) string { return t.UTC().Format(time.RFC3339) }
++
++func (s *acceptServer) handleClock(w http.ResponseWriter, r *http.Request) error {
++	var req struct {
++		Now string `json:"now"`
++	}
++	if err := decodeJSON(r, &req); err != nil {
++		return err
++	}
++	t, err := time.Parse(time.RFC3339, req.Now)
++	if err != nil {
++		return newErr(400, "BAD_CLOCK", nil, "now must be RFC3339")
++	}
++	if _, err := s.pg.ExecContext(r.Context(), "UPDATE clock SET now_ts = $1 WHERE id = 1", t.UTC()); err != nil {
++		return err
++	}
++	writeJSON(w, 200, map[string]any{"now": utcStamp(t)})
++	return nil
++}
++
++type bookingReq struct {
++	AWB       string `json:"awb"`
++	FlightID  string `json:"flight_id"`
++	Pieces    int    `json:"pieces"`
++	WeightKg  int    `json:"weight_kg"`
++	VolumeDm3 int    `json:"volume_dm3"`
++	TempClass string `json:"temp_class"`
++	DGClass   string `json:"dg_class"`
++}
++
++type bookingView struct {
++	AWB               string `json:"awb"`
++	FlightID          string `json:"flight_id"`
++	Pieces            int    `json:"pieces"`
++	WeightKg          int    `json:"weight_kg"`
++	VolumeDm3         int    `json:"volume_dm3"`
++	TempClass         string `json:"temp_class"`
++	DGClass           string `json:"dg_class"`
++	Status            string `json:"status"`
++	ReceivedPieces    int    `json:"received_pieces"`
++	ReceivedWeightKg  int    `json:"received_weight_kg"`
++	ReceivedVolumeDm3 int    `json:"received_volume_dm3"`
++}
++
++func validTemp(v string) bool { return v == "AMB" || v == "CRT" || v == "FRZ" }
++
++func validDG(v string) bool {
++	switch v {
++	case "NONE", "RX", "CA", "CO", "ID":
++		return true
++	}
++	return false
++}
++
++func (s *acceptServer) handleCreateBooking(w http.ResponseWriter, r *http.Request) error {
++	var req bookingReq
++	if err := decodeJSON(r, &req); err != nil {
++		return err
++	}
++	req.AWB = strings.TrimSpace(req.AWB)
++	if req.AWB == "" || len(req.AWB) > 32 {
++		return newErr(422, "VALIDATION", map[string]any{"field": "awb"}, "awb must be 1..32 characters")
++	}
++	if req.Pieces <= 0 || req.WeightKg <= 0 || req.VolumeDm3 <= 0 {
++		return newErr(422, "VALIDATION", map[string]any{"field": "pieces|weight_kg|volume_dm3"}, "pieces, weight_kg and volume_dm3 must be positive")
++	}
++	if !validTemp(req.TempClass) {
++		return newErr(422, "VALIDATION", map[string]any{"field": "temp_class"}, "temp_class must be AMB, CRT or FRZ")
++	}
++	if !validDG(req.DGClass) {
++		return newErr(422, "VALIDATION", map[string]any{"field": "dg_class"}, "dg_class must be NONE, RX, CA, CO or ID")
++	}
++	ctx := r.Context()
++	var one int
++	err := s.pg.QueryRowContext(ctx, "SELECT 1 FROM flights WHERE flight_id = $1", req.FlightID).Scan(&one)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "FLIGHT_NOT_FOUND", map[string]any{"flight_id": req.FlightID}, "flight does not exist")
++	}
++	if err != nil {
++		return err
++	}
++	now, err := readClock(ctx, s.pg)
++	if err != nil {
++		return err
++	}
++	_, err = s.pg.ExecContext(ctx, "INSERT INTO bookings(awb, flight_id, pieces, weight_kg, volume_dm3, temp_class, dg_class, status, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,'BOOKED',$8)",
++		req.AWB, req.FlightID, req.Pieces, req.WeightKg, req.VolumeDm3, req.TempClass, req.DGClass, now)
++	if isUniqueViolation(err) {
++		return newErr(409, "AWB_EXISTS", map[string]any{"awb": req.AWB}, "booking already exists")
++	}
++	if err != nil {
++		return err
++	}
++	writeJSON(w, 201, bookingView{AWB: req.AWB, FlightID: req.FlightID, Pieces: req.Pieces, WeightKg: req.WeightKg, VolumeDm3: req.VolumeDm3, TempClass: req.TempClass, DGClass: req.DGClass, Status: "BOOKED"})
++	return nil
++}
++
++func (s *acceptServer) handleGetBooking(w http.ResponseWriter, r *http.Request) error {
++	awb := r.PathValue("awb")
++	var v bookingView
++	err := s.pg.QueryRowContext(r.Context(), `SELECT b.awb, b.flight_id, b.pieces, b.weight_kg, b.volume_dm3, b.temp_class, b.dg_class, b.status,
++		COALESCE((SELECT SUM(x.pieces) FROM receipts x WHERE x.awb = b.awb), 0),
++		COALESCE((SELECT SUM(x.weight_kg) FROM receipts x WHERE x.awb = b.awb), 0),
++		COALESCE((SELECT SUM(x.volume_dm3) FROM receipts x WHERE x.awb = b.awb), 0)
++		FROM bookings b WHERE b.awb = $1`, awb).Scan(&v.AWB, &v.FlightID, &v.Pieces, &v.WeightKg, &v.VolumeDm3, &v.TempClass, &v.DGClass, &v.Status, &v.ReceivedPieces, &v.ReceivedWeightKg, &v.ReceivedVolumeDm3)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "BOOKING_NOT_FOUND", map[string]any{"awb": awb}, "booking does not exist")
++	}
++	if err != nil {
++		return err
++	}
++	writeJSON(w, 200, v)
++	return nil
++}
++
++type receiptView struct {
++	ReceiptID         int64  `json:"receipt_id"`
++	AWB               string `json:"awb"`
++	Pieces            int    `json:"pieces"`
++	WeightKg          int    `json:"weight_kg"`
++	VolumeDm3         int    `json:"volume_dm3"`
++	ReceivedPieces    int    `json:"received_pieces"`
++	ReceivedWeightKg  int    `json:"received_weight_kg"`
++	ReceivedVolumeDm3 int    `json:"received_volume_dm3"`
++	Status            string `json:"status"`
++	ReceivedAt        string `json:"received_at"`
++}
++
++func (s *acceptServer) handleReceipt(w http.ResponseWriter, r *http.Request) error {
++	key, err := requireIdemKey(r)
++	if err != nil {
++		return err
++	}
++	var req struct {
++		AWB       string `json:"awb"`
++		Pieces    int    `json:"pieces"`
++		WeightKg  int    `json:"weight_kg"`
++		VolumeDm3 int    `json:"volume_dm3"`
++	}
++	if err := decodeJSON(r, &req); err != nil {
++		return err
++	}
++	ctx := r.Context()
++	tx, err := s.pg.BeginTx(ctx, nil)
++	if err != nil {
++		return err
++	}
++	defer func() { _ = tx.Rollback() }()
++	if status, body, found, err := idemGet(ctx, tx, "receipt", key); err != nil {
++		return err
++	} else if found {
++		if err := tx.Commit(); err != nil {
++			return err
++		}
++		writeRawJSON(w, status, body)
++		return nil
++	}
++	if req.AWB == "" || req.Pieces <= 0 || req.WeightKg < 0 || req.VolumeDm3 < 0 {
++		return newErr(422, "VALIDATION", nil, "awb, pieces > 0, weight_kg >= 0 and volume_dm3 >= 0 are required")
++	}
++	var flightID string
++	var bookedPieces, bookedWeight, bookedVolume int
++	err = tx.QueryRowContext(ctx, "SELECT flight_id, pieces, weight_kg, volume_dm3 FROM bookings WHERE awb = $1 FOR UPDATE", req.AWB).Scan(&flightID, &bookedPieces, &bookedWeight, &bookedVolume)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "BOOKING_NOT_FOUND", map[string]any{"awb": req.AWB}, "booking does not exist")
++	}
++	if err != nil {
++		return err
++	}
++	var frozen bool
++	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM flight_snapshots WHERE flight_id = $1)", flightID).Scan(&frozen); err != nil {
++		return err
++	}
++	if frozen {
++		return newErr(409, "FLIGHT_FROZEN", map[string]any{"awb": req.AWB, "flight_id": flightID}, "flight is already frozen")
++	}
++	var cutoff time.Time
++	if err := tx.QueryRowContext(ctx, "SELECT cutoff_at FROM flights WHERE flight_id = $1", flightID).Scan(&cutoff); err != nil {
++		return err
++	}
++	now, err := readClock(ctx, tx)
++	if err != nil {
++		return err
++	}
++	if !now.Before(cutoff) {
++		return newErr(409, "CUTOFF_CLOSED", map[string]any{"now": utcStamp(now), "cutoff_at": utcStamp(cutoff)}, "receipt cutoff has passed")
++	}
++	var curPieces, curWeight, curVolume int
++	if err := tx.QueryRowContext(ctx, "SELECT COALESCE(SUM(pieces),0), COALESCE(SUM(weight_kg),0), COALESCE(SUM(volume_dm3),0) FROM receipts WHERE awb = $1", req.AWB).Scan(&curPieces, &curWeight, &curVolume); err != nil {
++		return err
++	}
++	if curPieces+req.Pieces > bookedPieces || curWeight+req.WeightKg > bookedWeight || curVolume+req.VolumeDm3 > bookedVolume {
++		return newErr(422, "OVER_RECEIPT", map[string]any{"booked_pieces": bookedPieces, "received_pieces": curPieces + req.Pieces, "booked_weight_kg": bookedWeight, "received_weight_kg": curWeight + req.WeightKg, "booked_volume_dm3": bookedVolume, "received_volume_dm3": curVolume + req.VolumeDm3}, "receipt exceeds booked quantity")
++	}
++	var receiptID int64
++	if err := tx.QueryRowContext(ctx, "INSERT INTO receipts(awb, idem_key, pieces, weight_kg, volume_dm3, received_at) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id", req.AWB, key, req.Pieces, req.WeightKg, req.VolumeDm3, now).Scan(&receiptID); err != nil {
++		return err
++	}
++	newPieces := curPieces + req.Pieces
++	newWeight := curWeight + req.WeightKg
++	newVolume := curVolume + req.VolumeDm3
++	status := "PARTIAL"
++	if newPieces == bookedPieces && newWeight == bookedWeight && newVolume == bookedVolume {
++		status = "RECEIVED"
++	}
++	if _, err := tx.ExecContext(ctx, "UPDATE bookings SET status = $1 WHERE awb = $2", status, req.AWB); err != nil {
++		return err
++	}
++	view := receiptView{ReceiptID: receiptID, AWB: req.AWB, Pieces: req.Pieces, WeightKg: req.WeightKg, VolumeDm3: req.VolumeDm3, ReceivedPieces: newPieces, ReceivedWeightKg: newWeight, ReceivedVolumeDm3: newVolume, Status: status, ReceivedAt: utcStamp(now)}
++	body, err := json.Marshal(view)
++	if err != nil {
++		return err
++	}
++	if err := idemPut(ctx, tx, "receipt", key, 201, body, now); err != nil {
++		return err
++	}
++	if err := tx.Commit(); err != nil {
++		return err
++	}
++	writeRawJSON(w, 201, body)
++	return nil
++}
++
++type snapLine struct {
++	AWB       string `json:"awb"`
++	Pieces    int    `json:"pieces"`
++	WeightKg  int    `json:"weight_kg"`
++	VolumeDm3 int    `json:"volume_dm3"`
++}
++
++type snapshotDoc struct {
++	FlightID string     `json:"flight_id"`
++	Lines    []snapLine `json:"lines"`
++}
++
++type snapshotView struct {
++	FlightID string     `json:"flight_id"`
++	Version  int        `json:"version"`
++	FrozenAt string     `json:"frozen_at"`
++	SHA256   string     `json:"sha256"`
++	Lines    []snapLine `json:"lines"`
++}
++
++func (s *acceptServer) handleFreeze(w http.ResponseWriter, r *http.Request) error {
++	flightID := r.PathValue("flight_id")
++	ctx := r.Context()
++	tx, err := s.pg.BeginTx(ctx, nil)
++	if err != nil {
++		return err
++	}
++	defer func() { _ = tx.Rollback() }()
++	var one int
++	err = tx.QueryRowContext(ctx, "SELECT 1 FROM flights WHERE flight_id = $1 FOR UPDATE", flightID).Scan(&one)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "FLIGHT_NOT_FOUND", map[string]any{"flight_id": flightID}, "flight does not exist")
++	}
++	if err != nil {
++		return err
++	}
++	var existingVersion int
++	err = tx.QueryRowContext(ctx, "SELECT version FROM flight_snapshots WHERE flight_id = $1 ORDER BY version DESC LIMIT 1", flightID).Scan(&existingVersion)
++	if err == nil {
++		return newErr(409, "ALREADY_FROZEN", map[string]any{"flight_id": flightID, "version": existingVersion}, "flight is already frozen")
++	}
++	if !errors.Is(err, sql.ErrNoRows) {
++		return err
++	}
++	rows, err := tx.QueryContext(ctx, `SELECT b.awb, COALESCE(SUM(x.pieces),0), COALESCE(SUM(x.weight_kg),0), COALESCE(SUM(x.volume_dm3),0)
++		FROM bookings b JOIN receipts x ON x.awb = b.awb
++		WHERE b.flight_id = $1
++		GROUP BY b.awb HAVING COALESCE(SUM(x.pieces),0) > 0
++		ORDER BY b.awb`, flightID)
++	if err != nil {
++		return err
++	}
++	lines := make([]snapLine, 0)
++	for rows.Next() {
++		var l snapLine
++		if err := rows.Scan(&l.AWB, &l.Pieces, &l.WeightKg, &l.VolumeDm3); err != nil {
++			rows.Close()
++			return err
++		}
++		lines = append(lines, l)
++	}
++	if err := rows.Err(); err != nil {
++		rows.Close()
++		return err
++	}
++	rows.Close()
++	docBytes, err := json.Marshal(snapshotDoc{FlightID: flightID, Lines: lines})
++	if err != nil {
++		return err
++	}
++	sha := sha256Hex(docBytes)
++	linesBytes, err := json.Marshal(lines)
++	if err != nil {
++		return err
++	}
++	now, err := readClock(ctx, tx)
++	if err != nil {
++		return err
++	}
++	if _, err := tx.ExecContext(ctx, "INSERT INTO flight_snapshots(flight_id, version, frozen_at, sha256, lines) VALUES ($1, 1, $2, $3, $4::jsonb)", flightID, now, sha, string(linesBytes)); err != nil {
++		return err
++	}
++	if _, err := tx.ExecContext(ctx, "UPDATE bookings SET status = 'FROZEN' WHERE flight_id = $1 AND EXISTS (SELECT 1 FROM receipts x WHERE x.awb = bookings.awb)", flightID); err != nil {
++		return err
++	}
++	if err := tx.Commit(); err != nil {
++		return err
++	}
++	writeJSON(w, 201, snapshotView{FlightID: flightID, Version: 1, FrozenAt: utcStamp(now), SHA256: sha, Lines: lines})
++	return nil
++}
++
++func (s *acceptServer) handleGetSnapshot(w http.ResponseWriter, r *http.Request) error {
++	flightID := r.PathValue("flight_id")
++	var version int
++	var frozenAt time.Time
++	var sha string
++	var raw []byte
++	err := s.pg.QueryRowContext(r.Context(), "SELECT version, frozen_at, sha256, lines::text FROM flight_snapshots WHERE flight_id = $1 ORDER BY version DESC LIMIT 1", flightID).Scan(&version, &frozenAt, &sha, &raw)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "NOT_FROZEN", map[string]any{"flight_id": flightID}, "flight has no frozen snapshot")
++	}
++	if err != nil {
++		return err
++	}
++	var lines []snapLine
++	if err := json.Unmarshal(raw, &lines); err != nil {
++		return err
++	}
++	if lines == nil {
++		lines = make([]snapLine, 0)
++	}
++	writeJSON(w, 200, snapshotView{FlightID: flightID, Version: version, FrozenAt: utcStamp(frozenAt), SHA256: sha, Lines: lines})
++	return nil
++}
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -1,24 +1,951 @@
+ package api
+ 
+ import (
++	"context"
+ 	"database/sql"
++	"encoding/json"
++	"errors"
+ 	"net/http"
++	"sort"
++	"strings"
++	"time"
+ )
+ 
+-// RegisterPlan wires the plannerd HTTP routes. This starter build exposes only
+-// a health probe and rejects every workflow route with 501 Not Implemented.
+-// Implement the full contract described in instruction.md.
+-func RegisterPlan(mux *http.ServeMux, _ *sql.DB, _ *sql.DB) {
++type envPoint struct {
++	WeightKg int `json:"weight_kg"`
++	LoCm     int `json:"lo_cm"`
++	HiCm     int `json:"hi_cm"`
++}
++
++type flightInfo struct {
++	FlightID     string
++	AircraftType string
++	DowKg        int
++	DowArmCm     int
++	MtowKg       int
++	MaxPayloadKg int
++	Envelope     []envPoint
++}
++
++type positionInfo struct {
++	Position    string
++	ArmCm       int
++	MaxWeightKg int
++	Reefer      bool
++}
++
++type planItem struct {
++	ID        int64  `json:"-"`
++	AWB       string `json:"awb"`
++	UldID     string `json:"uld_id"`
++	Position  string `json:"position"`
++	Pieces    int    `json:"pieces"`
++	WeightKg  int    `json:"weight_kg"`
++	VolumeDm3 int    `json:"volume_dm3"`
++	DGClass   string `json:"dg_class"`
++	TempClass string `json:"temp_class"`
++}
++
++type uldReport struct {
++	UldID         string `json:"uld_id"`
++	UldType       string `json:"uld_type"`
++	Position      string `json:"position"`
++	TareKg        int    `json:"tare_kg"`
++	ItemsWeightKg int    `json:"items_weight_kg"`
++	GrossKg       int    `json:"gross_kg"`
++	VolumeDm3     int    `json:"volume_dm3"`
++	AwbCount      int    `json:"awb_count"`
++}
++
++type planReport struct {
++	OK             bool        `json:"ok"`
++	Errors         []string    `json:"errors"`
++	FlightID       string      `json:"flight_id"`
++	SnapshotSHA256 string      `json:"snapshot_sha256"`
++	TotalWeightKg  int         `json:"total_weight_kg"`
++	PayloadKg      int         `json:"payload_kg"`
++	MomentKgCm     int64       `json:"moment_kg_cm"`
++	CGCentiCm      int         `json:"cg_centi_cm"`
++	LoCentiCm      int         `json:"lo_centi_cm"`
++	HiCentiCm      int         `json:"hi_centi_cm"`
++	Ulds           []uldReport `json:"ulds"`
++}
++
++var errNoSnapshot = errors.New("no frozen snapshot")
++
++type planServer struct {
++	pg *sql.DB
++}
++
++func RegisterPlan(mux *http.ServeMux, pg *sql.DB, _ *sql.DB) {
++	s := &planServer{pg: pg}
+ 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+-		w.Header().Set("Content-Type", "application/json")
+-		w.WriteHeader(200)
+-		_, _ = w.Write([]byte("{\"ok\":true,\"service\":\"plannerd\",\"implemented\":false}"))
++		writeJSON(w, 200, map[string]any{"ok": true, "service": "plannerd"})
+ 	})
+-	mux.HandleFunc("/", planNotImplemented)
+-}
+-
+-func planNotImplemented(w http.ResponseWriter, r *http.Request) {
+-	w.Header().Set("Content-Type", "application/json")
+-	w.WriteHeader(501)
+-	_, _ = w.Write([]byte("{\"error\":{\"code\":\"NOT_IMPLEMENTED\",\"message\":\"plannerd workflow is not implemented\"}}"))
+-}
++	mux.HandleFunc("POST /ulds", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleCreateULD(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("POST /load-plan/items", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleAddItem(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("GET /flights/{flight_id}/plan", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleGetPlan(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("POST /flights/{flight_id}/validate", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleValidate(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("POST /flights/{flight_id}/release", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleRelease(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("GET /flights/{flight_id}/release", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleGetRelease(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("PUT /admin/fault", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleFault(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
++		writeErr(w, newErr(404, "NOT_FOUND", nil, "unknown route"))
++	})
++}
++
++var dgIncompat = map[string][]string{
++	"NONE": {},
++	"RX":   {"RX", "CA", "CO", "ID"},
++	"CA":   {"RX", "CA", "CO"},
++	"CO":   {"RX", "CA", "CO"},
++	"ID":   {"RX", "ID"},
++}
++
++func dgConflict(a, b string) bool {
++	for _, x := range dgIncompat[a] {
++		if x == b {
++			return true
++		}
++	}
++	return false
++}
++
++func lockFlight(ctx context.Context, tx *sql.Tx, flightID string) error {
++	_, err := tx.ExecContext(ctx, "SELECT pg_advisory_xact_lock(hashtext($1))", flightID)
++	return err
++}
++
++func loadFlight(ctx context.Context, q queryer, flightID string) (*flightInfo, error) {
++	fi := &flightInfo{FlightID: flightID}
++	var envRaw []byte
++	err := q.QueryRowContext(ctx, "SELECT aircraft_type, dow_kg, dow_arm_cm, mtow_kg, max_payload_kg, envelope::text FROM flights WHERE flight_id = $1", flightID).Scan(&fi.AircraftType, &fi.DowKg, &fi.DowArmCm, &fi.MtowKg, &fi.MaxPayloadKg, &envRaw)
++	if errors.Is(err, sql.ErrNoRows) {
++		return nil, newErr(404, "FLIGHT_NOT_FOUND", map[string]any{"flight_id": flightID}, "flight does not exist")
++	}
++	if err != nil {
++		return nil, err
++	}
++	if err := json.Unmarshal(envRaw, &fi.Envelope); err != nil {
++		return nil, err
++	}
++	return fi, nil
++}
++
++func loadPositions(ctx context.Context, q queryer, aircraftType string) (map[string]positionInfo, map[string][]string, error) {
++	positions := map[string]positionInfo{}
++	rows, err := q.QueryContext(ctx, "SELECT position, arm_cm, max_weight_kg, reefer FROM aircraft_positions WHERE aircraft_type = $1", aircraftType)
++	if err != nil {
++		return nil, nil, err
++	}
++	for rows.Next() {
++		var p positionInfo
++		if err := rows.Scan(&p.Position, &p.ArmCm, &p.MaxWeightKg, &p.Reefer); err != nil {
++			rows.Close()
++			return nil, nil, err
++		}
++		positions[p.Position] = p
++	}
++	if err := rows.Err(); err != nil {
++		rows.Close()
++		return nil, nil, err
++	}
++	rows.Close()
++	neighbors := map[string][]string{}
++	nrows, err := q.QueryContext(ctx, "SELECT position, neighbor FROM position_neighbors WHERE aircraft_type = $1", aircraftType)
++	if err != nil {
++		return nil, nil, err
++	}
++	for nrows.Next() {
++		var a, b string
++		if err := nrows.Scan(&a, &b); err != nil {
++			nrows.Close()
++			return nil, nil, err
++		}
++		neighbors[a] = append(neighbors[a], b)
++		neighbors[b] = append(neighbors[b], a)
++	}
++	if err := nrows.Err(); err != nil {
++		nrows.Close()
++		return nil, nil, err
++	}
++	nrows.Close()
++	return positions, neighbors, nil
++}
++
++func (s *planServer) handleFault(w http.ResponseWriter, r *http.Request) error {
++	var req struct {
++		Point string `json:"point"`
++	}
++	if err := decodeJSON(r, &req); err != nil {
++		return err
++	}
++	point := strings.TrimSpace(req.Point)
++	if point == "" {
++		if _, err := s.pg.ExecContext(r.Context(), "DELETE FROM fault_injection"); err != nil {
++			return err
++		}
++	} else {
++		if _, err := s.pg.ExecContext(r.Context(), "INSERT INTO fault_injection(point) VALUES ($1) ON CONFLICT (point) DO NOTHING", point); err != nil {
++			return err
++		}
++	}
++	rows, err := s.pg.QueryContext(r.Context(), "SELECT point FROM fault_injection ORDER BY point")
++	if err != nil {
++		return err
++	}
++	defer rows.Close()
++	points := make([]string, 0)
++	for rows.Next() {
++		var p string
++		if err := rows.Scan(&p); err != nil {
++			return err
++		}
++		points = append(points, p)
++	}
++	if err := rows.Err(); err != nil {
++		return err
++	}
++	writeJSON(w, 200, map[string]any{"faults": points})
++	return nil
++}
++
++func (s *planServer) handleCreateULD(w http.ResponseWriter, r *http.Request) error {
++	var req struct {
++		UldID    string `json:"uld_id"`
++		FlightID string `json:"flight_id"`
++		UldType  string `json:"uld_type"`
++	}
++	if err := decodeJSON(r, &req); err != nil {
++		return err
++	}
++	req.UldID = strings.TrimSpace(req.UldID)
++	if req.UldID == "" || len(req.UldID) > 32 {
++		return newErr(422, "VALIDATION", map[string]any{"field": "uld_id"}, "uld_id must be 1..32 characters")
++	}
++	ctx := r.Context()
++	now, err := readClock(ctx, s.pg)
++	if err != nil {
++		return err
++	}
++	var tare, maxGross, maxVol int
++	err = s.pg.QueryRowContext(ctx, "SELECT tare_kg, max_gross_kg, max_volume_dm3 FROM uld_types WHERE uld_type = $1", req.UldType).Scan(&tare, &maxGross, &maxVol)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(422, "UNKNOWN_ULD_TYPE", map[string]any{"uld_type": req.UldType}, "uld_type does not exist")
++	}
++	if err != nil {
++		return err
++	}
++	var one int
++	err = s.pg.QueryRowContext(ctx, "SELECT 1 FROM flights WHERE flight_id = $1", req.FlightID).Scan(&one)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "FLIGHT_NOT_FOUND", map[string]any{"flight_id": req.FlightID}, "flight does not exist")
++	}
++	if err != nil {
++		return err
++	}
++	_, err = s.pg.ExecContext(ctx, "INSERT INTO ulds(uld_id, flight_id, uld_type, tare_kg, max_gross_kg, max_volume_dm3, position, created_at) VALUES ($1,$2,$3,$4,$5,$6,NULL,$7)", req.UldID, req.FlightID, req.UldType, tare, maxGross, maxVol, now)
++	if isUniqueViolation(err) {
++		return newErr(409, "ULD_EXISTS", map[string]any{"uld_id": req.UldID}, "uld already exists")
++	}
++	if err != nil {
++		return err
++	}
++	writeJSON(w, 201, map[string]any{"uld_id": req.UldID, "flight_id": req.FlightID, "uld_type": req.UldType, "tare_kg": tare, "max_gross_kg": maxGross, "max_volume_dm3": maxVol, "position": nil})
++	return nil
++}
++
++func (s *planServer) handleAddItem(w http.ResponseWriter, r *http.Request) error {
++	var req struct {
++		AWB      string `json:"awb"`
++		UldID    string `json:"uld_id"`
++		Position string `json:"position"`
++	}
++	if err := decodeJSON(r, &req); err != nil {
++		return err
++	}
++	if req.AWB == "" || req.UldID == "" || req.Position == "" {
++		return newErr(422, "VALIDATION", nil, "awb, uld_id and position are required")
++	}
++	ctx := r.Context()
++	tx, err := s.pg.BeginTx(ctx, nil)
++	if err != nil {
++		return err
++	}
++	defer func() { _ = tx.Rollback() }()
++	var flightID string
++	var tare, maxGross, maxVol int
++	var uldPos sql.NullString
++	err = tx.QueryRowContext(ctx, "SELECT flight_id, tare_kg, max_gross_kg, max_volume_dm3, position FROM ulds WHERE uld_id = $1 FOR UPDATE", req.UldID).Scan(&flightID, &tare, &maxGross, &maxVol, &uldPos)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "ULD_NOT_FOUND", map[string]any{"uld_id": req.UldID}, "uld does not exist")
++	}
++	if err != nil {
++		return err
++	}
++	if err := lockFlight(ctx, tx, flightID); err != nil {
++		return err
++	}
++	var sealed bool
++	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM releases WHERE flight_id = $1)", flightID).Scan(&sealed); err != nil {
++		return err
++	}
++	if sealed {
++		return newErr(409, "RELEASE_SEALED", map[string]any{"flight_id": flightID}, "manifest is already sealed")
++	}
++	var snapVersion int
++	var linesRaw []byte
++	err = tx.QueryRowContext(ctx, "SELECT version, lines::text FROM flight_snapshots WHERE flight_id = $1 ORDER BY version DESC LIMIT 1", flightID).Scan(&snapVersion, &linesRaw)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(409, "NOT_FROZEN", map[string]any{"flight_id": flightID}, "flight must be frozen before planning")
++	}
++	if err != nil {
++		return err
++	}
++	var lines []snapLine
++	if err := json.Unmarshal(linesRaw, &lines); err != nil {
++		return err
++	}
++	var line *snapLine
++	for i := range lines {
++		if lines[i].AWB == req.AWB {
++			line = &lines[i]
++			break
++		}
++	}
++	if line == nil {
++		return newErr(422, "AWB_NOT_IN_SNAPSHOT", map[string]any{"awb": req.AWB, "flight_id": flightID}, "awb is not part of the frozen snapshot")
++	}
++	var already bool
++	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM load_plan_items WHERE flight_id = $1 AND awb = $2)", flightID, req.AWB).Scan(&already); err != nil {
++		return err
++	}
++	if already {
++		return newErr(409, "ALREADY_ASSIGNED", map[string]any{"awb": req.AWB}, "awb is already assigned")
++	}
++	fi, err := loadFlight(ctx, tx, flightID)
++	if err != nil {
++		return err
++	}
++	positions, neighbors, err := loadPositions(ctx, tx, fi.AircraftType)
++	if err != nil {
++		return err
++	}
++	pos, ok := positions[req.Position]
++	if !ok {
++		return newErr(422, "UNKNOWN_POSITION", map[string]any{"position": req.Position, "aircraft_type": fi.AircraftType}, "position does not exist on this aircraft")
++	}
++	var temp, dg string
++	if err := tx.QueryRowContext(ctx, "SELECT temp_class, dg_class FROM bookings WHERE awb = $1", req.AWB).Scan(&temp, &dg); err != nil {
++		return err
++	}
++	if (temp == "CRT" || temp == "FRZ") && !pos.Reefer {
++		return newErr(422, "TEMP_INCOMPATIBLE", map[string]any{"awb": req.AWB, "temp_class": temp, "position": req.Position}, "temperature class requires a reefer position")
++	}
++	if uldPos.Valid && uldPos.String != req.Position {
++		return newErr(409, "ULD_POSITION_CONFLICT", map[string]any{"uld_id": req.UldID, "bound_position": uldPos.String, "requested_position": req.Position}, "uld is bound to another position")
++	}
++	if !uldPos.Valid {
++		var used bool
++		if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM ulds WHERE flight_id = $1 AND position = $2 AND uld_id <> $3)", flightID, req.Position, req.UldID).Scan(&used); err != nil {
++			return err
++		}
++		if used {
++			return newErr(409, "POSITION_OCCUPIED", map[string]any{"position": req.Position}, "position is already occupied by another uld")
++		}
++	}
++	sameRows, err := tx.QueryContext(ctx, "SELECT DISTINCT b.dg_class FROM load_plan_items i JOIN bookings b ON b.awb = i.awb WHERE i.uld_id = $1", req.UldID)
++	if err != nil {
++		return err
++	}
++	sameClasses := make([]string, 0)
++	for sameRows.Next() {
++		var c string
++		if err := sameRows.Scan(&c); err != nil {
++			sameRows.Close()
++			return err
++		}
++		sameClasses = append(sameClasses, c)
++	}
++	if err := sameRows.Err(); err != nil {
++		sameRows.Close()
++		return err
++	}
++	sameRows.Close()
++	for _, c := range sameClasses {
++		if dgConflict(dg, c) {
++			return newErr(422, "DG_ISOLATION", map[string]any{"scope": "same_uld", "uld_id": req.UldID, "dg_class": dg, "other_class": c}, "dangerous goods classes must be isolated")
++		}
++	}
++	for _, npos := range neighbors[req.Position] {
++		nrows, err := tx.QueryContext(ctx, "SELECT DISTINCT b.dg_class FROM ulds u JOIN load_plan_items i ON i.uld_id = u.uld_id JOIN bookings b ON b.awb = i.awb WHERE u.flight_id = $1 AND u.position = $2", flightID, npos)
++		if err != nil {
++			return err
++		}
++		nclasses := make([]string, 0)
++		for nrows.Next() {
++			var c string
++			if err := nrows.Scan(&c); err != nil {
++				nrows.Close()
++				return err
++			}
++			nclasses = append(nclasses, c)
++		}
++		if err := nrows.Err(); err != nil {
++			nrows.Close()
++			return err
++		}
++		nrows.Close()
++		for _, c := range nclasses {
++			if dgConflict(dg, c) {
++				return newErr(422, "DG_ISOLATION", map[string]any{"scope": "adjacent_position", "position": req.Position, "neighbor": npos, "dg_class": dg, "other_class": c}, "dangerous goods classes must be isolated from adjacent positions")
++			}
++		}
++	}
++	var curWeight, curVolume, curCount int
++	if err := tx.QueryRowContext(ctx, "SELECT COALESCE(SUM(weight_kg),0), COALESCE(SUM(volume_dm3),0), COUNT(*) FROM load_plan_items WHERE uld_id = $1", req.UldID).Scan(&curWeight, &curVolume, &curCount); err != nil {
++		return err
++	}
++	if tare+curWeight+line.WeightKg > maxGross {
++		return newErr(422, "ULD_OVERWEIGHT", map[string]any{"uld_id": req.UldID, "gross_kg": tare + curWeight + line.WeightKg, "max_gross_kg": maxGross}, "uld gross weight exceeds its limit")
++	}
++	if curVolume+line.VolumeDm3 > maxVol {
++		return newErr(422, "ULD_OVER_VOLUME", map[string]any{"uld_id": req.UldID, "volume_dm3": curVolume + line.VolumeDm3, "max_volume_dm3": maxVol}, "uld volume exceeds its limit")
++	}
++	if tare+curWeight+line.WeightKg > pos.MaxWeightKg {
++		return newErr(422, "POSITION_OVERWEIGHT", map[string]any{"position": req.Position, "gross_kg": tare + curWeight + line.WeightKg, "max_weight_kg": pos.MaxWeightKg}, "position max weight exceeded")
++	}
++	if !uldPos.Valid {
++		if _, err := tx.ExecContext(ctx, "UPDATE ulds SET position = $1 WHERE uld_id = $2", req.Position, req.UldID); err != nil {
++			return err
++		}
++	}
++	var placedPayload int
++	if err := tx.QueryRowContext(ctx, "SELECT COALESCE(SUM(u.tare_kg + COALESCE((SELECT SUM(i.weight_kg) FROM load_plan_items i WHERE i.uld_id = u.uld_id), 0)), 0) FROM ulds u WHERE u.flight_id = $1 AND u.position IS NOT NULL", flightID).Scan(&placedPayload); err != nil {
++		return err
++	}
++	payloadAfter := placedPayload + line.WeightKg
++	if fi.DowKg+payloadAfter > fi.MtowKg {
++		return newErr(422, "MTOW_EXCEEDED", map[string]any{"total_weight_kg": fi.DowKg + payloadAfter, "mtow_kg": fi.MtowKg}, "maximum takeoff weight exceeded")
++	}
++	if payloadAfter > fi.MaxPayloadKg {
++		return newErr(422, "PAYLOAD_EXCEEDED", map[string]any{"payload_kg": payloadAfter, "max_payload_kg": fi.MaxPayloadKg}, "maximum payload exceeded")
++	}
++	now, err := readClock(ctx, tx)
++	if err != nil {
++		return err
++	}
++	var itemID int64
++	if err := tx.QueryRowContext(ctx, "INSERT INTO load_plan_items(flight_id, awb, uld_id, position, pieces, weight_kg, volume_dm3, dg_class, created_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id", flightID, req.AWB, req.UldID, req.Position, line.Pieces, line.WeightKg, line.VolumeDm3, dg, now).Scan(&itemID); err != nil {
++		return err
++	}
++	if err := tx.Commit(); err != nil {
++		return err
++	}
++	writeJSON(w, 201, planItem{ID: itemID, AWB: req.AWB, UldID: req.UldID, Position: req.Position, Pieces: line.Pieces, WeightKg: line.WeightKg, VolumeDm3: line.VolumeDm3, DGClass: dg, TempClass: temp})
++	return nil
++}
++
++func floorDiv(a, b int64) int64 {
++	if a >= 0 {
++		return a / b
++	}
++	return -((-a + b - 1) / b)
++}
++
++func envelopeBounds(env []envPoint, weight int) (int64, int64) {
++	pts := make([]envPoint, len(env))
++	copy(pts, env)
++	sort.Slice(pts, func(i, j int) bool { return pts[i].WeightKg < pts[j].WeightKg })
++	if len(pts) == 0 {
++		return 0, 0
++	}
++	if weight <= pts[0].WeightKg {
++		return int64(pts[0].LoCm) * 100, int64(pts[0].HiCm) * 100
++	}
++	last := pts[len(pts)-1]
++	if weight >= last.WeightKg {
++		return int64(last.LoCm) * 100, int64(last.HiCm) * 100
++	}
++	for i := 0; i+1 < len(pts); i++ {
++		a, b := pts[i], pts[i+1]
++		if weight >= a.WeightKg && weight <= b.WeightKg {
++			dw := int64(b.WeightKg - a.WeightKg)
++			lo := int64(a.LoCm)*100 + floorDiv(int64(b.LoCm-a.LoCm)*100*int64(weight-a.WeightKg), dw)
++			hi := int64(a.HiCm)*100 + floorDiv(int64(b.HiCm-a.HiCm)*100*int64(weight-a.WeightKg), dw)
++			return lo, hi
++		}
++	}
++	return int64(last.LoCm) * 100, int64(last.HiCm) * 100
++}
++
++func computePlan(ctx context.Context, q queryer, flightID string) (*planReport, []planItem, error) {
++	fi, err := loadFlight(ctx, q, flightID)
++	if err != nil {
++		return nil, nil, err
++	}
++	positions, neighbors, err := loadPositions(ctx, q, fi.AircraftType)
++	if err != nil {
++		return nil, nil, err
++	}
++	var snapVersion int
++	var snapSHA string
++	var linesRaw []byte
++	err = q.QueryRowContext(ctx, "SELECT version, sha256, lines::text FROM flight_snapshots WHERE flight_id = $1 ORDER BY version DESC LIMIT 1", flightID).Scan(&snapVersion, &snapSHA, &linesRaw)
++	if errors.Is(err, sql.ErrNoRows) {
++		return nil, nil, errNoSnapshot
++	}
++	if err != nil {
++		return nil, nil, err
++	}
++	var lines []snapLine
++	if err := json.Unmarshal(linesRaw, &lines); err != nil {
++		return nil, nil, err
++	}
++	items := make([]planItem, 0)
++	irows, err := q.QueryContext(ctx, "SELECT i.id, i.awb, i.uld_id, i.position, i.pieces, i.weight_kg, i.volume_dm3, b.dg_class, b.temp_class FROM load_plan_items i JOIN bookings b ON b.awb = i.awb WHERE i.flight_id = $1 ORDER BY i.awb, i.uld_id", flightID)
++	if err != nil {
++		return nil, nil, err
++	}
++	for irows.Next() {
++		var it planItem
++		if err := irows.Scan(&it.ID, &it.AWB, &it.UldID, &it.Position, &it.Pieces, &it.WeightKg, &it.VolumeDm3, &it.DGClass, &it.TempClass); err != nil {
++			irows.Close()
++			return nil, nil, err
++		}
++		items = append(items, it)
++	}
++	if err := irows.Err(); err != nil {
++		irows.Close()
++		return nil, nil, err
++	}
++	irows.Close()
++
++	type uldAgg struct {
++		info         uldReport
++		maxGrossKg   int
++		maxVolumeDm3 int
++		classes      map[string]bool
++	}
++	aggs := map[string]*uldAgg{}
++	order := make([]string, 0)
++	urows, err := q.QueryContext(ctx, "SELECT uld_id, uld_type, COALESCE(position, ''), tare_kg, max_gross_kg, max_volume_dm3 FROM ulds WHERE flight_id = $1 ORDER BY uld_id", flightID)
++	if err != nil {
++		return nil, nil, err
++	}
++	for urows.Next() {
++		var ag uldAgg
++		if err := urows.Scan(&ag.info.UldID, &ag.info.UldType, &ag.info.Position, &ag.info.TareKg, &ag.maxGrossKg, &ag.maxVolumeDm3); err != nil {
++			urows.Close()
++			return nil, nil, err
++		}
++		ag.info.GrossKg = ag.info.TareKg
++		ag.classes = map[string]bool{}
++		aggs[ag.info.UldID] = &ag
++		order = append(order, ag.info.UldID)
++	}
++	if err := urows.Err(); err != nil {
++		urows.Close()
++		return nil, nil, err
++	}
++	urows.Close()
++
++	errs := map[string]bool{}
++	byAWB := map[string][]planItem{}
++	for _, it := range items {
++		byAWB[it.AWB] = append(byAWB[it.AWB], it)
++		ag := aggs[it.UldID]
++		if ag == nil {
++			errs["UNKNOWN_ULD"] = true
++			continue
++		}
++		ag.info.ItemsWeightKg += it.WeightKg
++		ag.info.GrossKg += it.WeightKg
++		ag.info.VolumeDm3 += it.VolumeDm3
++		ag.info.AwbCount++
++		ag.classes[it.DGClass] = true
++		if it.Position == "" {
++			errs["MISSING_POSITION"] = true
++		}
++	}
++	snapSet := map[string]bool{}
++	for _, l := range lines {
++		snapSet[l.AWB] = true
++		pi := byAWB[l.AWB]
++		if len(pi) == 0 {
++			errs["PIECE_CONSERVATION"] = true
++			continue
++		}
++		if len(pi) > 1 {
++			errs["DUPLICATE_ASSIGNMENT"] = true
++		}
++		sp, sw, sv := 0, 0, 0
++		for _, p := range pi {
++			sp += p.Pieces
++			sw += p.WeightKg
++			sv += p.VolumeDm3
++		}
++		if sp != l.Pieces || sw != l.WeightKg || sv != l.VolumeDm3 {
++			errs["PIECE_CONSERVATION"] = true
++		}
++	}
++	for awb := range byAWB {
++		if !snapSet[awb] {
++			errs["UNKNOWN_AWB"] = true
++		}
++	}
++	posCount := map[string]int{}
++	posClasses := map[string]map[string]bool{}
++	for _, id := range order {
++		ag := aggs[id]
++		if ag.info.Position == "" {
++			if ag.info.AwbCount > 0 {
++				errs["MISSING_POSITION"] = true
++			}
++			continue
++		}
++		pos, ok := positions[ag.info.Position]
++		if !ok {
++			errs["UNKNOWN_POSITION"] = true
++			continue
++		}
++		posCount[ag.info.Position]++
++		if ag.info.GrossKg > ag.maxGrossKg {
++			errs["ULD_OVERWEIGHT"] = true
++		}
++		if ag.info.VolumeDm3 > ag.maxVolumeDm3 {
++			errs["ULD_OVER_VOLUME"] = true
++		}
++		if ag.info.GrossKg > pos.MaxWeightKg {
++			errs["POSITION_OVERWEIGHT"] = true
++		}
++		if posClasses[ag.info.Position] == nil {
++			posClasses[ag.info.Position] = map[string]bool{}
++		}
++		for c := range ag.classes {
++			posClasses[ag.info.Position][c] = true
++		}
++		for _, it := range items {
++			if it.UldID != id {
++				continue
++			}
++			if (it.TempClass == "CRT" || it.TempClass == "FRZ") && !pos.Reefer {
++				errs["TEMP_INCOMPATIBLE"] = true
++			}
++		}
++	}
++	for _, n := range posCount {
++		if n > 1 {
++			errs["POSITION_CONFLICT"] = true
++		}
++	}
++	for _, id := range order {
++		ag := aggs[id]
++		for a := range ag.classes {
++			for b := range ag.classes {
++				if dgConflict(a, b) {
++					errs["DG_ISOLATION"] = true
++				}
++			}
++		}
++	}
++	for pos, classes := range posClasses {
++		for _, nb := range neighbors[pos] {
++			other := posClasses[nb]
++			if other == nil {
++				continue
++			}
++			for a := range classes {
++				for b := range other {
++					if dgConflict(a, b) {
++						errs["DG_ISOLATION"] = true
++					}
++				}
++			}
++		}
++	}
++	payload := 0
++	moment := int64(fi.DowKg) * int64(fi.DowArmCm)
++	for _, id := range order {
++		ag := aggs[id]
++		if ag.info.Position == "" {
++			continue
++		}
++		payload += ag.info.GrossKg
++		if pos, ok := positions[ag.info.Position]; ok {
++			moment += int64(ag.info.GrossKg) * int64(pos.ArmCm)
++		}
++	}
++	total := fi.DowKg + payload
++	if total > fi.MtowKg {
++		errs["MTOW_EXCEEDED"] = true
++	}
++	if payload > fi.MaxPayloadKg {
++		errs["PAYLOAD_EXCEEDED"] = true
++	}
++	lo, hi := envelopeBounds(fi.Envelope, total)
++	lhs := moment * 100
++	if lhs < lo*int64(total) || lhs > hi*int64(total) {
++		errs["CG_OUT_OF_ENVELOPE"] = true
++	}
++	errList := make([]string, 0, len(errs))
++	for k := range errs {
++		errList = append(errList, k)
++	}
++	sort.Strings(errList)
++	uldReports := make([]uldReport, 0, len(order))
++	for _, id := range order {
++		uldReports = append(uldReports, aggs[id].info)
++	}
++	cgCenti := 0
++	if total > 0 {
++		cgCenti = int(floorDiv(lhs, int64(total)))
++	}
++	report := &planReport{OK: len(errList) == 0, Errors: errList, FlightID: flightID, SnapshotSHA256: snapSHA, TotalWeightKg: total, PayloadKg: payload, MomentKgCm: moment, CGCentiCm: cgCenti, LoCentiCm: int(lo), HiCentiCm: int(hi), Ulds: uldReports}
++	return report, items, nil
++}
++
++func (s *planServer) handleGetPlan(w http.ResponseWriter, r *http.Request) error {
++	flightID := r.PathValue("flight_id")
++	report, items, err := computePlan(r.Context(), s.pg, flightID)
++	if errors.Is(err, errNoSnapshot) {
++		return newErr(409, "NOT_FROZEN", map[string]any{"flight_id": flightID}, "flight has no frozen snapshot")
++	}
++	if err != nil {
++		return err
++	}
++	writeJSON(w, 200, map[string]any{"flight_id": flightID, "items": items, "report": report})
++	return nil
++}
++
++func (s *planServer) handleValidate(w http.ResponseWriter, r *http.Request) error {
++	flightID := r.PathValue("flight_id")
++	report, _, err := computePlan(r.Context(), s.pg, flightID)
++	if errors.Is(err, errNoSnapshot) {
++		return newErr(409, "NOT_FROZEN", map[string]any{"flight_id": flightID}, "flight has no frozen snapshot")
++	}
++	if err != nil {
++		return err
++	}
++	if report.OK {
++		writeJSON(w, 200, report)
++	} else {
++		writeJSON(w, 422, report)
++	}
++	return nil
++}
++
++type releaseLine struct {
++	AWB       string `json:"awb"`
++	UldID     string `json:"uld_id"`
++	Position  string `json:"position"`
++	Pieces    int    `json:"pieces"`
++	WeightKg  int    `json:"weight_kg"`
++	VolumeDm3 int    `json:"volume_dm3"`
++	DGClass   string `json:"dg_class"`
++}
++
++type manifestDoc struct {
++	FlightID       string        `json:"flight_id"`
++	Version        int           `json:"version"`
++	SnapshotSHA256 string        `json:"snapshot_sha256"`
++	SealedAt       string        `json:"sealed_at"`
++	Lines          []releaseLine `json:"lines"`
++}
++
++type releaseView struct {
++	FlightID       string        `json:"flight_id"`
++	Version        int           `json:"version"`
++	ManifestSHA256 string        `json:"manifest_sha256"`
++	SnapshotSHA256 string        `json:"snapshot_sha256"`
++	SealedAt       string        `json:"sealed_at"`
++	Lines          []releaseLine `json:"lines"`
++	IntegrityOK    bool          `json:"integrity_ok"`
++}
++
++func faultHit(ctx context.Context, q queryer, point string) (bool, error) {
++	var n int
++	if err := q.QueryRowContext(ctx, "SELECT COUNT(*) FROM fault_injection WHERE point = $1", point).Scan(&n); err != nil {
++		return false, err
++	}
++	return n > 0, nil
++}
++
++func (s *planServer) handleRelease(w http.ResponseWriter, r *http.Request) error {
++	flightID := r.PathValue("flight_id")
++	key, err := requireIdemKey(r)
++	if err != nil {
++		return err
++	}
++	ctx := r.Context()
++	tx, err := s.pg.BeginTx(ctx, nil)
++	if err != nil {
++		return err
++	}
++	defer func() { _ = tx.Rollback() }()
++	var one int
++	err = tx.QueryRowContext(ctx, "SELECT 1 FROM flights WHERE flight_id = $1", flightID).Scan(&one)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "FLIGHT_NOT_FOUND", map[string]any{"flight_id": flightID}, "flight does not exist")
++	}
++	if err != nil {
++		return err
++	}
++	if err := lockFlight(ctx, tx, flightID); err != nil {
++		return err
++	}
++	if status, body, found, err := idemGet(ctx, tx, "release", key); err != nil {
++		return err
++	} else if found {
++		if err := tx.Commit(); err != nil {
++			return err
++		}
++		writeRawJSON(w, status, body)
++		return nil
++	}
++	var existing bool
++	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM releases WHERE flight_id = $1)", flightID).Scan(&existing); err != nil {
++		return err
++	}
++	if existing {
++		return newErr(409, "ALREADY_SEALED", map[string]any{"flight_id": flightID}, "flight manifest is already sealed")
++	}
++	report, items, err := computePlan(ctx, tx, flightID)
++	if errors.Is(err, errNoSnapshot) {
++		return newErr(409, "NOT_FROZEN", map[string]any{"flight_id": flightID}, "flight has no frozen snapshot")
++	}
++	if err != nil {
++		return err
++	}
++	if !report.OK {
++		return newErr(422, "PLAN_INVALID", map[string]any{"errors": report.Errors, "report": report}, "load plan is not valid")
++	}
++	now, err := readClock(ctx, tx)
++	if err != nil {
++		return err
++	}
++	lines := make([]releaseLine, 0, len(items))
++	for _, it := range items {
++		lines = append(lines, releaseLine{AWB: it.AWB, UldID: it.UldID, Position: it.Position, Pieces: it.Pieces, WeightKg: it.WeightKg, VolumeDm3: it.VolumeDm3, DGClass: it.DGClass})
++	}
++	manifest := manifestDoc{FlightID: flightID, Version: 1, SnapshotSHA256: report.SnapshotSHA256, SealedAt: utcStamp(now), Lines: lines}
++	manBytes, err := json.Marshal(manifest)
++	if err != nil {
++		return err
++	}
++	manifestSHA := sha256Hex(manBytes)
++	var releaseID int64
++	// pgx does not implement Result.LastInsertId; RETURNING id is the portable path.
++	err = tx.QueryRowContext(ctx, "INSERT INTO releases(flight_id, version, manifest_sha256, snapshot_sha256, sealed_at, idem_key, created_at) VALUES ($1,$2,$3,$4,$5,$6,$5) RETURNING id", flightID, 1, manifestSHA, report.SnapshotSHA256, now, key).Scan(&releaseID)
++	if isUniqueViolation(err) {
++		return newErr(409, "ALREADY_SEALED", map[string]any{"flight_id": flightID}, "flight manifest is already sealed")
++	}
++	if err != nil {
++		return err
++	}
++	if hit, err := faultHit(ctx, tx, "after_release_insert"); err != nil {
++		return err
++	} else if hit {
++		return newErr(500, "FAULT_INJECTED", map[string]any{"point": "after_release_insert"}, "fault injected after release insert")
++	}
++	for _, l := range lines {
++		if _, err := tx.ExecContext(ctx, "INSERT INTO release_lines(release_id, awb, uld_id, position, pieces, weight_kg, volume_dm3, dg_class) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)", releaseID, l.AWB, l.UldID, l.Position, l.Pieces, l.WeightKg, l.VolumeDm3, l.DGClass); err != nil {
++			return err
++		}
++	}
++	if hit, err := faultHit(ctx, tx, "after_release_lines"); err != nil {
++		return err
++	} else if hit {
++		return newErr(500, "FAULT_INJECTED", map[string]any{"point": "after_release_lines"}, "fault injected after release lines")
++	}
++	if _, err := tx.ExecContext(ctx, "INSERT INTO outbox(event_type, aggregate, payload, created_at) VALUES ('ReleaseSealed', $1, $2::jsonb, $3)", flightID, string(manBytes), now); err != nil {
++		return err
++	}
++	if hit, err := faultHit(ctx, tx, "after_outbox_insert"); err != nil {
++		return err
++	} else if hit {
++		return newErr(500, "FAULT_INJECTED", map[string]any{"point": "after_outbox_insert"}, "fault injected after outbox insert")
++	}
++	view := releaseView{FlightID: flightID, Version: 1, ManifestSHA256: manifestSHA, SnapshotSHA256: report.SnapshotSHA256, SealedAt: utcStamp(now), Lines: lines, IntegrityOK: true}
++	body, err := json.Marshal(view)
++	if err != nil {
++		return err
++	}
++	if err := idemPut(ctx, tx, "release", key, 200, body, now); err != nil {
++		return err
++	}
++	if err := tx.Commit(); err != nil {
++		return err
++	}
++	writeRawJSON(w, 200, body)
++	return nil
++}
++
++func (s *planServer) handleGetRelease(w http.ResponseWriter, r *http.Request) error {
++	flightID := r.PathValue("flight_id")
++	ctx := r.Context()
++	var releaseID int64
++	var version int
++	var manifestSHA, snapshotSHA string
++	var sealedAt time.Time
++	err := s.pg.QueryRowContext(ctx, "SELECT id, version, manifest_sha256, snapshot_sha256, sealed_at FROM releases WHERE flight_id = $1", flightID).Scan(&releaseID, &version, &manifestSHA, &snapshotSHA, &sealedAt)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "NO_RELEASE", map[string]any{"flight_id": flightID}, "flight has no sealed release")
++	}
++	if err != nil {
++		return err
++	}
++	rows, err := s.pg.QueryContext(ctx, "SELECT awb, uld_id, position, pieces, weight_kg, volume_dm3, dg_class FROM release_lines WHERE release_id = $1 ORDER BY awb", releaseID)
++	if err != nil {
++		return err
++	}
++	defer rows.Close()
++	lines := make([]releaseLine, 0)
++	for rows.Next() {
++		var l releaseLine
++		if err := rows.Scan(&l.AWB, &l.UldID, &l.Position, &l.Pieces, &l.WeightKg, &l.VolumeDm3, &l.DGClass); err != nil {
++			return err
++		}
++		lines = append(lines, l)
++	}
++	if err := rows.Err(); err != nil {
++		return err
++	}
++	sealedStamp := utcStamp(sealedAt)
++	doc := manifestDoc{FlightID: flightID, Version: version, SnapshotSHA256: snapshotSHA, SealedAt: sealedStamp, Lines: lines}
++	docBytes, err := json.Marshal(doc)
++	if err != nil {
++		return err
++	}
++	integrity := sha256Hex(docBytes) == manifestSHA
++	writeJSON(w, 200, releaseView{FlightID: flightID, Version: version, ManifestSHA256: manifestSHA, SnapshotSHA256: snapshotSHA, SealedAt: sealedStamp, Lines: lines, IntegrityOK: integrity})
++	return nil
++}
+diff --git a/internal/api/bridge.go b/internal/api/bridge.go
+--- a/internal/api/bridge.go
++++ b/internal/api/bridge.go
+@@ -1,24 +1,469 @@
+ package api
+ 
+ import (
++	"context"
+ 	"database/sql"
++	"encoding/json"
++	"errors"
++	"fmt"
+ 	"net/http"
++	"strconv"
++	"strings"
++	"time"
+ )
+ 
+-// RegisterBridge wires the bridged HTTP routes. This starter build exposes only
+-// a health probe and rejects every workflow route with 501 Not Implemented.
+-// Implement the full contract described in instruction.md.
+-func RegisterBridge(mux *http.ServeMux, _ *sql.DB, _ *sql.DB) {
++type bridgeServer struct {
++	pg     *sql.DB
++	legacy *sql.DB
++}
++
++type legacyRow struct {
++	ID       int64
++	Ref      string
++	FlightID string
++	Kind     string
++	AmountKg int
++	Checksum string
++}
++
++func RegisterBridge(mux *http.ServeMux, pg *sql.DB, legacy *sql.DB) {
++	s := &bridgeServer{pg: pg, legacy: legacy}
+ 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+-		w.Header().Set("Content-Type", "application/json")
+-		w.WriteHeader(200)
+-		_, _ = w.Write([]byte("{\"ok\":true,\"service\":\"bridged\",\"implemented\":false}"))
+-	})
+-	mux.HandleFunc("/", bridgeNotImplemented)
+-}
+-
+-func bridgeNotImplemented(w http.ResponseWriter, r *http.Request) {
+-	w.Header().Set("Content-Type", "application/json")
+-	w.WriteHeader(501)
+-	_, _ = w.Write([]byte("{\"error\":{\"code\":\"NOT_IMPLEMENTED\",\"message\":\"bridged workflow is not implemented\"}}"))
+-}
++		writeJSON(w, 200, map[string]any{"ok": true, "service": "bridged"})
++	})
++	mux.HandleFunc("POST /sync", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleSync(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("POST /replay", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleReplay(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("GET /replay/{snapshot_id}", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleGetReplay(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("POST /cutover", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleCutover(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("GET /cutover", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleGetCutover(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("POST /reconcile", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleReconcile(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("GET /legacy/{id}", func(w http.ResponseWriter, r *http.Request) {
++		if err := s.handleGetLegacy(w, r); err != nil {
++			writeErr(w, err)
++		}
++	})
++	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
++		writeErr(w, newErr(404, "NOT_FOUND", nil, "unknown route"))
++	})
++}
++
++func legacyChecksum(row legacyRow) string {
++	raw := fmt.Sprintf("%d|%s|%s|%s|%d", row.ID, row.Ref, row.FlightID, row.Kind, row.AmountKg)
++	return sha256Hex([]byte(raw))
++}
++
++func legacyHash(rows []legacyRow) string {
++	var sb strings.Builder
++	for _, row := range rows {
++		sb.WriteString(fmt.Sprintf("%d|%s|%s|%s|%d|%s\n", row.ID, row.Ref, row.FlightID, row.Kind, row.AmountKg, row.Checksum))
++	}
++	return sha256Hex([]byte(sb.String()))
++}
++
++func (s *bridgeServer) loadLegacy(ctx context.Context) ([]legacyRow, error) {
++	if s.legacy == nil {
++		return nil, newErr(503, "LEGACY_UNAVAILABLE", nil, "legacy database is not configured")
++	}
++	rows, err := s.legacy.QueryContext(ctx, "SELECT id, ref, flight_id, kind, amount_kg, checksum FROM legacy_ledger ORDER BY id")
++	if err != nil {
++		return nil, err
++	}
++	defer rows.Close()
++	out := make([]legacyRow, 0)
++	for rows.Next() {
++		var r legacyRow
++		if err := rows.Scan(&r.ID, &r.Ref, &r.FlightID, &r.Kind, &r.AmountKg, &r.Checksum); err != nil {
++			return nil, err
++		}
++		out = append(out, r)
++	}
++	if err := rows.Err(); err != nil {
++		return nil, err
++	}
++	return out, nil
++}
++
++func (s *bridgeServer) handleSync(w http.ResponseWriter, r *http.Request) error {
++	ctx := r.Context()
++	rows, err := s.loadLegacy(ctx)
++	if err != nil {
++		return err
++	}
++	for _, row := range rows {
++		computed := legacyChecksum(row)
++		if computed != row.Checksum {
++			return newErr(409, "LEGACY_CHECKSUM_MISMATCH", map[string]any{"legacy_id": row.ID, "expected": row.Checksum, "computed": computed}, "legacy row checksum does not match its content")
++		}
++	}
++	tx, err := s.pg.BeginTx(ctx, nil)
++	if err != nil {
++		return err
++	}
++	defer func() { _ = tx.Rollback() }()
++	var status string
++	if err := tx.QueryRowContext(ctx, "SELECT status FROM cutover_state WHERE id = 1 FOR UPDATE").Scan(&status); err != nil {
++		return err
++	}
++	if status == "COMPLETE" {
++		return newErr(409, "CUTOVER_COMPLETE", nil, "cutover is complete; legacy sync is closed")
++	}
++	now, err := readClock(ctx, tx)
++	if err != nil {
++		return err
++	}
++	imported, skipped := 0, 0
++	for _, row := range rows {
++		res, err := tx.ExecContext(ctx, "INSERT INTO ledger_entries(source, legacy_id, ref, flight_id, kind, amount_kg, checksum, applied_at) VALUES ('legacy',$1,$2,$3,$4,$5,$6,$7) ON CONFLICT (legacy_id) DO NOTHING", row.ID, row.Ref, row.FlightID, row.Kind, row.AmountKg, row.Checksum, now)
++		if err != nil {
++			return err
++		}
++		n, err := res.RowsAffected()
++		if err != nil {
++			return err
++		}
++		if n == 1 {
++			imported++
++		} else {
++			skipped++
++		}
++	}
++	var pgCount int
++	if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM ledger_entries").Scan(&pgCount); err != nil {
++		return err
++	}
++	if err := tx.Commit(); err != nil {
++		return err
++	}
++	writeJSON(w, 200, map[string]any{"scanned": len(rows), "imported": imported, "skipped": skipped, "legacy_count": len(rows), "pg_count": pgCount, "legacy_hash": legacyHash(rows)})
++	return nil
++}
++
++type replayEvent struct {
++	EventID string `json:"event_id"`
++	Delta   int    `json:"delta"`
++}
++
++type replayReq struct {
++	SnapshotID string        `json:"snapshot_id"`
++	Kind       string        `json:"kind"`
++	BaseAmount int           `json:"base_amount"`
++	Events     []replayEvent `json:"events"`
++}
++
++type replayResp struct {
++	SnapshotID  string `json:"snapshot_id"`
++	Applied     int    `json:"applied"`
++	Skipped     int    `json:"skipped"`
++	TotalEvents int    `json:"total_events"`
++	Balance     int    `json:"balance"`
++}
++
++func snapshotDigest(snapshotID, kind string, base int) string {
++	raw, _ := json.Marshal(struct {
++		SnapshotID string `json:"snapshot_id"`
++		Kind       string `json:"kind"`
++		BaseAmount int    `json:"base_amount"`
++	}{snapshotID, kind, base})
++	return sha256Hex(raw)
++}
++
++func (s *bridgeServer) handleReplay(w http.ResponseWriter, r *http.Request) error {
++	var req replayReq
++	if err := decodeJSON(r, &req); err != nil {
++		return err
++	}
++	req.SnapshotID = strings.TrimSpace(req.SnapshotID)
++	if req.SnapshotID == "" || strings.TrimSpace(req.Kind) == "" {
++		return newErr(422, "VALIDATION", nil, "snapshot_id and kind are required")
++	}
++	seen := map[string]bool{}
++	for _, ev := range req.Events {
++		if strings.TrimSpace(ev.EventID) == "" {
++			return newErr(422, "VALIDATION", nil, "event_id is required")
++		}
++		if seen[ev.EventID] {
++			return newErr(422, "DUPLICATE_EVENT_IN_REQUEST", map[string]any{"event_id": ev.EventID}, "event appears more than once in the same request")
++		}
++		seen[ev.EventID] = true
++	}
++	ctx := r.Context()
++	tx, err := s.pg.BeginTx(ctx, nil)
++	if err != nil {
++		return err
++	}
++	defer func() { _ = tx.Rollback() }()
++	now, err := readClock(ctx, tx)
++	if err != nil {
++		return err
++	}
++	digest := snapshotDigest(req.SnapshotID, req.Kind, req.BaseAmount)
++	var existingBase int
++	var existingDigest string
++	snapshotExisted := false
++	err = tx.QueryRowContext(ctx, "SELECT base_amount, sha256 FROM snapshots WHERE snapshot_id = $1 FOR UPDATE", req.SnapshotID).Scan(&existingBase, &existingDigest)
++	if err == nil {
++		snapshotExisted = true
++		if existingDigest != digest {
++			return newErr(409, "SNAPSHOT_CONFLICT", map[string]any{"snapshot_id": req.SnapshotID}, "snapshot already exists with different content")
++		}
++	} else if errors.Is(err, sql.ErrNoRows) {
++		if _, err := tx.ExecContext(ctx, "INSERT INTO snapshots(snapshot_id, kind, base_amount, sha256, applied_at) VALUES ($1,$2,$3,$4,$5)", req.SnapshotID, req.Kind, req.BaseAmount, digest, now); err != nil {
++			return err
++		}
++	} else {
++		return err
++	}
++	applied, skipped := 0, 0
++	for _, ev := range req.Events {
++		var exSnap string
++		var exDelta int
++		err := tx.QueryRowContext(ctx, "SELECT snapshot_id, delta FROM ledger_events WHERE event_id = $1 FOR UPDATE", ev.EventID).Scan(&exSnap, &exDelta)
++		if err == nil {
++			if exSnap != req.SnapshotID || exDelta != ev.Delta {
++				return newErr(409, "EVENT_CONFLICT", map[string]any{"event_id": ev.EventID, "snapshot_id": exSnap, "delta": exDelta}, "event already exists with different snapshot or delta")
++			}
++			skipped++
++			continue
++		}
++		if !errors.Is(err, sql.ErrNoRows) {
++			return err
++		}
++		if _, err := tx.ExecContext(ctx, "INSERT INTO ledger_events(event_id, snapshot_id, delta, applied_at) VALUES ($1,$2,$3,$4)", ev.EventID, req.SnapshotID, ev.Delta, now); err != nil {
++			return err
++		}
++		applied++
++	}
++	var totalEvents, sumDelta int
++	if err := tx.QueryRowContext(ctx, "SELECT COUNT(*), COALESCE(SUM(delta),0) FROM ledger_events WHERE snapshot_id = $1", req.SnapshotID).Scan(&totalEvents, &sumDelta); err != nil {
++		return err
++	}
++	if err := tx.Commit(); err != nil {
++		return err
++	}
++	base := req.BaseAmount
++	if snapshotExisted {
++		base = existingBase
++	}
++	writeJSON(w, 200, replayResp{SnapshotID: req.SnapshotID, Applied: applied, Skipped: skipped, TotalEvents: totalEvents, Balance: base + sumDelta})
++	return nil
++}
++
++func (s *bridgeServer) replayState(ctx context.Context, q queryer, snapshotID string) (*replayResp, error) {
++	var base int
++	err := q.QueryRowContext(ctx, "SELECT base_amount FROM snapshots WHERE snapshot_id = $1", snapshotID).Scan(&base)
++	if errors.Is(err, sql.ErrNoRows) {
++		return nil, newErr(404, "SNAPSHOT_NOT_FOUND", map[string]any{"snapshot_id": snapshotID}, "snapshot does not exist")
++	}
++	if err != nil {
++		return nil, err
++	}
++	var totalEvents, sumDelta int
++	if err := q.QueryRowContext(ctx, "SELECT COUNT(*), COALESCE(SUM(delta),0) FROM ledger_events WHERE snapshot_id = $1", snapshotID).Scan(&totalEvents, &sumDelta); err != nil {
++		return nil, err
++	}
++	return &replayResp{SnapshotID: snapshotID, TotalEvents: totalEvents, Balance: base + sumDelta}, nil
++}
++
++func (s *bridgeServer) handleGetReplay(w http.ResponseWriter, r *http.Request) error {
++	st, err := s.replayState(r.Context(), s.pg, r.PathValue("snapshot_id"))
++	if err != nil {
++		return err
++	}
++	writeJSON(w, 200, st)
++	return nil
++}
++
++func (s *bridgeServer) handleCutover(w http.ResponseWriter, r *http.Request) error {
++	var req struct {
++		ExpectedHash string `json:"expected_hash"`
++	}
++	if err := decodeJSON(r, &req); err != nil {
++		return err
++	}
++	req.ExpectedHash = strings.TrimSpace(req.ExpectedHash)
++	if req.ExpectedHash == "" {
++		return newErr(422, "VALIDATION", nil, "expected_hash is required")
++	}
++	ctx := r.Context()
++	rows, err := s.loadLegacy(ctx)
++	if err != nil {
++		return err
++	}
++	for _, row := range rows {
++		computed := legacyChecksum(row)
++		if computed != row.Checksum {
++			return newErr(409, "LEGACY_CHECKSUM_MISMATCH", map[string]any{"legacy_id": row.ID, "expected": row.Checksum, "computed": computed}, "legacy row checksum does not match its content")
++		}
++	}
++	computed := legacyHash(rows)
++	if req.ExpectedHash != computed {
++		return newErr(409, "HASH_MISMATCH", map[string]any{"expected_hash": req.ExpectedHash, "computed_hash": computed}, "expected hash does not match the legacy ledger")
++	}
++	tx, err := s.pg.BeginTx(ctx, nil)
++	if err != nil {
++		return err
++	}
++	defer func() { _ = tx.Rollback() }()
++	var status string
++	if err := tx.QueryRowContext(ctx, "SELECT status FROM cutover_state WHERE id = 1 FOR UPDATE").Scan(&status); err != nil {
++		return err
++	}
++	if status == "COMPLETE" {
++		return newErr(409, "ALREADY_CUTOVER", nil, "cutover is already complete")
++	}
++	for _, row := range rows {
++		var pgChecksum string
++		err := tx.QueryRowContext(ctx, "SELECT checksum FROM ledger_entries WHERE legacy_id = $1", row.ID).Scan(&pgChecksum)
++		if errors.Is(err, sql.ErrNoRows) {
++			return newErr(409, "SYNC_INCOMPLETE", map[string]any{"legacy_id": row.ID}, "legacy row has not been imported")
++		}
++		if err != nil {
++			return err
++		}
++		if pgChecksum != row.Checksum {
++			return newErr(409, "RECONCILE_MISMATCH", map[string]any{"legacy_id": row.ID}, "imported row differs from the legacy row")
++		}
++	}
++	now, err := readClock(ctx, tx)
++	if err != nil {
++		return err
++	}
++	if _, err := tx.ExecContext(ctx, "UPDATE cutover_state SET status = 'COMPLETE', expected_hash = $1, computed_hash = $2, cutover_at = $3, legacy_count = $4 WHERE id = 1", req.ExpectedHash, computed, now, len(rows)); err != nil {
++		return err
++	}
++	if err := tx.Commit(); err != nil {
++		return err
++	}
++	writeJSON(w, 200, map[string]any{"status": "COMPLETE", "expected_hash": req.ExpectedHash, "computed_hash": computed, "cutover_at": utcStamp(now), "legacy_count": len(rows)})
++	return nil
++}
++
++func (s *bridgeServer) handleGetCutover(w http.ResponseWriter, r *http.Request) error {
++	var status string
++	var expected, computed sql.NullString
++	var cutoverAt sql.NullTime
++	var legacyCount sql.NullInt64
++	err := s.pg.QueryRowContext(r.Context(), "SELECT status, expected_hash, computed_hash, cutover_at, legacy_count FROM cutover_state WHERE id = 1").Scan(&status, &expected, &computed, &cutoverAt, &legacyCount)
++	if err != nil {
++		return err
++	}
++	out := map[string]any{"status": status, "expected_hash": nil, "computed_hash": nil, "cutover_at": nil, "legacy_count": nil}
++	if expected.Valid {
++		out["expected_hash"] = expected.String
++	}
++	if computed.Valid {
++		out["computed_hash"] = computed.String
++	}
++	if cutoverAt.Valid {
++		out["cutover_at"] = utcStamp(cutoverAt.Time)
++	}
++	if legacyCount.Valid {
++		out["legacy_count"] = legacyCount.Int64
++	}
++	writeJSON(w, 200, out)
++	return nil
++}
++
++func (s *bridgeServer) handleReconcile(w http.ResponseWriter, r *http.Request) error {
++	ctx := r.Context()
++	rows, err := s.loadLegacy(ctx)
++	if err != nil {
++		return err
++	}
++	pgRows, err := s.pg.QueryContext(ctx, "SELECT legacy_id, checksum FROM ledger_entries ORDER BY legacy_id")
++	if err != nil {
++		return err
++	}
++	defer pgRows.Close()
++	pgChecksums := map[int64]string{}
++	pgOrder := make([]int64, 0)
++	for pgRows.Next() {
++		var id int64
++		var sum string
++		if err := pgRows.Scan(&id, &sum); err != nil {
++			return err
++		}
++		pgChecksums[id] = sum
++		pgOrder = append(pgOrder, id)
++	}
++	if err := pgRows.Err(); err != nil {
++		return err
++	}
++	legacyIDs := map[int64]bool{}
++	missing := make([]int64, 0)
++	mismatch := make([]int64, 0)
++	for _, row := range rows {
++		legacyIDs[row.ID] = true
++		pgSum, ok := pgChecksums[row.ID]
++		if !ok {
++			missing = append(missing, row.ID)
++			continue
++		}
++		if pgSum != row.Checksum || legacyChecksum(row) != row.Checksum {
++			mismatch = append(mismatch, row.ID)
++		}
++	}
++	extra := make([]int64, 0)
++	for _, id := range pgOrder {
++		if !legacyIDs[id] {
++			extra = append(extra, id)
++		}
++	}
++	differences := len(missing) + len(mismatch) + len(extra)
++	writeJSON(w, 200, map[string]any{"balanced": differences == 0, "differences": differences, "legacy_total": len(rows), "pg_total": len(pgOrder), "missing": missing, "checksum_mismatch": mismatch, "extra": extra})
++	return nil
++}
++
++func (s *bridgeServer) handleGetLegacy(w http.ResponseWriter, r *http.Request) error {
++	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
++	if err != nil {
++		return newErr(400, "BAD_ID", nil, "legacy id must be an integer")
++	}
++	ctx := r.Context()
++	var pgID, legacyID int64
++	var source, ref, flightID, kind, checksum string
++	var amount int
++	var appliedAt time.Time
++	err = s.pg.QueryRowContext(ctx, "SELECT id, source, legacy_id, ref, flight_id, kind, amount_kg, checksum, applied_at FROM ledger_entries WHERE legacy_id = $1", id).Scan(&pgID, &source, &legacyID, &ref, &flightID, &kind, &amount, &checksum, &appliedAt)
++	if errors.Is(err, sql.ErrNoRows) {
++		return newErr(404, "NOT_FOUND", map[string]any{"legacy_id": id}, "legacy row has not been imported")
++	}
++	if err != nil {
++		return err
++	}
++	var status string
++	var cutoverAt sql.NullTime
++	if err := s.pg.QueryRowContext(ctx, "SELECT status, cutover_at FROM cutover_state WHERE id = 1").Scan(&status, &cutoverAt); err != nil {
++		return err
++	}
++	out := map[string]any{"pg_id": pgID, "legacy_id": legacyID, "source": source, "ref": ref, "flight_id": flightID, "kind": kind, "amount_kg": amount, "checksum": checksum, "applied_at": utcStamp(appliedAt), "cutover_complete": status == "COMPLETE", "cutover_at": nil}
++	if cutoverAt.Valid {
++		out["cutover_at"] = utcStamp(cutoverAt.Time)
++	}
++	writeJSON(w, 200, out)
++	return nil
++}
+diff --git a/internal/api/util.go b/internal/api/util.go
+new file mode 100644
+--- /dev/null
++++ b/internal/api/util.go
+@@ -0,0 +1,139 @@
++package api
++
++import (
++	"context"
++	"crypto/sha256"
++	"database/sql"
++	"encoding/hex"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"log"
++	"net/http"
++	"strings"
++	"time"
++
++	"github.com/jackc/pgx/v5/pgconn"
++)
++
++type apiError struct {
++	Status  int
++	Code    string
++	Message string
++	Details map[string]any
++}
++
++func (e *apiError) Error() string { return e.Code + ": " + e.Message }
++
++func newErr(status int, code string, details map[string]any, format string, args ...any) *apiError {
++	return &apiError{Status: status, Code: code, Message: fmt.Sprintf(format, args...), Details: details}
++}
++
++type queryer interface {
++	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
++	QueryContext(ctx context.Context, query string, args ...any) (*sql.Rows, error)
++	ExecContext(ctx context.Context, query string, args ...any) (sql.Result, error)
++}
++
++func writeJSON(w http.ResponseWriter, status int, v any) {
++	body, err := json.Marshal(v)
++	if err != nil {
++		w.Header().Set("Content-Type", "application/json")
++		w.WriteHeader(500)
++		_, _ = w.Write([]byte("{\"error\":{\"code\":\"ENCODE_FAILED\",\"message\":\"response encoding failed\"}}"))
++		return
++	}
++	w.Header().Set("Content-Type", "application/json")
++	w.WriteHeader(status)
++	_, _ = w.Write(body)
++}
++
++func writeRawJSON(w http.ResponseWriter, status int, body []byte) {
++	w.Header().Set("Content-Type", "application/json")
++	w.WriteHeader(status)
++	_, _ = w.Write(body)
++}
++
++func writeErr(w http.ResponseWriter, err error) {
++	var ae *apiError
++	if errors.As(err, &ae) {
++		inner := map[string]any{"code": ae.Code, "message": ae.Message}
++		if ae.Details != nil {
++			inner["details"] = ae.Details
++		}
++		writeJSON(w, ae.Status, map[string]any{"error": inner})
++		return
++	}
++	log.Printf("internal error: %v", err)
++	writeJSON(w, 500, map[string]any{"error": map[string]any{"code": "INTERNAL", "message": "internal error"}})
++}
++
++func decodeJSON(r *http.Request, v any) error {
++	body, err := io.ReadAll(io.LimitReader(r.Body, 1<<20))
++	if err != nil {
++		return newErr(400, "BAD_BODY", nil, "cannot read request body")
++	}
++	if len(strings.TrimSpace(string(body))) == 0 {
++		return newErr(400, "BAD_BODY", nil, "empty request body")
++	}
++	dec := json.NewDecoder(strings.NewReader(string(body)))
++	dec.DisallowUnknownFields()
++	if err := dec.Decode(v); err != nil {
++		return newErr(400, "BAD_BODY", nil, "invalid json body: %v", err)
++	}
++	if dec.More() {
++		return newErr(400, "BAD_BODY", nil, "trailing data after json body")
++	}
++	return nil
++}
++
++func sha256Hex(b []byte) string {
++	sum := sha256.Sum256(b)
++	return hex.EncodeToString(sum[:])
++}
++
++func readClock(ctx context.Context, q queryer) (time.Time, error) {
++	var t time.Time
++	if err := q.QueryRowContext(ctx, "SELECT now_ts FROM clock WHERE id = 1").Scan(&t); err != nil {
++		return time.Time{}, err
++	}
++	return t.UTC(), nil
++}
++
++func idemGet(ctx context.Context, q queryer, scope, key string) (int, []byte, bool, error) {
++	var status int
++	var body []byte
++	err := q.QueryRowContext(ctx, "SELECT status, body::text FROM idempotency WHERE scope = $1 AND idem_key = $2", scope, key).Scan(&status, &body)
++	if err == sql.ErrNoRows {
++		return 0, nil, false, nil
++	}
++	if err != nil {
++		return 0, nil, false, err
++	}
++	return status, body, true, nil
++}
++
++func idemPut(ctx context.Context, q queryer, scope, key string, status int, body []byte, now time.Time) error {
++	_, err := q.ExecContext(ctx, "INSERT INTO idempotency(scope, idem_key, status, body, created_at) VALUES ($1, $2, $3, $4::jsonb, $5)", scope, key, status, string(body), now)
++	return err
++}
++
++func isUniqueViolation(err error) bool {
++	var pgErr *pgconn.PgError
++	if errors.As(err, &pgErr) {
++		return pgErr.Code == "23505"
++	}
++	return false
++}
++
++func requireIdemKey(r *http.Request) (string, error) {
++	key := strings.TrimSpace(r.Header.Get("Idempotency-Key"))
++	if key == "" {
++		return "", newErr(400, "IDEMPOTENCY_KEY_REQUIRED", nil, "Idempotency-Key header is required")
++	}
++	if len(key) > 128 {
++		return "", newErr(400, "IDEMPOTENCY_KEY_INVALID", nil, "Idempotency-Key is too long")
++	}
++	return key, nil
++}

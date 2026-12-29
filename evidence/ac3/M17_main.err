@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-858759662d5a Creating 
+ Container tareweave-grader-run-858759662d5a Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+FAIL G6: integer moment and envelope
+  CG below the envelope must fail -> 200 {'ok': True, 'errors': [], 'flight_id': 'G6B-740ecc', 'snapshot_sha256': '98893906e608c19b6b2eea03c1738e8b01e528327673ba58b402fe436fb47cf0', 'total_weight_kg': 15000, 'payload_kg': 3000, 'moment_kg_cm': 1494000, 'cg_centi_cm': 9960, 'lo_centi_cm': 10000, 'hi_centi_cm': 10000, 'ulds': [{'uld_id': 'U-66226a', 'uld_type': 'HUL', 'position': 'H2', 'tare_kg': 60, 
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference

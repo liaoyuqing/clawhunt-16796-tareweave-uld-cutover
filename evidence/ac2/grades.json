@@ -1,0 +1,184 @@
+{
+  "ref": {
+    "passed": 12,
+    "total": 12
+  },
+  "empty": {
+    "passed": 0,
+    "total": 12
+  },
+  "groups": {
+    "ref": [
+      {
+        "id": "G1",
+        "title": "cutoff equality",
+        "ok": true,
+        "detail": "cutoff closed at equality and after",
+        "elapsed_ms": 76
+      },
+      {
+        "id": "G2",
+        "title": "partial receipt and frozen snapshot",
+        "ok": true,
+        "detail": "partial receipt, idempotency, over-receipt and frozen snapshot checks",
+        "elapsed_ms": 88
+      },
+      {
+        "id": "G3",
+        "title": "piece conservation and duplicate assignment",
+        "ok": true,
+        "detail": "piece conservation and duplicate assignment checks",
+        "elapsed_ms": 167
+      },
+      {
+        "id": "G4",
+        "title": "tare, gross weight and volume",
+        "ok": true,
+        "detail": "tare-aware gross weight, position weight and volume boundaries",
+        "elapsed_ms": 193
+      },
+      {
+        "id": "G5",
+        "title": "positions and DG isolation",
+        "ok": true,
+        "detail": "position uniqueness and DG/temperature isolation checks",
+        "elapsed_ms": 184
+      },
+      {
+        "id": "G6",
+        "title": "integer moment and envelope",
+        "ok": true,
+        "detail": "integer moment, closed bounds and piecewise-linear envelope interpolation",
+        "elapsed_ms": 251
+      },
+      {
+        "id": "G7",
+        "title": "MTOW and payload",
+        "ok": true,
+        "detail": "MTOW and maximum payload checks including exact boundaries",
+        "elapsed_ms": 182
+      },
+      {
+        "id": "G8",
+        "title": "concurrent release and idempotency",
+        "ok": true,
+        "detail": "manifest integrity, idempotency, concurrency and plan validation on release",
+        "elapsed_ms": 256
+      },
+      {
+        "id": "G9",
+        "title": "fault injection and outbox atomicity",
+        "ok": true,
+        "detail": "release, release lines and outbox roll back together on injected faults",
+        "elapsed_ms": 292
+      },
+      {
+        "id": "G10",
+        "title": "replay dedupe and reconciliation",
+        "ok": true,
+        "detail": "legacy sync, snapshot/event replay dedupe and reconciliation checks",
+        "elapsed_ms": 111
+      },
+      {
+        "id": "G11",
+        "title": "hash refusal and legacy back reference",
+        "ok": true,
+        "detail": "hash mismatch refusal, sync completeness and legacy back references",
+        "elapsed_ms": 63
+      },
+      {
+        "id": "G12",
+        "title": "sealed immutability after restart",
+        "ok": true,
+        "detail": "sealed manifests unchanged after restart for 5 flights",
+        "elapsed_ms": 143
+      }
+    ],
+    "empty": [
+      {
+        "id": "G1",
+        "title": "cutoff equality",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:59:59Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 56
+      },
+      {
+        "id": "G2",
+        "title": "partial receipt and frozen snapshot",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 50
+      },
+      {
+        "id": "G3",
+        "title": "piece conservation and duplicate assignment",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 73
+      },
+      {
+        "id": "G4",
+        "title": "tare, gross weight and volume",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 20
+      },
+      {
+        "id": "G5",
+        "title": "positions and DG isolation",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 20
+      },
+      {
+        "id": "G6",
+        "title": "integer moment and envelope",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 125
+      },
+      {
+        "id": "G7",
+        "title": "MTOW and payload",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 76
+      },
+      {
+        "id": "G8",
+        "title": "concurrent release and idempotency",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 24
+      },
+      {
+        "id": "G9",
+        "title": "fault injection and outbox atomicity",
+        "ok": false,
+        "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+        "elapsed_ms": 86
+      },
+      {
+        "id": "G10",
+        "title": "replay dedupe and reconciliation",
+        "ok": false,
+        "detail": "first sync -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'bridged workflow is not implemented'}}",
+        "elapsed_ms": 2
+      },
+      {
+        "id": "G11",
+        "title": "hash refusal and legacy back reference",
+        "ok": false,
+        "detail": "cutover with wrong hash -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'bridged workflow is not implemented'}}",
+        "elapsed_ms": 80
+      },
+      {
+        "id": "G12",
+        "title": "sealed immutability after restart",
+        "ok": false,
+        "detail": "no released flight found for restart check",
+        "elapsed_ms": 26
+      }
+    ]
+  }
+}

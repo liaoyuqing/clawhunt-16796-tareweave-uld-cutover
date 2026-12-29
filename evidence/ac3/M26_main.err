@@ -1,0 +1,15 @@
+ Container tareweave-grader-run-a3105ff0e702 Creating 
+ Container tareweave-grader-run-a3105ff0e702 Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+FAIL G10: replay dedupe and reconciliation
+  sync must reject a corrupted legacy checksum -> 200 {'imported': 1, 'legacy_count': 9, 'legacy_hash': 'dc0eb5df4b24c54606867d92cf78ff19a32ac680b3bf79a00a7127c160eb0257', 'pg_count': 9, 'scanned': 9, 'skipped': 8}
+FAIL G11: hash refusal and legacy back reference
+  cutover with wrong hash -> 409 {'error': {'code': 'LEGACY_CHECKSUM_MISMATCH', 'details': {'computed': 'eb705f4ec71908b97d90c353d87a2afeac68282acbe6f07a59e8da6b3ea31c19', 'expected': '0000000000000000000000000000000000000000000000000000000000000000', 'legacy_id': 901}, 'message': 'legacy row checksum does not match its content'}}

@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-fe8df2df156d Creating 
+ Container tareweave-grader-run-fe8df2df156d Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+FAIL G3: piece conservation and duplicate assignment
+  duplicate assignment -> 422 {'error': {'code': 'ULD_OVER_VOLUME', 'details': {'max_volume_dm3': 3500, 'uld_id': 'U-40548b', 'volume_dm3': 3600}, 'message': 'uld volume exceeds its limit'}}
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference

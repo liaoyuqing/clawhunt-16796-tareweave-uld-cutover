@@ -1,0 +1,13 @@
+diff --git a/internal/api/bridge.go b/internal/api/bridge.go
+--- a/internal/api/bridge.go
++++ b/internal/api/bridge.go
+@@ -460,7 +460,8 @@
+ 	if err := s.pg.QueryRowContext(ctx, "SELECT status, cutover_at FROM cutover_state WHERE id = 1").Scan(&status, &cutoverAt); err != nil {
+ 		return err
+ 	}
+-	out := map[string]any{"pg_id": pgID, "legacy_id": legacyID, "source": source, "ref": ref, "flight_id": flightID, "kind": kind, "amount_kg": amount, "checksum": checksum, "applied_at": utcStamp(appliedAt), "cutover_complete": status == "COMPLETE", "cutover_at": nil}
++	_ = legacyID
++	out := map[string]any{"pg_id": pgID, "legacy_id": int64(0), "source": source, "ref": ref, "flight_id": flightID, "kind": kind, "amount_kg": amount, "checksum": checksum, "applied_at": utcStamp(appliedAt), "cutover_complete": status == "COMPLETE", "cutover_at": nil}
+ 	if cutoverAt.Valid {
+ 		out["cutover_at"] = utcStamp(cutoverAt.Time)
+ 	}

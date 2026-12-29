@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-b0ad85e9cefe Creating 
+ Container tareweave-grader-run-b0ad85e9cefe Created 
+PASS G1: cutoff equality
+FAIL G2: partial receipt and frozen snapshot
+  over receipt -> 201 {'receipt_id': 3, 'awb': 'G2-1e0e16-A', 'pieces': 3, 'weight_kg': 900, 'volume_dm3': 2400, 'received_pieces': 4, 'received_weight_kg': 1200, 'received_volume_dm3': 3200, 'status': 'PARTIAL', 'received_at': '2026-03-01T09:00:00Z'}
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference

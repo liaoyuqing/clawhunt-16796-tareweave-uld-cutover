@@ -1,0 +1,12 @@
+diff --git a/internal/api/accept.go b/internal/api/accept.go
+--- a/internal/api/accept.go
++++ b/internal/api/accept.go
+@@ -303,7 +303,7 @@
+ 	if !errors.Is(err, sql.ErrNoRows) {
+ 		return err
+ 	}
+-	rows, err := tx.QueryContext(ctx, `SELECT b.awb, COALESCE(SUM(x.pieces),0), COALESCE(SUM(x.weight_kg),0), COALESCE(SUM(x.volume_dm3),0)
++	rows, err := tx.QueryContext(ctx, `SELECT b.awb, b.pieces, b.weight_kg, b.volume_dm3
+ 		FROM bookings b JOIN receipts x ON x.awb = b.awb
+ 		WHERE b.flight_id = $1
+ 		GROUP BY b.awb HAVING COALESCE(SUM(x.pieces),0) > 0

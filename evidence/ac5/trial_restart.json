@@ -1,0 +1,14 @@
+{
+  "phase": "restart",
+  "passed": 1,
+  "total": 1,
+  "groups": [
+    {
+      "id": "G12",
+      "title": "sealed immutability after restart",
+      "ok": true,
+      "detail": "sealed manifests unchanged after restart for 5 flights",
+      "elapsed_ms": 250
+    }
+  ]
+}

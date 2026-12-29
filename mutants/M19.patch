@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -845,7 +845,7 @@
+ 	if err != nil {
+ 		return err
+ 	}
+-	if !report.OK {
++	if false && !report.OK {
+ 		return newErr(422, "PLAN_INVALID", map[string]any{"errors": report.Errors, "report": report}, "load plan is not valid")
+ 	}
+ 	now, err := readClock(ctx, tx)

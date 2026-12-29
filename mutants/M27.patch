@@ -1,0 +1,13 @@
+diff --git a/internal/api/bridge.go b/internal/api/bridge.go
+--- a/internal/api/bridge.go
++++ b/internal/api/bridge.go
+@@ -246,6 +246,9 @@
+ 			if exSnap != req.SnapshotID || exDelta != ev.Delta {
+ 				return newErr(409, "EVENT_CONFLICT", map[string]any{"event_id": ev.EventID, "snapshot_id": exSnap, "delta": exDelta}, "event already exists with different snapshot or delta")
+ 			}
++			if _, uerr := tx.ExecContext(ctx, "UPDATE ledger_events SET delta = delta + $2 WHERE event_id = $1", ev.EventID, ev.Delta); uerr != nil {
++				return uerr
++			}
+ 			skipped++
+ 			continue
+ 		}

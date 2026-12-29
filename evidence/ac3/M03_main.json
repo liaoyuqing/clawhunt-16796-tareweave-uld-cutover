@@ -1,0 +1,84 @@
+{
+  "phase": "main",
+  "passed": 9,
+  "total": 11,
+  "groups": [
+    {
+      "id": "G1",
+      "title": "cutoff equality",
+      "ok": true,
+      "detail": "cutoff closed at equality and after",
+      "elapsed_ms": 101
+    },
+    {
+      "id": "G2",
+      "title": "partial receipt and frozen snapshot",
+      "ok": false,
+      "detail": "snapshot must contain only bookings with receipts: [{'awb': 'G2-68ddf7-A', 'pieces': 3, 'weight_kg': 900, 'volume_dm3': 2400}, {'awb': 'G2-68ddf7-B', 'pieces': 1, 'weight_kg': 250, 'volume_dm3': 700}, {'awb': 'G2-68ddf7-C', 'pieces': 0, 'weight_kg': 0, 'volume_dm3': 0}]",
+      "elapsed_ms": 103
+    },
+    {
+      "id": "G3",
+      "title": "piece conservation and duplicate assignment",
+      "ok": false,
+      "detail": "awb outside snapshot -> 201 {'awb': 'G3-b02e7c-X', 'uld_id': 'U-417412', 'position': 'P3', 'pieces': 0, 'weight_kg': 0, 'volume_dm3': 0, 'dg_class': 'NONE', 'temp_class': 'AMB'}",
+      "elapsed_ms": 139
+    },
+    {
+      "id": "G4",
+      "title": "tare, gross weight and volume",
+      "ok": true,
+      "detail": "tare-aware gross weight, position weight and volume boundaries",
+      "elapsed_ms": 185
+    },
+    {
+      "id": "G5",
+      "title": "positions and DG isolation",
+      "ok": true,
+      "detail": "position uniqueness and DG/temperature isolation checks",
+      "elapsed_ms": 287
+    },
+    {
+      "id": "G6",
+      "title": "integer moment and envelope",
+      "ok": true,
+      "detail": "integer moment, closed bounds and piecewise-linear envelope interpolation",
+      "elapsed_ms": 403
+    },
+    {
+      "id": "G7",
+      "title": "MTOW and payload",
+      "ok": true,
+      "detail": "MTOW and maximum payload checks including exact boundaries",
+      "elapsed_ms": 244
+    },
+    {
+      "id": "G8",
+      "title": "concurrent release and idempotency",
+      "ok": true,
+      "detail": "manifest integrity, idempotency, concurrency and plan validation on release",
+      "elapsed_ms": 345
+    },
+    {
+      "id": "G9",
+      "title": "fault injection and outbox atomicity",
+      "ok": true,
+      "detail": "release, release lines and outbox roll back together on injected faults",
+      "elapsed_ms": 458
+    },
+    {
+      "id": "G10",
+      "title": "replay dedupe and reconciliation",
+      "ok": true,
+      "detail": "legacy sync, snapshot/event replay dedupe and reconciliation checks",
+      "elapsed_ms": 133
+    },
+    {
+      "id": "G11",
+      "title": "hash refusal and legacy back reference",
+      "ok": true,
+      "detail": "hash mismatch refusal, sync completeness and legacy back references",
+      "elapsed_ms": 71
+    }
+  ]
+}

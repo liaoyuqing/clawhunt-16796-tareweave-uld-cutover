@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -348,7 +348,7 @@
+ 	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM load_plan_items WHERE flight_id = $1 AND awb = $2)", flightID, req.AWB).Scan(&already); err != nil {
+ 		return err
+ 	}
+-	if already {
++	if false && already {
+ 		return newErr(409, "ALREADY_ASSIGNED", map[string]any{"awb": req.AWB}, "awb is already assigned")
+ 	}
+ 	fi, err := loadFlight(ctx, tx, flightID)

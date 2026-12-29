@@ -1,0 +1,33 @@
+{
+  "classes": [
+    "NONE",
+    "RX",
+    "CA",
+    "CO",
+    "ID"
+  ],
+  "description": "Synthetic dangerous-goods isolation matrix for TareWeave. Same ULD and adjacent positions must not carry incompatible classes.",
+  "incompatible": {
+    "CA": [
+      "RX",
+      "CA",
+      "CO"
+    ],
+    "CO": [
+      "RX",
+      "CA",
+      "CO"
+    ],
+    "ID": [
+      "RX",
+      "ID"
+    ],
+    "NONE": [],
+    "RX": [
+      "RX",
+      "CA",
+      "CO",
+      "ID"
+    ]
+  }
+}

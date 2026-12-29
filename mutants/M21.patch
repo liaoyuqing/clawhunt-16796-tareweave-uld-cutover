@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -856,7 +856,7 @@
+ 	for _, it := range items {
+ 		lines = append(lines, releaseLine{AWB: it.AWB, UldID: it.UldID, Position: it.Position, Pieces: it.Pieces, WeightKg: it.WeightKg, VolumeDm3: it.VolumeDm3, DGClass: it.DGClass})
+ 	}
+-	manifest := manifestDoc{FlightID: flightID, Version: 1, SnapshotSHA256: report.SnapshotSHA256, SealedAt: utcStamp(now), Lines: lines}
++	manifest := manifestDoc{FlightID: flightID, Version: 2, SnapshotSHA256: report.SnapshotSHA256, SealedAt: utcStamp(now), Lines: lines}
+ 	manBytes, err := json.Marshal(manifest)
+ 	if err != nil {
+ 		return err

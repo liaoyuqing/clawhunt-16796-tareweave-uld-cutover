@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "cold_runs": 3,
+  "fixture_digest": "37f8618af0f19477f8dbc6fb7bca5644717513aefd62247679123ecc35577945",
+  "runs": [
+    {
+      "run": 1,
+      "up_exit": 0,
+      "probe_exit": 0,
+      "uid": "10001",
+      "network_internal": true,
+      "fixture_digest": "37f8618af0f19477f8dbc6fb7bca5644717513aefd62247679123ecc35577945",
+      "probe_ok": true
+    },
+    {
+      "run": 2,
+      "up_exit": 0,
+      "probe_exit": 0,
+      "uid": "10001",
+      "network_internal": true,
+      "fixture_digest": "37f8618af0f19477f8dbc6fb7bca5644717513aefd62247679123ecc35577945",
+      "probe_ok": true
+    },
+    {
+      "run": 3,
+      "up_exit": 0,
+      "probe_exit": 0,
+      "uid": "10001",
+      "network_internal": true,
+      "fixture_digest": "37f8618af0f19477f8dbc6fb7bca5644717513aefd62247679123ecc35577945",
+      "probe_ok": true
+    }
+  ]
+}

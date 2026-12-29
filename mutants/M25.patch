@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -886,7 +886,7 @@
+ 	} else if hit {
+ 		return newErr(500, "FAULT_INJECTED", map[string]any{"point": "after_release_lines"}, "fault injected after release lines")
+ 	}
+-	if _, err := tx.ExecContext(ctx, "INSERT INTO outbox(event_type, aggregate, payload, created_at) VALUES ('ReleaseSealed', $1, $2::jsonb, $3)", flightID, string(manBytes), now); err != nil {
++	if _, err := s.pg.ExecContext(ctx, "INSERT INTO outbox(event_type, aggregate, payload, created_at) VALUES ('ReleaseSealed', $1, $2::jsonb, $3)", flightID, string(manBytes), now); err != nil {
+ 		return err
+ 	}
+ 	if hit, err := faultHit(ctx, tx, "after_outbox_insert"); err != nil {

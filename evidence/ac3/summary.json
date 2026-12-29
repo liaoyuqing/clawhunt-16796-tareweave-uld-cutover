@@ -1,0 +1,664 @@
+{
+  "ok": true,
+  "total": 32,
+  "valid": 32,
+  "killed": 32,
+  "survived": 0,
+  "timeout": 0,
+  "mapped_to_expected_group": 32,
+  "exit_code": 0,
+  "mutants": [
+    {
+      "mutant": "M01",
+      "group": "G1",
+      "title": "cutoff accepts a receipt at the exact cutoff instant",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G1"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G1"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 13814,
+      "note": ""
+    },
+    {
+      "mutant": "M02",
+      "group": "G2",
+      "title": "over-receipt tolerance raised so cumulative receipt can exceed the booking",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G2"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G2"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17484,
+      "note": ""
+    },
+    {
+      "mutant": "M03",
+      "group": "G2",
+      "title": "freeze snapshot also includes bookings with zero receipts",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G2",
+        "G3"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G2",
+        "G3"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 16539,
+      "note": ""
+    },
+    {
+      "mutant": "M04",
+      "group": "G2",
+      "title": "freeze snapshot records booked quantities instead of received quantities",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G2"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G2"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 15055,
+      "note": ""
+    },
+    {
+      "mutant": "M05",
+      "group": "G2",
+      "title": "receipt idempotency replay lookup disabled",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G2"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G2"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 18327,
+      "note": ""
+    },
+    {
+      "mutant": "M06",
+      "group": "G2",
+      "title": "second freeze overwrites the existing snapshot",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G2"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G2"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 14638,
+      "note": ""
+    },
+    {
+      "mutant": "M07",
+      "group": "G3",
+      "title": "duplicate AWB assignment check disabled",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G3"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G3"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17008,
+      "note": ""
+    },
+    {
+      "mutant": "M08",
+      "group": "G3",
+      "title": "plan validation does not flag unplanned snapshot lines",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G3",
+        "G8"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G3",
+        "G8"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 15835,
+      "note": ""
+    },
+    {
+      "mutant": "M09",
+      "group": "G4",
+      "title": "ULD gross weight check omits the container tare",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G4"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G4"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17282,
+      "note": ""
+    },
+    {
+      "mutant": "M10",
+      "group": "G4",
+      "title": "position max weight check effectively disabled",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G4"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G4"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 16882,
+      "note": ""
+    },
+    {
+      "mutant": "M11",
+      "group": "G5",
+      "title": "position occupancy check disabled so two ULDs share a position",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G5"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G5"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 22456,
+      "note": ""
+    },
+    {
+      "mutant": "M12",
+      "group": "G5",
+      "title": "same-ULD dangerous goods isolation check removed",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G5"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G5"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 27517,
+      "note": ""
+    },
+    {
+      "mutant": "M13",
+      "group": "G5",
+      "title": "adjacent-position dangerous goods isolation check removed",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G5"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G5"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 25818,
+      "note": ""
+    },
+    {
+      "mutant": "M14",
+      "group": "G6",
+      "title": "CG moment excludes dry operating weight",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G3",
+        "G6"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G3",
+        "G6"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17851,
+      "note": ""
+    },
+    {
+      "mutant": "M15",
+      "group": "G6",
+      "title": "CG envelope bounds are treated as open intervals",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G6"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G6"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 15359,
+      "note": ""
+    },
+    {
+      "mutant": "M16",
+      "group": "G6",
+      "title": "envelope interpolation replaced by the next envelope knot",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G6"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G6"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 15794,
+      "note": ""
+    },
+    {
+      "mutant": "M17",
+      "group": "G6",
+      "title": "CG rounded to the nearest whole centimetre before envelope comparison",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G6"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G6"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 16073,
+      "note": ""
+    },
+    {
+      "mutant": "M18",
+      "group": "G7",
+      "title": "maximum takeoff weight check effectively disabled",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G7"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G7"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17317,
+      "note": ""
+    },
+    {
+      "mutant": "M19",
+      "group": "G8",
+      "title": "release skips load plan validation",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G8"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G8"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17019,
+      "note": ""
+    },
+    {
+      "mutant": "M20",
+      "group": "G8",
+      "title": "release idempotency replay lookup disabled",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G8"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G8"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 19165,
+      "note": ""
+    },
+    {
+      "mutant": "M21",
+      "group": "G8",
+      "title": "manifest document claims version 2 while the stored release is version 1",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G8"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G8"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17701,
+      "note": ""
+    },
+    {
+      "mutant": "M22",
+      "group": "G9",
+      "title": "fault injection is never reported",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G9"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G9"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17203,
+      "note": ""
+    },
+    {
+      "mutant": "M23",
+      "group": "G8",
+      "title": "manifest digest hashes only the flight id",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G8"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G8"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 16989,
+      "note": ""
+    },
+    {
+      "mutant": "M24",
+      "group": "G8",
+      "title": "release does not write the outbox event",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G8",
+        "G9"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G8",
+        "G9"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 14996,
+      "note": ""
+    },
+    {
+      "mutant": "M25",
+      "group": "G9",
+      "title": "outbox event is written outside the sealing transaction",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G9"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G9"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 15724,
+      "note": ""
+    },
+    {
+      "mutant": "M26",
+      "group": "G10",
+      "title": "legacy sync imports rows without verifying their checksums",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G10",
+        "G11"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G10",
+        "G11"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 25590,
+      "note": ""
+    },
+    {
+      "mutant": "M27",
+      "group": "G10",
+      "title": "replaying an existing event adds its delta again",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G10"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G10"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 17440,
+      "note": ""
+    },
+    {
+      "mutant": "M28",
+      "group": "G10",
+      "title": "reconciliation always reports a balanced ledger",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G10",
+        "G11"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G10",
+        "G11"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 16812,
+      "note": ""
+    },
+    {
+      "mutant": "M29",
+      "group": "G11",
+      "title": "cutover ignores the caller supplied expected hash",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G11"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G11"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 18417,
+      "note": ""
+    },
+    {
+      "mutant": "M30",
+      "group": "G11",
+      "title": "cutover completes without verifying that every legacy row was imported",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G11"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G11"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 14506,
+      "note": ""
+    },
+    {
+      "mutant": "M31",
+      "group": "G11",
+      "title": "legacy back-reference omits the legacy id",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 1,
+      "failed_groups": [
+        "G11"
+      ],
+      "restart_failed_groups": [],
+      "killed_by": [
+        "G11"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 18882,
+      "note": ""
+    },
+    {
+      "mutant": "M32",
+      "group": "G12",
+      "title": "sealed manifest lines are read back in descending AWB order",
+      "valid": true,
+      "killed": true,
+      "timeout": false,
+      "build_exit": 0,
+      "grade_exit": 0,
+      "failed_groups": [],
+      "restart_failed_groups": [
+        "G12"
+      ],
+      "killed_by": [
+        "G12"
+      ],
+      "expected_killed": true,
+      "elapsed_ms": 26145,
+      "note": ""
+    }
+  ]
+}

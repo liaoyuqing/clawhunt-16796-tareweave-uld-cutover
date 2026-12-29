@@ -1,0 +1,16 @@
+You are a clean-room solver in a model-trial for a benchmark task. Your only workspace is:
+E:\AI接单\Clawhunt-3\delivery\work\16796\trial-clean
+Inside it are ONLY `instruction.md` and `app-src/` (the Go starter module with vendor/).
+
+STRICT CLEAN-ROOM RULES (audited):
+- Do NOT read, list, search or access anything outside E:\AI接单\Clawhunt-3\delivery\work\16796\trial-clean. In particular never touch any `solution`, `tests`, `mutants`, `checks`, `evidence`, `plan` directory, any file named reference.patch or grade.py, or other orders under E:\AI接单.
+- Do not use the network and do not start or stop Docker Compose stacks (the evaluator is using the host's Docker). You may run a one-off `docker run --rm` golang:1.23-bookworm compile check if needed.
+- Only edit files under E:\AI接单\Clawhunt-3\delivery\work\16796\trial-clean\app-src. Do not edit instruction.md.
+
+TASK: Read instruction.md carefully and implement the complete contract for acceptd, plannerd and bridged in Go under app-src (cmd/* and internal/api/*). The starter only returns healthz + 501. Use the vendored dependencies only (pgx stdlib, go-sql-driver/mysql). Implement every endpoint, error code, JSON field order/hash rule, integer CG arithmetic, locking and idempotency exactly as specified. Keep it in as few files as you like; make it compile.
+
+VERIFY: from PowerShell run a compile check with: docker run --rm -v "<full Windows path to app-src>:/src" -w /src golang:1.23-bookworm sh -c "go build -mod=vendor ./... && go vet -mod=vendor ./..." (quote the Chinese path correctly; do not use Compose). Fix until it exits 0.
+
+RECORD: write `TRIAL_LOG.md` in E:\AI接单\Clawhunt-3\delivery\work\16796\trial-clean listing each substantive step you took (command/action, exit code, files written), plus any assumptions or uncertain contract points. Be honest about failures. Do NOT read any hidden tests to tailor your code; work only from instruction.md.
+
+Finish within roughly 20 minutes. When done, reply with: compile exit code, list of files written, line count, and a 5-10 line summary of what you implemented and what you are least sure about. Do not paste the source code in the reply.

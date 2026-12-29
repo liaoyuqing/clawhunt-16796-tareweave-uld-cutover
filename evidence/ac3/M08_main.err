@@ -1,0 +1,15 @@
+ Container tareweave-grader-run-8ecd1474ee8e Creating 
+ Container tareweave-grader-run-8ecd1474ee8e Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+FAIL G3: piece conservation and duplicate assignment
+  incomplete plan must fail validation -> 200 {'ok': True, 'errors': [], 'flight_id': 'G3-027c28', 'snapshot_sha256': '7b2f9fb2a9240afe79f0458378d5a642fbef2ca73531a413592a6bffcba3cc41', 'total_weight_kg': 24660, 'payload_kg': 660, 'moment_kg_cm': 7332000, 'cg_centi_cm': 29732, 'lo_centi_cm': 25110, 'hi_centi_cm': 34890, 'ulds': [{'uld_id': 'U-59789e', 'uld_type': 'AKE', 'position': '', 'tare_kg': 60
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+FAIL G8: concurrent release and idempotency
+  release of an incomplete plan -> 200 {'flight_id': 'G8I-fe93ac', 'version': 1, 'manifest_sha256': 'f855c3db00af20eb16c6874c9ad428acb69941699b279d4d44ff829bf55ad6ff', 'snapshot_sha256': '9da75e502db35a56fdaf9d1f5f75dc5ada86df5c24b1454ed7e3a1bc8e3e5708', 'sealed_at': '2026-03-01T09:00:00Z', 'lines': [{'awb': 'G8I-fe93ac-A', 'uld_id': 'U-931d41', 'position': 'P2', 'pieces': 1, 'weight_kg': 100, 'volu
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference

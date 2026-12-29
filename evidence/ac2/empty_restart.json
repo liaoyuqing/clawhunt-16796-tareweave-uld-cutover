@@ -1,0 +1,14 @@
+{
+  "phase": "restart",
+  "passed": 0,
+  "total": 1,
+  "groups": [
+    {
+      "id": "G12",
+      "title": "sealed immutability after restart",
+      "ok": false,
+      "detail": "no released flight found for restart check",
+      "elapsed_ms": 26
+    }
+  ]
+}

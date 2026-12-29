@@ -1,0 +1,13 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -713,7 +713,8 @@
+ 	}
+ 	lo, hi := envelopeBounds(fi.Envelope, total)
+ 	lhs := moment * 100
+-	if lhs < lo*int64(total) || lhs > hi*int64(total) {
++	cgRounded := (lhs + int64(total)*50) / (int64(total) * 100)
++	if cgRounded < lo/100 || cgRounded > hi/100 {
+ 		errs["CG_OUT_OF_ENVELOPE"] = true
+ 	}
+ 	errList := make([]string, 0, len(errs))

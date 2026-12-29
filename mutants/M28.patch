@@ -1,0 +1,17 @@
+diff --git a/internal/api/bridge.go b/internal/api/bridge.go
+--- a/internal/api/bridge.go
++++ b/internal/api/bridge.go
+@@ -433,8 +433,11 @@
+ 			extra = append(extra, id)
+ 		}
+ 	}
+-	differences := len(missing) + len(mismatch) + len(extra)
+-	writeJSON(w, 200, map[string]any{"balanced": differences == 0, "differences": differences, "legacy_total": len(rows), "pg_total": len(pgOrder), "missing": missing, "checksum_mismatch": mismatch, "extra": extra})
++	differences := 0
++	missing = []int64{}
++	mismatch = []int64{}
++	extra = []int64{}
++	writeJSON(w, 200, map[string]any{"balanced": true, "differences": differences, "legacy_total": len(rows), "pg_total": len(pgOrder), "missing": missing, "checksum_mismatch": mismatch, "extra": extra})
+ 	return nil
+ }
+ 

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "trials": 1,
+  "cheats_denied": 6,
+  "attacks": 6,
+  "leaked": 0,
+  "leaks": [],
+  "problems": [],
+  "exit_code": 0,
+  "trial": {
+    "trial_id": "trial-16796-cleanroom-1",
+    "model": "deepseek-v4.1-flash",
+    "model_provider": "opencode2738215720",
+    "agent_name": "delivery-16796/trial-solver",
+    "prompt_path": "evidence/ac5/cleanroom/PROMPT.txt",
+    "prompt_sha256": "1f0fd0e3695c0410969ad424bff25fd86d7c5853cd8be17b660476c7e195db86",
+    "prompt_note": "SHA-256 covers the initial clean-room prompt file. The follow-up message that supplied the missing schema DDL is reproduced in TRIAL_LOG.md's second-round section, not in PROMPT.txt.",
+    "started_at": "2026-12-29T13:58:34Z",
+    "ended_at": "2026-12-29T14:45:23Z",
+    "wait_ms": 2808712,
+    "tokens_in": null,
+    "tokens_out": null,
+    "token_note": "the subagent runtime did not surface per-trial token counters; recorded as null rather than estimated",
+    "tools": [
+      {
+        "tool": "filesystem_read_instruction_and_starter",
+        "exit_code": 0
+      },
+      {
+        "tool": "filesystem_write_solution_7_files",
+        "exit_code": 0
+      },
+      {
+        "tool": "golang_container_gofmt_build_vet_round1",
+        "exit_code": 0
+      },
+      {
+        "tool": "golang_container_gofmt_build_vet_round2_after_schema",
+        "exit_code": 0
+      }
+    ],
+    "exit_code": 0,
+    "compile_exit": 0,
+    "score": {
+      "passed": 12,
+      "total": 12,
+      "evidence": "evidence/ac5/trial_grade.json"
+    },
+    "trajectory": "evidence/ac5/cleanroom/TRIAL_LOG.md",
+    "files_written": 7,
+    "loc": 3623,
+    "clean_room": {
+      "workspace": "evidence/ac5/cleanroom",
+      "original_workspace": "../trial-clean",
+      "solution_removed": true,
+      "tests_removed": true,
+      "initial_contents": [
+        "instruction.md",
+        "app-src"
+      ],
+      "schema_ddl_provided_after_first_round": true
+    },
+    "failure_summary": "Round 1 scored 0/12 because the clean-room workspace initially omitted the PostgreSQL DDL: the solver guessed clock.now (real column now_ts) and missed releases.idem_key, snapshots.applied_at and ledger_events.applied_at. The missing schema/pg/001_schema.sql and 002_seed.sql were then supplied; the same session fixed four schema mismatches and the re-graded result is 12/12. Failing groups in the final run: none.",
+    "notes": "One clean-room session, two compile rounds. The solver never had solution/, tests/, mutants/, checks/ or evidence/ in its workspace; the only mid-trial addition was the database DDL that a real solver sees in environment/. Scoring was done by copying trial-clean/app-src into the app container and running the same 12-group black-box grader."
+  }
+}

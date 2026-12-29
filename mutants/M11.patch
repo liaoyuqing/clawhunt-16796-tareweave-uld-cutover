@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -378,7 +378,7 @@
+ 		if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM ulds WHERE flight_id = $1 AND position = $2 AND uld_id <> $3)", flightID, req.Position, req.UldID).Scan(&used); err != nil {
+ 			return err
+ 		}
+-		if used {
++		if false && used {
+ 			return newErr(409, "POSITION_OCCUPIED", map[string]any{"position": req.Position}, "position is already occupied by another uld")
+ 		}
+ 	}

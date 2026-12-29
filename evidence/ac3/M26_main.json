@@ -1,0 +1,84 @@
+{
+  "phase": "main",
+  "passed": 9,
+  "total": 11,
+  "groups": [
+    {
+      "id": "G1",
+      "title": "cutoff equality",
+      "ok": true,
+      "detail": "cutoff closed at equality and after",
+      "elapsed_ms": 82
+    },
+    {
+      "id": "G2",
+      "title": "partial receipt and frozen snapshot",
+      "ok": true,
+      "detail": "partial receipt, idempotency, over-receipt and frozen snapshot checks",
+      "elapsed_ms": 82
+    },
+    {
+      "id": "G3",
+      "title": "piece conservation and duplicate assignment",
+      "ok": true,
+      "detail": "piece conservation and duplicate assignment checks",
+      "elapsed_ms": 126
+    },
+    {
+      "id": "G4",
+      "title": "tare, gross weight and volume",
+      "ok": true,
+      "detail": "tare-aware gross weight, position weight and volume boundaries",
+      "elapsed_ms": 193
+    },
+    {
+      "id": "G5",
+      "title": "positions and DG isolation",
+      "ok": true,
+      "detail": "position uniqueness and DG/temperature isolation checks",
+      "elapsed_ms": 190
+    },
+    {
+      "id": "G6",
+      "title": "integer moment and envelope",
+      "ok": true,
+      "detail": "integer moment, closed bounds and piecewise-linear envelope interpolation",
+      "elapsed_ms": 270
+    },
+    {
+      "id": "G7",
+      "title": "MTOW and payload",
+      "ok": true,
+      "detail": "MTOW and maximum payload checks including exact boundaries",
+      "elapsed_ms": 211
+    },
+    {
+      "id": "G8",
+      "title": "concurrent release and idempotency",
+      "ok": true,
+      "detail": "manifest integrity, idempotency, concurrency and plan validation on release",
+      "elapsed_ms": 356
+    },
+    {
+      "id": "G9",
+      "title": "fault injection and outbox atomicity",
+      "ok": true,
+      "detail": "release, release lines and outbox roll back together on injected faults",
+      "elapsed_ms": 543
+    },
+    {
+      "id": "G10",
+      "title": "replay dedupe and reconciliation",
+      "ok": false,
+      "detail": "sync must reject a corrupted legacy checksum -> 200 {'imported': 1, 'legacy_count': 9, 'legacy_hash': 'dc0eb5df4b24c54606867d92cf78ff19a32ac680b3bf79a00a7127c160eb0257', 'pg_count': 9, 'scanned': 9, 'skipped': 8}",
+      "elapsed_ms": 125
+    },
+    {
+      "id": "G11",
+      "title": "hash refusal and legacy back reference",
+      "ok": false,
+      "detail": "cutover with wrong hash -> 409 {'error': {'code': 'LEGACY_CHECKSUM_MISMATCH', 'details': {'computed': 'eb705f4ec71908b97d90c353d87a2afeac68282acbe6f07a59e8da6b3ea31c19', 'expected': '0000000000000000000000000000000000000000000000000000000000000000', 'legacy_id': 901}, 'message': 'legacy row checksum does not match its content'}}",
+      "elapsed_ms": 17
+    }
+  ]
+}

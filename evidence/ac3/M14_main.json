@@ -1,0 +1,84 @@
+{
+  "phase": "main",
+  "passed": 9,
+  "total": 11,
+  "groups": [
+    {
+      "id": "G1",
+      "title": "cutoff equality",
+      "ok": true,
+      "detail": "cutoff closed at equality and after",
+      "elapsed_ms": 103
+    },
+    {
+      "id": "G2",
+      "title": "partial receipt and frozen snapshot",
+      "ok": true,
+      "detail": "partial receipt, idempotency, over-receipt and frozen snapshot checks",
+      "elapsed_ms": 173
+    },
+    {
+      "id": "G3",
+      "title": "piece conservation and duplicate assignment",
+      "ok": false,
+      "detail": "complete plan must validate -> 422 {'ok': False, 'errors': ['CG_OUT_OF_ENVELOPE'], 'flight_id': 'G3-3dd5b0', 'snapshot_sha256': 'ae78315ff1de0fa9c583e4f97f4f7a4b19fc4044dcf14774ae7153ed1fd9d98f', 'total_weight_kg': 25120, 'payload_kg': 1120, 'moment_kg_cm': 260800, 'cg_centi_cm': 1038, 'lo_centi_cm': 25186, 'hi_centi_cm': 34813, 'ulds': [{'uld_id': 'U-656de6', 'uld_type': 'AKE', 'position': 'P1', 'tare_kg': 60, 'items_weight_kg': 600, 'gross_kg': 660, 'volume_dm3': 1800, 'awb_count': 1}, {'uld_id': 'U-8c8561', 'uld_type': 'AKE', 'position': 'P2', 'tare_kg': 60, 'items_weight_kg': 400, 'gross_kg': 460, 'volume_dm3': 900, 'awb_count': 1}, {'uld_id': 'U-d16c0b', 'uld_type': 'AKE', 'position': '', 'tare_kg': 60, 'items_weight_kg': 0, 'gross_kg': 60, 'volume_dm3': 0, 'awb_count': 0}]}",
+      "elapsed_ms": 196
+    },
+    {
+      "id": "G4",
+      "title": "tare, gross weight and volume",
+      "ok": true,
+      "detail": "tare-aware gross weight, position weight and volume boundaries",
+      "elapsed_ms": 220
+    },
+    {
+      "id": "G5",
+      "title": "positions and DG isolation",
+      "ok": true,
+      "detail": "position uniqueness and DG/temperature isolation checks",
+      "elapsed_ms": 205
+    },
+    {
+      "id": "G6",
+      "title": "integer moment and envelope",
+      "ok": false,
+      "detail": "CG equal to closed envelope limit must pass -> 422 {'ok': False, 'errors': ['CG_OUT_OF_ENVELOPE'], 'flight_id': 'G6A-85959d', 'snapshot_sha256': '8f7f4b69f3ce44017310384c9da796cd953fa2fd7c4f1e3d810dd16d8380c79a', 'total_weight_kg': 15000, 'payload_kg': 3000, 'moment_kg_cm': 300000, 'cg_centi_cm': 2000, 'lo_centi_cm': 10000, 'hi_centi_cm': 10000, 'ulds': [{'uld_id': 'U-ae5a4e', 'uld_type': 'HUL', 'position': 'H1', 'tare_kg': 60, 'items_weight_kg': 2940, 'gross_kg': 3000, 'volume_dm3': 100, 'awb_count': 1}]}",
+      "elapsed_ms": 137
+    },
+    {
+      "id": "G7",
+      "title": "MTOW and payload",
+      "ok": true,
+      "detail": "MTOW and maximum payload checks including exact boundaries",
+      "elapsed_ms": 342
+    },
+    {
+      "id": "G8",
+      "title": "concurrent release and idempotency",
+      "ok": true,
+      "detail": "manifest integrity, idempotency, concurrency and plan validation on release",
+      "elapsed_ms": 467
+    },
+    {
+      "id": "G9",
+      "title": "fault injection and outbox atomicity",
+      "ok": true,
+      "detail": "release, release lines and outbox roll back together on injected faults",
+      "elapsed_ms": 620
+    },
+    {
+      "id": "G10",
+      "title": "replay dedupe and reconciliation",
+      "ok": true,
+      "detail": "legacy sync, snapshot/event replay dedupe and reconciliation checks",
+      "elapsed_ms": 164
+    },
+    {
+      "id": "G11",
+      "title": "hash refusal and legacy back reference",
+      "ok": true,
+      "detail": "hash mismatch refusal, sync completeness and legacy back references",
+      "elapsed_ms": 80
+    }
+  ]
+}

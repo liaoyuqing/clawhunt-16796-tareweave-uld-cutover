@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -440,7 +440,7 @@
+ 	if curVolume+line.VolumeDm3 > maxVol {
+ 		return newErr(422, "ULD_OVER_VOLUME", map[string]any{"uld_id": req.UldID, "volume_dm3": curVolume + line.VolumeDm3, "max_volume_dm3": maxVol}, "uld volume exceeds its limit")
+ 	}
+-	if tare+curWeight+line.WeightKg > pos.MaxWeightKg {
++	if tare+curWeight+line.WeightKg > pos.MaxWeightKg+1000000 {
+ 		return newErr(422, "POSITION_OVERWEIGHT", map[string]any{"position": req.Position, "gross_kg": tare + curWeight + line.WeightKg, "max_weight_kg": pos.MaxWeightKg}, "position max weight exceeded")
+ 	}
+ 	if !uldPos.Valid {

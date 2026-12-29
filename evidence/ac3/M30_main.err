@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-92ccd3e04112 Creating 
+ Container tareweave-grader-run-92ccd3e04112 Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+FAIL G11: hash refusal and legacy back reference
+  cutover before syncing row 902 -> 200 {'computed_hash': '20261611dfa1062e48fda2f25ac0cb84ae435cd4975b8585dfb7f1497ba666ff', 'cutover_at': '2026-03-01T09:00:00Z', 'expected_hash': '20261611dfa1062e48fda2f25ac0cb84ae435cd4975b8585dfb7f1497ba666ff', 'legacy_count': 8, 'status': 'COMPLETE'}

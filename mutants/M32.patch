@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -923,7 +923,7 @@
+ 	if err != nil {
+ 		return err
+ 	}
+-	rows, err := s.pg.QueryContext(ctx, "SELECT awb, uld_id, position, pieces, weight_kg, volume_dm3, dg_class FROM release_lines WHERE release_id = $1 ORDER BY awb", releaseID)
++	rows, err := s.pg.QueryContext(ctx, "SELECT awb, uld_id, position, pieces, weight_kg, volume_dm3, dg_class FROM release_lines WHERE release_id = $1 ORDER BY awb DESC", releaseID)
+ 	if err != nil {
+ 		return err
+ 	}

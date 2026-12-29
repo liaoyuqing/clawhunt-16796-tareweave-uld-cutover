@@ -1,0 +1,20 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -822,15 +822,7 @@
+ 	if err := lockFlight(ctx, tx, flightID); err != nil {
+ 		return err
+ 	}
+-	if status, body, found, err := idemGet(ctx, tx, "release", key); err != nil {
+-		return err
+-	} else if found {
+-		if err := tx.Commit(); err != nil {
+-			return err
+-		}
+-		writeRawJSON(w, status, body)
+-		return nil
+-	}
++	// mutated: release idempotency replay disabled
+ 	var existing bool
+ 	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM releases WHERE flight_id = $1)", flightID).Scan(&existing); err != nil {
+ 		return err

@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-705142d9dd05 Creating 
+ Container tareweave-grader-run-705142d9dd05 Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+FAIL G11: hash refusal and legacy back reference
+  legacy back reference -> 200 {'amount_kg': 15, 'applied_at': '2026-03-01T09:00:00Z', 'checksum': 'eca89a6f7d047b7a3c33307aab518c545e91ede2b4a21f8afc6feda38db94386', 'cutover_at': '2026-03-01T09:00:00Z', 'cutover_complete': True, 'flight_id': 'TW101', 'kind': 'release_fee', 'legacy_id': 0, 'pg_id': 3, 'ref': 'LEG-0003', 'source': 'legacy'}

@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -713,7 +713,7 @@
+ 	}
+ 	lo, hi := envelopeBounds(fi.Envelope, total)
+ 	lhs := moment * 100
+-	if lhs < lo*int64(total) || lhs > hi*int64(total) {
++	if lhs <= lo*int64(total) || lhs >= hi*int64(total) {
+ 		errs["CG_OUT_OF_ENVELOPE"] = true
+ 	}
+ 	errList := make([]string, 0, len(errs))

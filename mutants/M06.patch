@@ -1,0 +1,14 @@
+diff --git a/internal/api/accept.go b/internal/api/accept.go
+--- a/internal/api/accept.go
++++ b/internal/api/accept.go
+@@ -298,7 +298,9 @@
+ 	var existingVersion int
+ 	err = tx.QueryRowContext(ctx, "SELECT version FROM flight_snapshots WHERE flight_id = $1 ORDER BY version DESC LIMIT 1", flightID).Scan(&existingVersion)
+ 	if err == nil {
+-		return newErr(409, "ALREADY_FROZEN", map[string]any{"flight_id": flightID, "version": existingVersion}, "flight is already frozen")
++		if _, derr := tx.ExecContext(ctx, "DELETE FROM flight_snapshots WHERE flight_id = $1", flightID); derr != nil {
++			return derr
++		}
+ 	}
+ 	if !errors.Is(err, sql.ErrNoRows) {
+ 		return err

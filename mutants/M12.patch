@@ -1,0 +1,16 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -400,11 +400,7 @@
+ 		return err
+ 	}
+ 	sameRows.Close()
+-	for _, c := range sameClasses {
+-		if dgConflict(dg, c) {
+-			return newErr(422, "DG_ISOLATION", map[string]any{"scope": "same_uld", "uld_id": req.UldID, "dg_class": dg, "other_class": c}, "dangerous goods classes must be isolated")
+-		}
+-	}
++	_ = sameClasses
+ 	for _, npos := range neighbors[req.Position] {
+ 		nrows, err := tx.QueryContext(ctx, "SELECT DISTINCT b.dg_class FROM ulds u JOIN load_plan_items i ON i.uld_id = u.uld_id JOIN bookings b ON b.awb = i.awb WHERE u.flight_id = $1 AND u.position = $2", flightID, npos)
+ 		if err != nil {

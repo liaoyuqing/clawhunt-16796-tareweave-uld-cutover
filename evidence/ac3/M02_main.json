@@ -1,0 +1,84 @@
+{
+  "phase": "main",
+  "passed": 10,
+  "total": 11,
+  "groups": [
+    {
+      "id": "G1",
+      "title": "cutoff equality",
+      "ok": true,
+      "detail": "cutoff closed at equality and after",
+      "elapsed_ms": 81
+    },
+    {
+      "id": "G2",
+      "title": "partial receipt and frozen snapshot",
+      "ok": false,
+      "detail": "over receipt -> 201 {'receipt_id': 3, 'awb': 'G2-1e0e16-A', 'pieces': 3, 'weight_kg': 900, 'volume_dm3': 2400, 'received_pieces': 4, 'received_weight_kg': 1200, 'received_volume_dm3': 3200, 'status': 'PARTIAL', 'received_at': '2026-03-01T09:00:00Z'}",
+      "elapsed_ms": 59
+    },
+    {
+      "id": "G3",
+      "title": "piece conservation and duplicate assignment",
+      "ok": true,
+      "detail": "piece conservation and duplicate assignment checks",
+      "elapsed_ms": 146
+    },
+    {
+      "id": "G4",
+      "title": "tare, gross weight and volume",
+      "ok": true,
+      "detail": "tare-aware gross weight, position weight and volume boundaries",
+      "elapsed_ms": 136
+    },
+    {
+      "id": "G5",
+      "title": "positions and DG isolation",
+      "ok": true,
+      "detail": "position uniqueness and DG/temperature isolation checks",
+      "elapsed_ms": 136
+    },
+    {
+      "id": "G6",
+      "title": "integer moment and envelope",
+      "ok": true,
+      "detail": "integer moment, closed bounds and piecewise-linear envelope interpolation",
+      "elapsed_ms": 282
+    },
+    {
+      "id": "G7",
+      "title": "MTOW and payload",
+      "ok": true,
+      "detail": "MTOW and maximum payload checks including exact boundaries",
+      "elapsed_ms": 185
+    },
+    {
+      "id": "G8",
+      "title": "concurrent release and idempotency",
+      "ok": true,
+      "detail": "manifest integrity, idempotency, concurrency and plan validation on release",
+      "elapsed_ms": 311
+    },
+    {
+      "id": "G9",
+      "title": "fault injection and outbox atomicity",
+      "ok": true,
+      "detail": "release, release lines and outbox roll back together on injected faults",
+      "elapsed_ms": 430
+    },
+    {
+      "id": "G10",
+      "title": "replay dedupe and reconciliation",
+      "ok": true,
+      "detail": "legacy sync, snapshot/event replay dedupe and reconciliation checks",
+      "elapsed_ms": 149
+    },
+    {
+      "id": "G11",
+      "title": "hash refusal and legacy back reference",
+      "ok": true,
+      "detail": "hash mismatch refusal, sync completeness and legacy back references",
+      "elapsed_ms": 83
+    }
+  ]
+}

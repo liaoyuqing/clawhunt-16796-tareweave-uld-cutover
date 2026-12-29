@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "exit_code": 0,
+  "output": {
+    "ok": true,
+    "synthetic": true,
+    "defects": {
+      "cutoff_equality_accepted": true,
+      "receipt_not_idempotent": true,
+      "ledger_has_seven_rows": true,
+      "cg_open_interval_rejects_exact_boundary": true
+    },
+    "observed": {
+      "cutoff_equality": {
+        "cutoff_at": "2026-03-01T10:00:00Z",
+        "status_first": 201,
+        "status_replay": 201,
+        "body_first": {
+          "awb": "TWS-0001",
+          "pieces": 1,
+          "received_pieces": 1,
+          "accepted_at": "2026-03-01T10:00:00Z",
+          "cutoff_at": "2026-03-01T10:00:00Z"
+        },
+        "body_replay": {
+          "awb": "TWS-0001",
+          "pieces": 1,
+          "received_pieces": 2,
+          "accepted_at": "2026-03-01T10:00:00Z",
+          "cutoff_at": "2026-03-01T10:00:00Z"
+        }
+      },
+      "ledger_count": 7,
+      "cg_boundary": {
+        "cg_cm": 100.0,
+        "within": false,
+        "total_kg": 15000.0,
+        "lo_cm": 100.0,
+        "hi_cm": 100.0
+      }
+    }
+  },
+  "stderr": ""
+}

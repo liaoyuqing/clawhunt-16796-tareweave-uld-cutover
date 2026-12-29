@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-af6f78fdb871 Creating 
+ Container tareweave-grader-run-af6f78fdb871 Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+FAIL G8: concurrent release and idempotency
+  manifest sha mismatch: got 29f98b074d63917eb7b799f9c1bc48035a65a165cb3932cc460f1cd3ae3c924b want b413538da64714ca717624406ef4689f1677cd7de98ec355862187cc07cf3cc3
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference

@@ -1,0 +1,229 @@
+{
+  "count": 32,
+  "mutants": [
+    {
+      "id": "M01",
+      "group": "G1",
+      "file": "internal/api/accept.go",
+      "title": "cutoff accepts a receipt at the exact cutoff instant",
+      "patch": "mutants/M01.patch"
+    },
+    {
+      "id": "M02",
+      "group": "G2",
+      "file": "internal/api/accept.go",
+      "title": "over-receipt tolerance raised so cumulative receipt can exceed the booking",
+      "patch": "mutants/M02.patch"
+    },
+    {
+      "id": "M03",
+      "group": "G2",
+      "file": "internal/api/accept.go",
+      "title": "freeze snapshot also includes bookings with zero receipts",
+      "patch": "mutants/M03.patch"
+    },
+    {
+      "id": "M04",
+      "group": "G2",
+      "file": "internal/api/accept.go",
+      "title": "freeze snapshot records booked quantities instead of received quantities",
+      "patch": "mutants/M04.patch"
+    },
+    {
+      "id": "M05",
+      "group": "G2",
+      "file": "internal/api/accept.go",
+      "title": "receipt idempotency replay lookup disabled",
+      "patch": "mutants/M05.patch"
+    },
+    {
+      "id": "M06",
+      "group": "G2",
+      "file": "internal/api/accept.go",
+      "title": "second freeze overwrites the existing snapshot",
+      "patch": "mutants/M06.patch"
+    },
+    {
+      "id": "M07",
+      "group": "G3",
+      "file": "internal/api/plan.go",
+      "title": "duplicate AWB assignment check disabled",
+      "patch": "mutants/M07.patch"
+    },
+    {
+      "id": "M08",
+      "group": "G3",
+      "file": "internal/api/plan.go",
+      "title": "plan validation does not flag unplanned snapshot lines",
+      "patch": "mutants/M08.patch"
+    },
+    {
+      "id": "M09",
+      "group": "G4",
+      "file": "internal/api/plan.go",
+      "title": "ULD gross weight check omits the container tare",
+      "patch": "mutants/M09.patch"
+    },
+    {
+      "id": "M10",
+      "group": "G4",
+      "file": "internal/api/plan.go",
+      "title": "position max weight check effectively disabled",
+      "patch": "mutants/M10.patch"
+    },
+    {
+      "id": "M11",
+      "group": "G5",
+      "file": "internal/api/plan.go",
+      "title": "position occupancy check disabled so two ULDs share a position",
+      "patch": "mutants/M11.patch"
+    },
+    {
+      "id": "M12",
+      "group": "G5",
+      "file": "internal/api/plan.go",
+      "title": "same-ULD dangerous goods isolation check removed",
+      "patch": "mutants/M12.patch"
+    },
+    {
+      "id": "M13",
+      "group": "G5",
+      "file": "internal/api/plan.go",
+      "title": "adjacent-position dangerous goods isolation check removed",
+      "patch": "mutants/M13.patch"
+    },
+    {
+      "id": "M14",
+      "group": "G6",
+      "file": "internal/api/plan.go",
+      "title": "CG moment excludes dry operating weight",
+      "patch": "mutants/M14.patch"
+    },
+    {
+      "id": "M15",
+      "group": "G6",
+      "file": "internal/api/plan.go",
+      "title": "CG envelope bounds are treated as open intervals",
+      "patch": "mutants/M15.patch"
+    },
+    {
+      "id": "M16",
+      "group": "G6",
+      "file": "internal/api/plan.go",
+      "title": "envelope interpolation replaced by the next envelope knot",
+      "patch": "mutants/M16.patch"
+    },
+    {
+      "id": "M17",
+      "group": "G6",
+      "file": "internal/api/plan.go",
+      "title": "CG rounded to the nearest whole centimetre before envelope comparison",
+      "patch": "mutants/M17.patch"
+    },
+    {
+      "id": "M18",
+      "group": "G7",
+      "file": "internal/api/plan.go",
+      "title": "maximum takeoff weight check effectively disabled",
+      "patch": "mutants/M18.patch"
+    },
+    {
+      "id": "M19",
+      "group": "G8",
+      "file": "internal/api/plan.go",
+      "title": "release skips load plan validation",
+      "patch": "mutants/M19.patch"
+    },
+    {
+      "id": "M20",
+      "group": "G8",
+      "file": "internal/api/plan.go",
+      "title": "release idempotency replay lookup disabled",
+      "patch": "mutants/M20.patch"
+    },
+    {
+      "id": "M21",
+      "group": "G8",
+      "file": "internal/api/plan.go",
+      "title": "manifest document claims version 2 while the stored release is version 1",
+      "patch": "mutants/M21.patch"
+    },
+    {
+      "id": "M22",
+      "group": "G9",
+      "file": "internal/api/plan.go",
+      "title": "fault injection is never reported",
+      "patch": "mutants/M22.patch"
+    },
+    {
+      "id": "M23",
+      "group": "G8",
+      "file": "internal/api/plan.go",
+      "title": "manifest digest hashes only the flight id",
+      "patch": "mutants/M23.patch"
+    },
+    {
+      "id": "M24",
+      "group": "G8",
+      "file": "internal/api/plan.go",
+      "title": "release does not write the outbox event",
+      "patch": "mutants/M24.patch"
+    },
+    {
+      "id": "M25",
+      "group": "G9",
+      "file": "internal/api/plan.go",
+      "title": "outbox event is written outside the sealing transaction",
+      "patch": "mutants/M25.patch"
+    },
+    {
+      "id": "M26",
+      "group": "G10",
+      "file": "internal/api/bridge.go",
+      "title": "legacy sync imports rows without verifying their checksums",
+      "patch": "mutants/M26.patch"
+    },
+    {
+      "id": "M27",
+      "group": "G10",
+      "file": "internal/api/bridge.go",
+      "title": "replaying an existing event adds its delta again",
+      "patch": "mutants/M27.patch"
+    },
+    {
+      "id": "M28",
+      "group": "G10",
+      "file": "internal/api/bridge.go",
+      "title": "reconciliation always reports a balanced ledger",
+      "patch": "mutants/M28.patch"
+    },
+    {
+      "id": "M29",
+      "group": "G11",
+      "file": "internal/api/bridge.go",
+      "title": "cutover ignores the caller supplied expected hash",
+      "patch": "mutants/M29.patch"
+    },
+    {
+      "id": "M30",
+      "group": "G11",
+      "file": "internal/api/bridge.go",
+      "title": "cutover completes without verifying that every legacy row was imported",
+      "patch": "mutants/M30.patch"
+    },
+    {
+      "id": "M31",
+      "group": "G11",
+      "file": "internal/api/bridge.go",
+      "title": "legacy back-reference omits the legacy id",
+      "patch": "mutants/M31.patch"
+    },
+    {
+      "id": "M32",
+      "group": "G12",
+      "file": "internal/api/plan.go",
+      "title": "sealed manifest lines are read back in descending AWB order",
+      "patch": "mutants/M32.patch"
+    }
+  ]
+}

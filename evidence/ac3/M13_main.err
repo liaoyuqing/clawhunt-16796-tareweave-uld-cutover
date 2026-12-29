@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-4fedba780f69 Creating 
+ Container tareweave-grader-run-4fedba780f69 Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+FAIL G5: positions and DG isolation
+  CA adjacent to RX -> 201 {'awb': 'G5-80c15f-CA1', 'uld_id': 'U-0c4acf', 'position': 'P2', 'pieces': 1, 'weight_kg': 100, 'volume_dm3': 100, 'dg_class': 'CA', 'temp_class': 'AMB'}
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference

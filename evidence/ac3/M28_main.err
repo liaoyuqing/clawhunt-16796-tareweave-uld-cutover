@@ -1,0 +1,15 @@
+ Container tareweave-grader-run-e859c5a72d6f Creating 
+ Container tareweave-grader-run-e859c5a72d6f Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+PASS G8: concurrent release and idempotency
+PASS G9: fault injection and outbox atomicity
+FAIL G10: replay dedupe and reconciliation
+  reconcile must surface a missing legacy row -> 200 {'balanced': True, 'checksum_mismatch': [], 'differences': 0, 'extra': [], 'legacy_total': 8, 'missing': [], 'pg_total': 7}
+FAIL G11: hash refusal and legacy back reference
+  sync before cutover -> 200 {'imported': 2, 'legacy_count': 9, 'legacy_hash': '3ffa385d5eaece64b474cf94905ac8b8b9fa4aa809f0b6172ec903d28fab0b6b', 'pg_count': 9, 'scanned': 9, 'skipped': 7}

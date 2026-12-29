@@ -1,0 +1,84 @@
+{
+  "phase": "main",
+  "passed": 0,
+  "total": 11,
+  "groups": [
+    {
+      "id": "G1",
+      "title": "cutoff equality",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:59:59Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 56
+    },
+    {
+      "id": "G2",
+      "title": "partial receipt and frozen snapshot",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 50
+    },
+    {
+      "id": "G3",
+      "title": "piece conservation and duplicate assignment",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 73
+    },
+    {
+      "id": "G4",
+      "title": "tare, gross weight and volume",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 20
+    },
+    {
+      "id": "G5",
+      "title": "positions and DG isolation",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 20
+    },
+    {
+      "id": "G6",
+      "title": "integer moment and envelope",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 125
+    },
+    {
+      "id": "G7",
+      "title": "MTOW and payload",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 76
+    },
+    {
+      "id": "G8",
+      "title": "concurrent release and idempotency",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 24
+    },
+    {
+      "id": "G9",
+      "title": "fault injection and outbox atomicity",
+      "ok": false,
+      "detail": "set clock 2026-03-01T09:00:00Z -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'acceptd workflow is not implemented'}}",
+      "elapsed_ms": 86
+    },
+    {
+      "id": "G10",
+      "title": "replay dedupe and reconciliation",
+      "ok": false,
+      "detail": "first sync -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'bridged workflow is not implemented'}}",
+      "elapsed_ms": 2
+    },
+    {
+      "id": "G11",
+      "title": "hash refusal and legacy back reference",
+      "ok": false,
+      "detail": "cutover with wrong hash -> 501 {'error': {'code': 'NOT_IMPLEMENTED', 'message': 'bridged workflow is not implemented'}}",
+      "elapsed_ms": 80
+    }
+  ]
+}

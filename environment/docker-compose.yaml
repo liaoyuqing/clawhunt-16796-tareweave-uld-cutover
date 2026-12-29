@@ -1,0 +1,107 @@
+name: tareweave
+
+services:
+  postgres:
+    image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    environment:
+      POSTGRES_USER: tareweave
+      POSTGRES_DB: tareweave
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./pg/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tareweave -d tareweave -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+    networks:
+      - cargonet
+
+  mysql:
+    image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    command: ["--skip-log-bin"]
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: legacy_cargo
+    volumes:
+      - mysqldata:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 2s
+      timeout: 3s
+      retries: 90
+    networks:
+      - cargonet
+
+  app:
+    build:
+      context: .
+      dockerfile: app.Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    environment:
+      PG_DSN: "postgres://tareweave@postgres:5432/tareweave?sslmode=disable"
+      LEGACY_DSN: "root@tcp(mysql:3306)/legacy_cargo?parseTime=true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8081/healthz >/dev/null && curl -fsS http://127.0.0.1:8082/healthz >/dev/null && curl -fsS http://127.0.0.1:8083/healthz >/dev/null"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+    networks:
+      - cargonet
+
+  legacy:
+    build:
+      context: .
+      dockerfile: legacy.Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      RAILS_ENV: production
+      LEGACY_DB_HOST: mysql
+    healthcheck:
+      test: ["CMD-SHELL", "ruby -rnet/http -e 'exit(Net::HTTP.get_response(URI(\"http://127.0.0.1:8000/healthz\")).code == \"200\" ? 0 : 1)'"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+    networks:
+      - cargonet
+
+  grader:
+    build:
+      context: .
+      dockerfile: grader.Dockerfile
+    profiles: ["test"]
+    depends_on:
+      app:
+        condition: service_healthy
+      legacy:
+        condition: service_healthy
+    environment:
+      ACCEPTD_URL: "http://app:8081"
+      PLANNERD_URL: "http://app:8082"
+      BRIDGED_URL: "http://app:8083"
+      LEGACY_URL: "http://legacy:8000"
+      PG_DSN: "postgres://tareweave@postgres:5432/tareweave?sslmode=disable"
+      LEGACY_DSN: "root@tcp(mysql:3306)/legacy_cargo?parseTime=true"
+    volumes:
+      - ../tests:/tests:ro
+      - ../environment/fixtures:/fixtures:ro
+      - ../tools:/tools:ro
+    networks:
+      - cargonet
+
+volumes:
+  pgdata:
+  mysqldata:
+
+networks:
+  cargonet:
+    internal: true
+    driver: bridge

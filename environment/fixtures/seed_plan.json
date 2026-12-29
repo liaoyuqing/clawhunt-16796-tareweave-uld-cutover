@@ -1,0 +1,254 @@
+{
+  "bookings": [
+    {
+      "awb": "TWS-0001",
+      "dg_class": "NONE",
+      "flight_id": "TW101",
+      "pieces": 2,
+      "temp_class": "AMB",
+      "volume_dm3": 1800,
+      "weight_kg": 600
+    },
+    {
+      "awb": "TWS-0002",
+      "dg_class": "NONE",
+      "flight_id": "TW101",
+      "pieces": 1,
+      "temp_class": "CRT",
+      "volume_dm3": 900,
+      "weight_kg": 400
+    },
+    {
+      "awb": "TWS-0003",
+      "dg_class": "RX",
+      "flight_id": "TW101",
+      "pieces": 1,
+      "temp_class": "AMB",
+      "volume_dm3": 800,
+      "weight_kg": 300
+    },
+    {
+      "awb": "TWS-0004",
+      "dg_class": "CA",
+      "flight_id": "TW101",
+      "pieces": 2,
+      "temp_class": "AMB",
+      "volume_dm3": 1400,
+      "weight_kg": 500
+    },
+    {
+      "awb": "TWS-0005",
+      "dg_class": "NONE",
+      "flight_id": "TW101",
+      "pieces": 1,
+      "temp_class": "AMB",
+      "volume_dm3": 700,
+      "weight_kg": 250
+    },
+    {
+      "awb": "TWS-0006",
+      "dg_class": "NONE",
+      "flight_id": "TW101",
+      "pieces": 1,
+      "temp_class": "AMB",
+      "volume_dm3": 500,
+      "weight_kg": 200
+    },
+    {
+      "awb": "TWS-0007",
+      "dg_class": "NONE",
+      "flight_id": "TW101",
+      "pieces": 3,
+      "temp_class": "AMB",
+      "volume_dm3": 2400,
+      "weight_kg": 900
+    }
+  ],
+  "clock": "2026-03-01T09:00:00Z",
+  "flights": [
+    {
+      "aircraft_type": "TW-200",
+      "cutoff_at": "2026-03-01T10:00:00Z",
+      "depart_at": "2026-03-01T12:00:00Z",
+      "dow_arm_cm": 300,
+      "dow_kg": 24000,
+      "envelope": [
+        {
+          "hi_cm": 350,
+          "lo_cm": 250,
+          "weight_kg": 24000
+        },
+        {
+          "hi_cm": 340,
+          "lo_cm": 260,
+          "weight_kg": 30000
+        },
+        {
+          "hi_cm": 330,
+          "lo_cm": 270,
+          "weight_kg": 36000
+        }
+      ],
+      "flight_id": "TW101",
+      "max_payload_kg": 12000,
+      "mtow_kg": 36000
+    },
+    {
+      "aircraft_type": "TW-200",
+      "cutoff_at": "2026-03-02T10:00:00Z",
+      "depart_at": "2026-03-02T12:00:00Z",
+      "dow_arm_cm": 300,
+      "dow_kg": 24000,
+      "envelope": [
+        {
+          "hi_cm": 350,
+          "lo_cm": 250,
+          "weight_kg": 24000
+        },
+        {
+          "hi_cm": 340,
+          "lo_cm": 260,
+          "weight_kg": 30000
+        },
+        {
+          "hi_cm": 330,
+          "lo_cm": 270,
+          "weight_kg": 36000
+        }
+      ],
+      "flight_id": "TW102",
+      "max_payload_kg": 12000,
+      "mtow_kg": 36000
+    }
+  ],
+  "ledger": [
+    {
+      "amount_kg": 12,
+      "checksum": "b0b2505df36ca8c8eaf2d5a05723ee0b489e741e3b6caf52b6638d79cfa36ea7",
+      "flight_id": "TW101",
+      "id": 1,
+      "kind": "accept_fee",
+      "ref": "LEG-0001"
+    },
+    {
+      "amount_kg": 7,
+      "checksum": "d573ae3b6e478146ed9ffba026287aaa82966a0d6b49a2feee143dcc778c3216",
+      "flight_id": "TW101",
+      "id": 2,
+      "kind": "storage_fee",
+      "ref": "LEG-0002"
+    },
+    {
+      "amount_kg": 15,
+      "checksum": "eca89a6f7d047b7a3c33307aab518c545e91ede2b4a21f8afc6feda38db94386",
+      "flight_id": "TW101",
+      "id": 3,
+      "kind": "release_fee",
+      "ref": "LEG-0003"
+    },
+    {
+      "amount_kg": 9,
+      "checksum": "5fe9aa80942ca3a10e1957d96a8c656ddeb386c1b5879098cacf36951b0365de",
+      "flight_id": "TW102",
+      "id": 4,
+      "kind": "accept_fee",
+      "ref": "LEG-0004"
+    },
+    {
+      "amount_kg": 21,
+      "checksum": "6a7f2caeb2bd69b1dbfec7b40295ca6df7c4033047e62391d60b2fb9f6aa51ed",
+      "flight_id": "TW102",
+      "id": 5,
+      "kind": "uld_fee",
+      "ref": "LEG-0005"
+    },
+    {
+      "amount_kg": 4,
+      "checksum": "9d3bbb3d6825da0e737ef301585174aebd72bb365beb8033ed09d8d068c3e63a",
+      "flight_id": "TW102",
+      "id": 6,
+      "kind": "storage_fee",
+      "ref": "LEG-0006"
+    },
+    {
+      "amount_kg": 11,
+      "checksum": "815eee55381661cb36765841285274a8b62de06b2fa99155f0e0d348e3a20525",
+      "flight_id": "TW102",
+      "id": 7,
+      "kind": "release_fee",
+      "ref": "LEG-0007"
+    }
+  ],
+  "legacy_hash": "55244d5b2df2bdc00fa757b8d7d9f016f249b26bcdcc11bb2e5793bd92ee0f3e",
+  "neighbors": [
+    [
+      "P1",
+      "P2"
+    ],
+    [
+      "P2",
+      "P1"
+    ],
+    [
+      "P2",
+      "P3"
+    ],
+    [
+      "P3",
+      "P2"
+    ],
+    [
+      "P3",
+      "P4"
+    ],
+    [
+      "P4",
+      "P3"
+    ]
+  ],
+  "positions": [
+    {
+      "aircraft_type": "TW-200",
+      "arm_cm": 200,
+      "max_weight_kg": 2500,
+      "position": "P1",
+      "reefer": true
+    },
+    {
+      "aircraft_type": "TW-200",
+      "arm_cm": 280,
+      "max_weight_kg": 1800,
+      "position": "P2",
+      "reefer": false
+    },
+    {
+      "aircraft_type": "TW-200",
+      "arm_cm": 320,
+      "max_weight_kg": 1800,
+      "position": "P3",
+      "reefer": false
+    },
+    {
+      "aircraft_type": "TW-200",
+      "arm_cm": 400,
+      "max_weight_kg": 2500,
+      "position": "P4",
+      "reefer": true
+    }
+  ],
+  "synthetic": true,
+  "uld_types": [
+    {
+      "max_gross_kg": 1500,
+      "max_volume_dm3": 3500,
+      "tare_kg": 60,
+      "uld_type": "AKE"
+    },
+    {
+      "max_gross_kg": 2500,
+      "max_volume_dm3": 6000,
+      "tare_kg": 100,
+      "uld_type": "PMC"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+diff --git a/internal/api/bridge.go b/internal/api/bridge.go
+--- a/internal/api/bridge.go
++++ b/internal/api/bridge.go
+@@ -335,19 +335,7 @@
+ 	if status == "COMPLETE" {
+ 		return newErr(409, "ALREADY_CUTOVER", nil, "cutover is already complete")
+ 	}
+-	for _, row := range rows {
+-		var pgChecksum string
+-		err := tx.QueryRowContext(ctx, "SELECT checksum FROM ledger_entries WHERE legacy_id = $1", row.ID).Scan(&pgChecksum)
+-		if errors.Is(err, sql.ErrNoRows) {
+-			return newErr(409, "SYNC_INCOMPLETE", map[string]any{"legacy_id": row.ID}, "legacy row has not been imported")
+-		}
+-		if err != nil {
+-			return err
+-		}
+-		if pgChecksum != row.Checksum {
+-			return newErr(409, "RECONCILE_MISMATCH", map[string]any{"legacy_id": row.ID}, "imported row differs from the legacy row")
+-		}
+-	}
++	// mutated: cutover does not verify imported rows
+ 	now, err := readClock(ctx, tx)
+ 	if err != nil {
+ 		return err

@@ -1,0 +1,11 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -601,7 +601,6 @@
+ 		snapSet[l.AWB] = true
+ 		pi := byAWB[l.AWB]
+ 		if len(pi) == 0 {
+-			errs["PIECE_CONSERVATION"] = true
+ 			continue
+ 		}
+ 		if len(pi) > 1 {

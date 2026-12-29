@@ -1,0 +1,39 @@
+version = "1.0"
+
+[metadata]
+name = "tareweave-uld-cutover"
+author = "AlpineForge"
+author_email = "delivery@example.invalid"
+difficulty = "expert"
+category = "backend"
+tags = ["migration", "logistics", "air-cargo", "postgresql", "mysql", "go", "idempotency", "cutover"]
+expert_time_estimate_min = 600
+junior_time_estimate_min = 1800
+
+[task]
+name = "TareWeave air-belly ULD load planning and cutover migration"
+description = "Migrate a synthetic Ruby/Rails + MySQL air-cargo acceptance station to three concurrent Go 1.23 services on PostgreSQL 16 with cutoff-safe receipts, frozen snapshots, integer centre-of-gravity envelope checks, immutable idempotent releases, legacy ledger reconciliation and hash-gated cutover."
+instruction = "instruction.md"
+
+[environment]
+# Multi-container task: the compose file builds the Go app image, the defect-bearing
+# legacy Rails/MySQL service, Postgres and the offline grader. See README.md.
+docker_compose = "environment/docker-compose.yaml"
+dockerfile = "environment/app.Dockerfile"
+build_timeout_sec = 1800
+cpus = 4
+memory_mb = 8192
+storage_mb = 20000
+offline = true
+
+[verifier]
+timeout_sec = 1800
+command = "bash tests/test.sh"
+
+[agent]
+timeout_sec = 28800
+
+[solution]
+reference_patch = "solution/reference.patch"
+reference_src = "solution/reference/src"
+empty = "environment/app/src"

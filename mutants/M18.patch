@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -453,7 +453,7 @@
+ 		return err
+ 	}
+ 	payloadAfter := placedPayload + line.WeightKg
+-	if fi.DowKg+payloadAfter > fi.MtowKg {
++	if fi.DowKg+payloadAfter > fi.MtowKg+1000000 {
+ 		return newErr(422, "MTOW_EXCEEDED", map[string]any{"total_weight_kg": fi.DowKg + payloadAfter, "mtow_kg": fi.MtowKg}, "maximum takeoff weight exceeded")
+ 	}
+ 	if payloadAfter > fi.MaxPayloadKg {

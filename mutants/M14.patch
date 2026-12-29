@@ -1,0 +1,12 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -693,7 +693,7 @@
+ 		}
+ 	}
+ 	payload := 0
+-	moment := int64(fi.DowKg) * int64(fi.DowArmCm)
++	moment := int64(0)
+ 	for _, id := range order {
+ 		ag := aggs[id]
+ 		if ag.info.Position == "" {

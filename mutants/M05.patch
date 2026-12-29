@@ -1,0 +1,20 @@
+diff --git a/internal/api/accept.go b/internal/api/accept.go
+--- a/internal/api/accept.go
++++ b/internal/api/accept.go
+@@ -184,15 +184,7 @@
+ 		return err
+ 	}
+ 	defer func() { _ = tx.Rollback() }()
+-	if status, body, found, err := idemGet(ctx, tx, "receipt", key); err != nil {
+-		return err
+-	} else if found {
+-		if err := tx.Commit(); err != nil {
+-			return err
+-		}
+-		writeRawJSON(w, status, body)
+-		return nil
+-	}
++	// mutated: receipt idempotency replay disabled
+ 	if req.AWB == "" || req.Pieces <= 0 || req.WeightKg < 0 || req.VolumeDm3 < 0 {
+ 		return newErr(422, "VALIDATION", nil, "awb, pieces > 0, weight_kg >= 0 and volume_dm3 >= 0 are required")
+ 	}

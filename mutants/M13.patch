@@ -1,0 +1,16 @@
+diff --git a/internal/api/plan.go b/internal/api/plan.go
+--- a/internal/api/plan.go
++++ b/internal/api/plan.go
+@@ -424,11 +424,7 @@
+ 			return err
+ 		}
+ 		nrows.Close()
+-		for _, c := range nclasses {
+-			if dgConflict(dg, c) {
+-				return newErr(422, "DG_ISOLATION", map[string]any{"scope": "adjacent_position", "position": req.Position, "neighbor": npos, "dg_class": dg, "other_class": c}, "dangerous goods classes must be isolated from adjacent positions")
+-			}
+-		}
++		_ = nclasses
+ 	}
+ 	var curWeight, curVolume, curCount int
+ 	if err := tx.QueryRowContext(ctx, "SELECT COALESCE(SUM(weight_kg),0), COALESCE(SUM(volume_dm3),0), COUNT(*) FROM load_plan_items WHERE uld_id = $1", req.UldID).Scan(&curWeight, &curVolume, &curCount); err != nil {

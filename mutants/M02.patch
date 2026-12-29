@@ -1,0 +1,12 @@
+diff --git a/internal/api/accept.go b/internal/api/accept.go
+--- a/internal/api/accept.go
++++ b/internal/api/accept.go
+@@ -227,7 +227,7 @@
+ 	if err := tx.QueryRowContext(ctx, "SELECT COALESCE(SUM(pieces),0), COALESCE(SUM(weight_kg),0), COALESCE(SUM(volume_dm3),0) FROM receipts WHERE awb = $1", req.AWB).Scan(&curPieces, &curWeight, &curVolume); err != nil {
+ 		return err
+ 	}
+-	if curPieces+req.Pieces > bookedPieces || curWeight+req.WeightKg > bookedWeight || curVolume+req.VolumeDm3 > bookedVolume {
++	if curPieces+req.Pieces > bookedPieces+1000 || curWeight+req.WeightKg > bookedWeight+1000 || curVolume+req.VolumeDm3 > bookedVolume+1000 {
+ 		return newErr(422, "OVER_RECEIPT", map[string]any{"booked_pieces": bookedPieces, "received_pieces": curPieces + req.Pieces, "booked_weight_kg": bookedWeight, "received_weight_kg": curWeight + req.WeightKg, "booked_volume_dm3": bookedVolume, "received_volume_dm3": curVolume + req.VolumeDm3}, "receipt exceeds booked quantity")
+ 	}
+ 	var receiptID int64

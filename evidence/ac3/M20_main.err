@@ -1,0 +1,14 @@
+ Container tareweave-grader-run-55287d79712a Creating 
+ Container tareweave-grader-run-55287d79712a Created 
+PASS G1: cutoff equality
+PASS G2: partial receipt and frozen snapshot
+PASS G3: piece conservation and duplicate assignment
+PASS G4: tare, gross weight and volume
+PASS G5: positions and DG isolation
+PASS G6: integer moment and envelope
+PASS G7: MTOW and payload
+FAIL G8: concurrent release and idempotency
+  idempotent release replay -> 409 {'error': {'code': 'ALREADY_SEALED', 'details': {'flight_id': 'G8-98ccbb'}, 'message': 'flight manifest is already sealed'}}
+PASS G9: fault injection and outbox atomicity
+PASS G10: replay dedupe and reconciliation
+PASS G11: hash refusal and legacy back reference
